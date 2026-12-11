@@ -81,7 +81,7 @@ export default function BlogArticleFooter({ lang, title, articleUrl, tags }: Pro
       <div className="mt-10 pt-8 border-t border-stone-200">
         <div className="bg-slate-50 rounded-[20px] p-6 sm:p-8">
           <div className="flex items-center gap-2 mb-2">
-            <Mail className="w-4 h-4 text-sage-600" />
+            <Mail className="w-4 h-4 text-navy-400" />
             <h3 className="text-lg font-light text-slate-900 tracking-tight">
               Newsletter
             </h3>
@@ -95,7 +95,7 @@ export default function BlogArticleFooter({ lang, title, articleUrl, tags }: Pro
             <input
               type="email"
               placeholder={isEn ? 'Your email address' : 'Tu correo electronico'}
-              className="flex-1 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sage-200 focus:border-sage-300 transition-all"
+              className="flex-1 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-100 focus:border-navy-200 transition-all"
             />
             <button
               type="submit"

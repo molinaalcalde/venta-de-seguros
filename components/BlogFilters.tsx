@@ -97,7 +97,7 @@ export default function BlogFilters({ lang, posts, allPostsCount, categories, ca
             placeholder={isEn ? 'Search articles...' : 'Buscar artículos...'}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sage-200 focus:border-sage-300 transition-all"
+            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-100 focus:border-navy-200 transition-all"
           />
         </div>
       </div>
@@ -113,7 +113,7 @@ export default function BlogFilters({ lang, posts, allPostsCount, categories, ca
           </p>
           <button
             onClick={() => { setActive('all'); setSearch(''); }}
-            className="mt-3 text-xs font-semibold text-sage-700 hover:text-sage-900 transition-colors"
+            className="mt-3 text-xs font-semibold text-navy-500 hover:text-navy-800 transition-colors"
           >
             {isEn ? 'Clear filters' : 'Limpiar filtros'}
           </button>
@@ -131,11 +131,11 @@ export default function BlogFilters({ lang, posts, allPostsCount, categories, ca
                   className="bg-slate-900 rounded-[24px] overflow-hidden border border-slate-700/50 shadow-lg p-8 flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-sage-400">
+                    <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-navy-300">
                       {isEn ? 'Free guide 2025' : 'Guia gratuita 2025'}
                     </span>
                     <div className="mt-3 mb-2">
-                      <Shield className="w-8 h-8 text-sage-400 mb-3" />
+                      <Shield className="w-8 h-8 text-navy-300 mb-3" />
                     </div>
                     <p className="text-white text-lg font-light tracking-tight leading-snug mb-2">
                       {isEn
@@ -149,15 +149,15 @@ export default function BlogFilters({ lang, posts, allPostsCount, categories, ca
                     </p>
                     <ul className="space-y-2 mb-6">
                       <li className="text-xs text-slate-300 flex items-start gap-2">
-                        <span className="mt-1 w-1 h-1 rounded-full bg-sage-400 shrink-0" />
+                        <span className="mt-1 w-1 h-1 rounded-full bg-navy-300 shrink-0" />
                         {isEn ? 'Compare 10+ insurers side by side' : 'Compara 10+ aseguradoras lado a lado'}
                       </li>
                       <li className="text-xs text-slate-300 flex items-start gap-2">
-                        <span className="mt-1 w-1 h-1 rounded-full bg-sage-400 shrink-0" />
+                        <span className="mt-1 w-1 h-1 rounded-full bg-navy-300 shrink-0" />
                         {isEn ? 'Checklist: 7 questions before switching' : 'Checklist: 7 preguntas antes de cambiar'}
                       </li>
                       <li className="text-xs text-slate-300 flex items-start gap-2">
-                        <span className="mt-1 w-1 h-1 rounded-full bg-sage-400 shrink-0" />
+                        <span className="mt-1 w-1 h-1 rounded-full bg-navy-300 shrink-0" />
                         {isEn ? 'Real savings examples by state' : 'Ejemplos reales de ahorro por estado'}
                       </li>
                     </ul>
@@ -165,7 +165,7 @@ export default function BlogFilters({ lang, posts, allPostsCount, categories, ca
                   <div>
                     <a
                       href={isEn ? '/en#cotizador' : '/es#cotizador'}
-                      className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-white text-slate-900 text-xs font-semibold hover:bg-sage-50 transition-all active:scale-95"
+                      className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-white text-slate-900 text-xs font-semibold hover:bg-navy-50 transition-all active:scale-95"
                     >
                       <Mail className="w-3.5 h-3.5" />
                       {isEn ? 'Get free comparison' : 'Obtener comparacion gratis'}
@@ -181,7 +181,7 @@ export default function BlogFilters({ lang, posts, allPostsCount, categories, ca
                 className="group bg-white rounded-[24px] overflow-hidden border border-stone-200/60 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
               >
                 {/* Image / placeholder */}
-                <div className="relative h-48 overflow-hidden bg-gradient-to-br from-sage-50 to-sage-100 shrink-0">
+                <div className="relative h-48 overflow-hidden bg-gradient-to-br from-navy-50 to-navy-100 shrink-0">
                   {post.coverImage ? (
                     <img
                       src={post.coverImage}
@@ -191,10 +191,10 @@ export default function BlogFilters({ lang, posts, allPostsCount, categories, ca
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
                       <div className="text-center">
-                        <div className="w-10 h-10 rounded-xl border-2 border-sage-300/40 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-                          <div className="w-3.5 h-3.5 rounded-md bg-sage-300/30" />
+                        <div className="w-10 h-10 rounded-xl border-2 border-navy-200/40 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
+                          <div className="w-3.5 h-3.5 rounded-md bg-navy-200/30" />
                         </div>
-                        <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-sage-500/50">
+                        <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-navy-500/50">
                           {post.category}
                         </span>
                       </div>
@@ -223,7 +223,7 @@ export default function BlogFilters({ lang, posts, allPostsCount, categories, ca
                       {categories.find((c) => c.slug === post.category)?.label ?? post.category}
                     </span>
                   </div>
-                  <h2 className="text-lg font-normal text-slate-900 tracking-tight leading-snug mb-3 group-hover:text-sage-800 transition-colors line-clamp-2">
+                  <h2 className="text-lg font-normal text-slate-900 tracking-tight leading-snug mb-3 group-hover:text-navy-500 transition-colors line-clamp-2">
                     {post.title}
                   </h2>
                   <p className="text-xs sm:text-[13px] text-slate-500 leading-relaxed flex-grow line-clamp-3">

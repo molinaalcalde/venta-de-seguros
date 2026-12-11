@@ -63,7 +63,7 @@ export default function BlogHeader({ lang }: { lang: Lang }) {
                 href={href}
                 className={`px-3.5 py-2 text-[13px] font-medium rounded-xl transition-all duration-200 ${
                   label === 'Blog'
-                    ? 'text-sage-800 bg-sage-50'
+                    ? 'text-navy-500 bg-navy-50'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                 }`}
               >

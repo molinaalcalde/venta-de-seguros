@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,9 +6,9 @@
 
 /* Editorial typography */
 .font-editorial-italic {
-  font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif;
-  font-style: italic;
-  letter-spacing: -0.015em;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
 .tracking-tight-title {
@@ -34,8 +34,17 @@ html {
 
 /* Custom selection color */
 ::selection {
-  background-color: #d1e3d4;
-  color: #17281b;
+  background-color: #c0d4e6;
+  color: #001C37;
+}
+
+/* Label uppercase tracking (VANTIZ style) */
+.label-caps {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
 }
 
 /* Hide scrollbar for filter strips (no-scrollbar utility) */

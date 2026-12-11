@@ -389,7 +389,7 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
                   <p className="text-sm text-slate-600 leading-relaxed font-light">{isEn ? 'Rates hit a 47-year high. Most drivers pay the increase without ever shopping around. We compare 10+ carriers for your exact situation in 5 minutes — and check back every year.' : 'La mayoría paga el aumento de su seguro sin cuestionar. Comparamos 10 o más aseguradoras por ti en 5 minutos y revisamos tu póliza cada año. Sin costo para ti.'}</p>
                   <ul className="space-y-2 text-sm text-slate-600 pt-2">
                     {(isEn ? ['We shop 10+ carriers so you don\'t have to', 'Annual rate review, every 12 months', 'Someone in your corner when you file a claim', 'No credit check, no commitment'] : ['Comparamos 10 o más aseguradoras por ti', 'Revisión anual de tu póliza incluida', 'Atención en español en todo el proceso', 'ITIN y licencia extranjera aceptados']).map(b => (
-                      <li key={b} className="flex items-center gap-2"><svg className="w-4 h-4 text-sage-800 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>{b}</li>
+                      <li key={b} className="flex items-center gap-2"><svg className="w-4 h-4 text-navy-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>{b}</li>
                     ))}
                   </ul>
                 </div>
@@ -413,7 +413,7 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
                   <p className="text-sm text-slate-600 leading-relaxed font-light">{isEn ? 'An emergency vet surgery can cost $1,500 to $5,000 (CareCredit, 2024). Visit any licensed vet in the U.S. or Canada, pay the bill, and get up to 90% back. No network restrictions. We help you choose the right reimbursement level. Subject to terms and conditions.' : 'Una cirugía de emergencia veterinaria puede costar entre $1,500 y $5,000 (CareCredit, 2024). Lleva a tu mascota a cualquier veterinario con licencia en EE.UU., sin red restringida. Pagas la factura y recibes hasta el 90% de reembolso. Sujeto a términos y condiciones.'}</p>
                   <ul className="space-y-2 text-sm text-slate-600 pt-2">
                     {(isEn ? ['Up to 90% reimbursement on covered expenses', 'Any licensed vet in the U.S. and Canada', 'Covers accidents, illness, dental and prescriptions', 'Submit claims online in minutes'] : ['Hasta el 90% de reembolso en gastos cubiertos', 'Cubre consultas, cirugías, vacunas y medicamentos', 'Cualquier veterinario con licencia en EE.UU. o Canadá', 'Envía tus reclamos en línea en minutos']).map(b => (
-                      <li key={b} className="flex items-center gap-2"><svg className="w-4 h-4 text-sage-800 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>{b}</li>
+                      <li key={b} className="flex items-center gap-2"><svg className="w-4 h-4 text-navy-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>{b}</li>
                     ))}
                   </ul>
                 </div>
@@ -441,7 +441,7 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
                   <p className="text-sm text-slate-600 leading-relaxed font-light">{isEn ? 'More affordable than most people expect. A healthy 30-year-old can get $500,000 in coverage for around $30 a month. We compare term and permanent life options from multiple carriers. Subject to terms and conditions.' : 'El 72% de los latinos calcula el precio cinco veces más caro de lo que es (LIMRA). Una persona sana de 30 años paga alrededor de $30/mes por $500,000 de cobertura. Y si te enferman antes, puedes usar el dinero mientras sigues vivo. Sujeto a términos y condiciones.'}</p>
                   <ul className="space-y-2 text-sm text-slate-600 pt-2">
                     {(isEn ? ['Term and permanent life options available', 'Living benefits available on qualifying policies', 'Coverage stays with you even if you change jobs', 'Licensed agent explains your options in plain English'] : ['Term y permanente: te explicamos cuál te conviene', 'Living Benefits: el dinero lo usas tú si te enferman', 'Beneficiarios en cualquier país del mundo', 'ITIN aceptado, sin examen médico en muchos planes']).map(b => (
-                      <li key={b} className="flex items-center gap-2"><svg className="w-4 h-4 text-sage-800 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>{b}</li>
+                      <li key={b} className="flex items-center gap-2"><svg className="w-4 h-4 text-navy-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>{b}</li>
                     ))}
                   </ul>
                 </div>
@@ -465,7 +465,7 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
                   <p className="text-sm text-slate-600 leading-relaxed font-light">{isEn ? 'One defended lawsuit costs $75,000+ on average, even when you win. We compare multiple carriers for your specific industry so you know exactly what you\'re covered for. Sujeto a términos y condiciones.' : 'Una demanda puede vaciarte las cuentas, aunque tengas LLC. Comparamos múltiples aseguradoras para proteger tu negocio por lo que realmente vale, en español, desde el primer día. Sujeto a términos y condiciones.'}</p>
                   <ul className="space-y-2 text-sm text-slate-600 pt-2">
                     {(isEn ? ['GL, BOP, Workers Comp compared across carriers', 'COI issued in under 24 hours', 'Coverage for every industry — restaurants to contractors', 'One agent for all your business coverage needs'] : ['Responsabilidad Civil (GL), BOP y Workers Comp', 'COI en menos de 24 horas para landlords y contratos', 'ITIN o EIN aceptados', 'Workers Comp cuando contratas tu primer empleado']).map(b => (
-                      <li key={b} className="flex items-center gap-2"><svg className="w-4 h-4 text-sage-800 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>{b}</li>
+                      <li key={b} className="flex items-center gap-2"><svg className="w-4 h-4 text-navy-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>{b}</li>
                     ))}
                   </ul>
                 </div>
@@ -488,7 +488,7 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
                   <p className="text-sm text-slate-600 leading-relaxed font-light">{isEn ? 'Personal auto policies do not cover business use. If your employees or drivers use vehicles for work, your personal policy may not cover a claim. We help you find the right commercial auto coverage.' : 'Tu negocio también necesita protección en el camino. Si utilizas vehículos para trabajar, te ayudamos a encontrar opciones de seguro según tu actividad, los conductores y el uso de cada vehículo. Desde una van hasta una flota de camiones, comparamos coberturas para las necesidades de tu operación. Coberturas sujetas a disponibilidad, evaluación y condiciones de la póliza.'}</p>
                   <ul className="space-y-2 text-sm text-slate-600 pt-2">
                     {(isEn ? ['Covers vans, trucks, fleets and gig drivers', 'Hired and Non-Owned Auto (HNOA) coverage available', 'Business liability for work-related vehicle incidents', 'One contact for all claims and renewals'] : ['Opciones para vans, pickups, camiones y flotas', 'Seguros para contratistas, servicios, entregas y mudanzas', 'Evaluación de los vehículos y conductores de tu negocio']).map(b => (
-                      <li key={b} className="flex items-center gap-2"><svg className="w-4 h-4 text-sage-800 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>{b}</li>
+                      <li key={b} className="flex items-center gap-2"><svg className="w-4 h-4 text-navy-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>{b}</li>
                     ))}
                   </ul>
                 </div>
@@ -511,7 +511,7 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
                   <p className="text-sm text-slate-600 leading-relaxed font-light">{isEn ? 'We help you find a plan that fits your needs and your budget. Whether you need individual, family or small group coverage, we compare plans from multiple carriers and walk you through your options at no cost.' : 'Cuidar de ti y de tu familia empieza por conocer tu cobertura. Te ayudamos a revisar qué incluye cada plan, qué médicos puedes visitar y cuánto pagarías por la atención.'}</p>
                   <ul className="space-y-2 text-sm text-slate-600 pt-2">
                     {(isEn ? ['Individual, family and small group plans', 'ACA marketplace and private plan options', 'Side-by-side plan comparison at no cost', 'Annual review to make sure your plan still fits'] : ['Opciones individuales y familiares', 'Alternativas sin SSN, según los requisitos del plan', 'Orientación sobre consultas, medicamentos y hospitalización']).map(b => (
-                      <li key={b} className="flex items-center gap-2"><svg className="w-4 h-4 text-sage-800 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>{b}</li>
+                      <li key={b} className="flex items-center gap-2"><svg className="w-4 h-4 text-navy-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>{b}</li>
                     ))}
                   </ul>
                   {!isEn && <p className="text-xs text-slate-400 font-light pt-3">Beneficios y disponibilidad según el producto.</p>}
@@ -536,7 +536,7 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
                   <p className="text-sm text-slate-600 leading-relaxed font-light">{isEn ? 'A root canal can cost $1,000 to $1,500. A dental implant, $3,000 to $5,000 without coverage (FAIR Health / Delta Dental). Preventive care today prevents expensive procedures tomorrow. We help you find affordable dental plans that cover cleanings, basic and major procedures. Subject to terms and conditions.' : 'Una endodoncia puede costar entre $1,000 y $1,500. Un implante dental, entre $3,000 y $5,000 (FAIR Health / Delta Dental). El 74% de adultos hispanos evita el dentista por el costo. Te ayudamos a encontrar un plan que cubra desde limpiezas preventivas hasta procedimientos mayores. Sujeto a términos y condiciones.'}</p>
                   <ul className="space-y-2 text-sm text-slate-600 pt-2">
                     {(isEn ? ['Preventive cleanings with no waiting period', 'Basic and major procedure coverage included', 'Individual and family plans available', 'ITIN accepted, no SSN required'] : ['Limpieza preventiva incluida, sin período de espera', 'Tratamientos mayores con deducible bajo', 'Toda la familia en un solo plan']).map(b => (
-                      <li key={b} className="flex items-center gap-2"><svg className="w-4 h-4 text-sage-800 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>{b}</li>
+                      <li key={b} className="flex items-center gap-2"><svg className="w-4 h-4 text-navy-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>{b}</li>
                     ))}
                   </ul>
                 </div>
@@ -560,7 +560,7 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
                   <p className="text-sm text-slate-600 leading-relaxed font-light">{isEn ? 'Your landlord\'s policy covers the walls. Not your stuff. The average renter owns $20,000 to $30,000 in personal belongings (Insurance Information Institute). Bundle renters + auto with one carrier and unlock multi-policy discounts. Subject to terms and conditions.' : 'El landlord cubre las paredes. Tus cosas, no. Tus pertenencias valen en promedio entre $20,000 y $30,000 (Insurance Information Institute). Combina renters + auto con la misma aseguradora y accede a descuentos por paquete. Sujeto a términos y condiciones.'}</p>
                   <ul className="space-y-2 text-sm text-slate-600 pt-2">
                     {(isEn ? ['Homeowners, renters and condo options available', 'Bundle discount applied to both policies', 'Independent agent shops multiple carriers', 'One contact for both policies and claims'] : ['Descuento por combinar renters + auto en una aseguradora', 'Cubre ropa, laptop y muebles, no solo las paredes', 'Sin SSN, acepta ITIN']).map(b => (
-                      <li key={b} className="flex items-center gap-2"><svg className="w-4 h-4 text-sage-800 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>{b}</li>
+                      <li key={b} className="flex items-center gap-2"><svg className="w-4 h-4 text-navy-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>{b}</li>
                     ))}
                   </ul>
                 </div>
@@ -595,8 +595,8 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
               { icon: ShieldCheck, title: 'Sin SSN para cotizar', desc: 'Cotiza sin número de seguro social. Aceptamos ITIN y trabajamos con familias en todas las situaciones migratorias.' },
               { icon: Heart, title: 'Comunidad primero', desc: 'Entendemos los desafíos de construir una vida en un país nuevo. Estamos aquí para proteger lo que con tanto esfuerzo has logrado.' },
             ]).map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="bg-[#f4f8f4] rounded-[24px] p-7 flex flex-col gap-4">
-                <div className="w-11 h-11 rounded-2xl bg-white border border-sage-200 flex items-center justify-center shadow-sm"><Icon className="w-5 h-5 text-slate-800" aria-hidden="true" /></div>
+              <div key={title} className="bg-navy-50 rounded-[24px] p-7 flex flex-col gap-4">
+                <div className="w-11 h-11 rounded-2xl bg-white border border-navy-100 flex items-center justify-center shadow-sm"><Icon className="w-5 h-5 text-slate-800" aria-hidden="true" /></div>
                 <div><h3 className="text-sm font-semibold text-slate-900">{title}</h3><p className="text-xs text-slate-500 mt-1.5 leading-relaxed">{desc}</p></div>
               </div>
             ))}
@@ -642,7 +642,7 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
       </section>
 
       {/* ── Meet Maria Fernanda ── */}
-      <section className="py-20 lg:py-28 bg-[#f4f8f4] border-t border-stone-200/60">
+      <section className="py-20 lg:py-28 bg-navy-50 border-t border-stone-200/60">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             {/* Photo / Avatar */}
@@ -672,7 +672,7 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
               <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-normal text-slate-900 tracking-tight leading-tight">
                 {(isEn ? MARIA_BIO_EN : MARIA_BIO_ES).name}
                 <br />
-                <span className="font-editorial-italic font-normal text-[#3d6b42]">
+                <span className="font-editorial-italic font-normal text-navy-500">
                   {(isEn ? MARIA_BIO_EN : MARIA_BIO_ES).subtitle}
                 </span>
               </h2>
@@ -682,7 +682,7 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-light max-w-lg">
                 {(isEn ? MARIA_BIO_EN : MARIA_BIO_ES).bio}
               </p>
-              <blockquote className="mt-6 border-l-2 border-[#3d6b42] pl-4 text-sm text-slate-700 font-light italic leading-relaxed">
+              <blockquote className="mt-6 border-l-2 border-navy-500 pl-4 text-sm text-slate-700 font-light italic leading-relaxed">
                 {(isEn ? MARIA_BIO_EN : MARIA_BIO_ES).quote}
               </blockquote>
               <div className="mt-8 flex flex-wrap gap-4 items-center">
@@ -712,7 +712,7 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
         <div className="max-w-5xl mx-auto px-6">
           <div className="bg-white rounded-[32px] p-8 sm:p-12 shadow-sm border border-stone-200/70">
             <div className="max-w-xl mx-auto text-center mb-8">
-              <span className="text-xs font-semibold uppercase tracking-widest text-sage-800">{isEn ? 'FREE QUOTE · NO COMMITMENT · NO CREDIT CHECK' : 'Cotización Online · Sin SSN · En Español'}</span>
+              <span className="text-xs font-semibold uppercase tracking-widest text-navy-500">{isEn ? 'FREE QUOTE · NO COMMITMENT · NO CREDIT CHECK' : 'Cotización Online · Sin SSN · En Español'}</span>
               <h3 className="text-2xl sm:text-3xl font-normal text-slate-900 mt-2 tracking-tight">
                 {isEn ? <>Your personalized{' '}<span className="font-editorial-italic">insurance quote</span></> : <>Tu cotización{' '}<span className="font-editorial-italic">personalizada</span></>}
               </h3>
@@ -736,7 +736,7 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
             <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-400">
-              <span className="flex items-center gap-1.5"><Lock className="w-3.5 h-3.5 text-sage-800" aria-hidden="true" />{isEn ? 'No credit check' : 'Sin SSN, aceptamos ITIN'}</span>
+              <span className="flex items-center gap-1.5"><Lock className="w-3.5 h-3.5 text-navy-500" aria-hidden="true" />{isEn ? 'No credit check' : 'Sin SSN, aceptamos ITIN'}</span>
               <span>·</span>
               <span>{isEn ? 'No commitment' : 'Atención 100% en español'}</span>
               <span>·</span>
@@ -757,10 +757,10 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
           </div>
           <div className="space-y-4">
             {faqItems.map(({ n, q, a, open }) => (
-              <details key={n} className="group bg-white rounded-2xl p-6 border border-stone-200/70 shadow-sm hover:shadow-md transition-all duration-200 open:bg-sage-50/40 open:border-sage-300" open={open}>
+              <details key={n} className="group bg-white rounded-2xl p-6 border border-stone-200/70 shadow-sm hover:shadow-md transition-all duration-200 open:bg-navy-50/40 open:border-navy-200" open={open}>
                 <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm sm:text-base text-slate-900 select-none">
                   <span className="flex items-center gap-3">
-                    <span className="w-7 h-7 rounded-full bg-sage-100 text-sage-800 flex items-center justify-center text-xs font-bold shrink-0">{n}</span>
+                    <span className="w-7 h-7 rounded-full bg-navy-100 text-navy-500 flex items-center justify-center text-xs font-bold shrink-0">{n}</span>
                     {q}
                   </span>
                   <span className="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 group-open:rotate-45 transition-transform duration-200 text-lg font-light leading-none shrink-0">+</span>

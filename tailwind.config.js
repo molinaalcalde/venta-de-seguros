@@ -8,22 +8,34 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-        serif: ['"Newsreader"', '"Cormorant Garamond"', 'serif'],
+        sans: ['Manrope', 'sans-serif'],
+        body: ['Inter', 'sans-serif'],
       },
       colors: {
-        sage: {
-          50: '#f4f8f4',
-          100: '#e5efe6',
-          200: '#d1e3d4',
-          300: '#b2d1b7',
-          500: '#53825d',
-          800: '#233d28',
-          900: '#17281b',
+        navy: {
+          50: '#e6eef5',
+          100: '#c0d4e6',
+          200: '#8bb3d4',
+          300: '#5692c2',
+          400: '#2a74ad',
+          500: '#09355c',
+          600: '#072d4f',
+          700: '#052340',
+          800: '#001c37',
+          900: '#001227',
+        },
+        accent: {
+          DEFAULT: '#004B87',
+          light: '#1a6bab',
+        },
+        gold: {
+          DEFAULT: '#FBBF24',
+          light: '#FCD34D',
         },
         canvas: {
-          DEFAULT: '#fcfcfd',
-          card: '#eef5ef',
+          DEFAULT: '#F8F9FA',
+          card: '#F3F4F5',
+          dark: '#001C37',
         },
       },
       borderRadius: {
