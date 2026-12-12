@@ -326,6 +326,7 @@ export default function InsurancePage({ config, lang = 'es' }: { config: Insuran
   const [quoteOpen, setQuoteOpen]   = useState(false);
   const [openFaq, setOpenFaq]       = useState<number | null>(null);
   const [scrolled, setScrolled]     = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const t = THEMES[config.theme];
   const isEn = lang === 'en';
 
@@ -334,6 +335,16 @@ export default function InsurancePage({ config, lang = 'es' }: { config: Insuran
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [mobileMenuOpen]);
 
   const serviceSchema = {
     '@context': 'https://schema.org',
@@ -405,17 +416,27 @@ export default function InsurancePage({ config, lang = 'es' }: { config: Insuran
                   <ArrowLeft weight="regular" className={`w-4 h-4 transition-colors ${navTransparent ? 'text-white/70 group-hover:text-white' : 'text-slate-400 group-hover:text-slate-700'}`} />
                   <img src="/logo.png" alt="Maria Fernanda Insurance Consulting" className={`h-8 w-auto transition-all duration-300 ${navTransparent ? 'brightness-0 invert' : ''}`} />
                 </Link>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2">
                   <LanguageSwitcher scrolled={!navTransparent} />
                   <button
                     onClick={() => setQuoteOpen(true)}
-                    className={`px-4 py-2 rounded-full text-xs font-semibold transition-all shadow-sm ${
+                    className={`px-4 py-2 rounded-full text-xs font-bold transition-all shadow-sm ${
                       navTransparent
                         ? 'bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-sm'
-                        : 'bg-slate-900 hover:bg-slate-800 text-white'
+                        : 'bg-navy-500 hover:bg-navy-600 text-white'
                     }`}
                   >
                     {isEn ? 'Get a quote' : 'Cotizar gratis'}
+                  </button>
+                  <button
+                    className={`lg:hidden flex flex-col gap-[5px] p-3 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-all duration-200 ${navTransparent ? 'hover:bg-white/10' : 'hover:bg-slate-100'}`}
+                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    aria-label={mobileMenuOpen ? (isEn ? 'Close menu' : 'Cerrar menú') : (isEn ? 'Open menu' : 'Abrir menú')}
+                    aria-expanded={mobileMenuOpen}
+                  >
+                    <span className={`block w-5 h-[2px] rounded-full transition-all duration-300 origin-center ${navTransparent ? 'bg-white' : 'bg-navy-800'} ${mobileMenuOpen ? 'rotate-45 translate-y-[7px]' : ''}`} />
+                    <span className={`block w-5 h-[2px] rounded-full transition-all duration-300 ${navTransparent ? 'bg-white' : 'bg-navy-800'} ${mobileMenuOpen ? 'opacity-0 scale-0' : ''}`} />
+                    <span className={`block w-5 h-[2px] rounded-full transition-all duration-300 origin-center ${navTransparent ? 'bg-white' : 'bg-navy-800'} ${mobileMenuOpen ? '-rotate-45 -translate-y-[7px]' : ''}`} />
                   </button>
                 </div>
               </div>
@@ -424,7 +445,52 @@ export default function InsurancePage({ config, lang = 'es' }: { config: Insuran
         );
       })()}
 
-      <main className={`${config.heroVideo ? '' : 'pt-14'} bg-[#fafbfa] min-h-screen`}>
+      {/* ── Mobile Menu Overlay ── */}
+      <div className={`fixed inset-0 z-40 lg:hidden transition-all duration-300 ${mobileMenuOpen ? 'visible' : 'invisible pointer-events-none'}`}>
+        <div
+          className={`absolute inset-0 bg-navy-800/60 backdrop-blur-sm transition-opacity duration-300 ${mobileMenuOpen ? 'opacity-100' : 'opacity-0'}`}
+          onClick={() => setMobileMenuOpen(false)}
+        />
+        <div className={`absolute top-0 right-0 h-full w-[300px] max-w-[85vw] bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-out ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+          <div className="flex items-center justify-between px-6 h-14 border-b border-slate-100/80">
+            <span className="font-sans font-bold text-navy-800 text-sm tracking-tight">{isEn ? 'Menu' : 'Menú'}</span>
+            <button
+              onClick={() => setMobileMenuOpen(false)}
+              className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-400 hover:text-navy-800 hover:bg-slate-50 transition-all"
+              aria-label={isEn ? 'Close menu' : 'Cerrar menú'}
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+          </div>
+          <nav className="flex flex-col px-4 py-4 gap-0.5 flex-1 overflow-y-auto">
+            <Link href={isEn ? '/en' : '/'} onClick={() => setMobileMenuOpen(false)} className="py-3 px-4 rounded-xl text-[15px] font-medium text-slate-700 hover:text-navy-800 hover:bg-navy-50 transition-all">
+              {isEn ? 'Home' : 'Inicio'}
+            </Link>
+            <div className="mt-2 mb-1 px-4">
+              <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400">{isEn ? 'Coverage' : 'Coberturas'}</span>
+            </div>
+            {footerLinks.map(({ href, label }) => (
+              <Link key={href} href={href} onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-4 rounded-xl text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-navy-50 transition-all active:scale-[0.98]">
+                {label}
+              </Link>
+            ))}
+            <Link href={`/${lang}/blog`} onClick={() => setMobileMenuOpen(false)} className="mt-2 py-3 px-4 rounded-xl text-[15px] font-medium text-slate-700 hover:text-navy-800 hover:bg-navy-50 transition-all">
+              Blog
+            </Link>
+          </nav>
+          <div className="px-5 pb-8 pt-2 border-t border-slate-100/80">
+            <button
+              onClick={() => { setMobileMenuOpen(false); setQuoteOpen(true); }}
+              className="w-full py-3.5 rounded-xl bg-navy-500 text-white text-sm font-bold text-center flex items-center justify-center gap-2 hover:bg-navy-600 transition-all active:scale-[0.98] shadow-lg shadow-navy-500/20"
+            >
+              {isEn ? 'Get a Free Quote' : 'Cotizar gratis'}
+              <ArrowRight weight="bold" className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <main className={`${config.heroVideo ? '' : 'pt-14'} bg-canvas min-h-screen`}>
 
         {/* ── Hero ──────────────────────────────────────────────────── */}
         <section className="relative border-b border-slate-100 overflow-hidden">
@@ -513,7 +579,7 @@ export default function InsurancePage({ config, lang = 'es' }: { config: Insuran
         )}
 
         {/* ── Feature blocks (alternating) ─────────────────────────── */}
-        <section className="bg-[#fafbfa] py-16 md:py-24">
+        <section className="bg-canvas py-16 md:py-24">
           <div className="max-w-5xl mx-auto px-5 lg:px-8">
             {config.featuresHeading && (
               <div className="mb-16 md:mb-20">

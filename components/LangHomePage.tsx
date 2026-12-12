@@ -50,6 +50,16 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [mobileMenuOpen]);
+
   useEffect(() => {
     const sectionIds = ['soluciones', 'coberturas-destacadas', 'por-que-aegis', 'faq'];
     const observers: IntersectionObserver[] = [];
@@ -222,16 +232,21 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
             </nav>
             <div className="flex items-center gap-2">
               <LanguageSwitcher scrolled={scrolled} />
-              <button onClick={() => openQuote(undefined, 'desktop_nav')} className={`hidden lg:flex items-center gap-2 px-5 py-2 text-[13px] font-semibold rounded-full transition-all duration-200 active:scale-95 ${scrolled ? 'bg-slate-900 text-white hover:bg-slate-700' : 'bg-white text-slate-900 hover:bg-white/90 shadow-lg'}`}>
+              <button onClick={() => openQuote(undefined, 'desktop_nav')} className={`hidden lg:flex items-center gap-2 px-5 py-2 text-[13px] font-bold rounded-full transition-all duration-200 active:scale-95 ${scrolled ? 'bg-navy-500 text-white hover:bg-navy-600' : 'bg-white text-navy-800 hover:bg-white/90 shadow-lg'}`}>
                 {isEn ? 'Get a Quote' : 'Cotizar Ahora'}
               </button>
-              <button onClick={() => openQuote(undefined, 'mobile_nav')} className={`lg:hidden flex items-center px-4 py-2 min-h-[44px] text-xs font-semibold rounded-full transition-all duration-200 active:scale-95 ${scrolled ? 'bg-slate-900 text-white' : 'bg-white text-slate-900 shadow-lg'}`}>
+              <button onClick={() => openQuote(undefined, 'mobile_nav')} className={`lg:hidden flex items-center px-4 py-2 min-h-[44px] text-xs font-semibold rounded-full transition-all duration-200 active:scale-95 ${scrolled ? 'bg-navy-500 text-white' : 'bg-white text-navy-800 shadow-lg'}`}>
                 {isEn ? 'Quote' : 'Cotizar'}
               </button>
-              <button className="lg:hidden flex flex-col gap-[5px] p-3 min-h-[44px] min-w-[44px] items-center justify-center transition-all" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label={isEn ? 'Open menu' : 'Abrir menú'}>
-                <span className={`block w-5 h-[1.5px] transition-all duration-300 ${scrolled ? 'bg-slate-900' : 'bg-white'} ${mobileMenuOpen ? 'rotate-45 translate-y-[6.5px]' : ''}`}></span>
-                <span className={`block w-5 h-[1.5px] transition-all duration-300 ${scrolled ? 'bg-slate-900' : 'bg-white'} ${mobileMenuOpen ? 'opacity-0' : ''}`}></span>
-                <span className={`block w-5 h-[1.5px] transition-all duration-300 ${scrolled ? 'bg-slate-900' : 'bg-white'} ${mobileMenuOpen ? '-rotate-45 -translate-y-[6.5px]' : ''}`}></span>
+              <button
+                className={`lg:hidden flex flex-col gap-[5px] p-3 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-all duration-200 ${scrolled ? 'hover:bg-slate-100' : 'hover:bg-white/10'}`}
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-label={mobileMenuOpen ? (isEn ? 'Close menu' : 'Cerrar menú') : (isEn ? 'Open menu' : 'Abrir menú')}
+                aria-expanded={mobileMenuOpen}
+              >
+                <span className={`block w-5 h-[2px] rounded-full transition-all duration-300 origin-center ${scrolled ? 'bg-navy-800' : 'bg-white'} ${mobileMenuOpen ? 'rotate-45 translate-y-[7px]' : ''}`} />
+                <span className={`block w-5 h-[2px] rounded-full transition-all duration-300 ${scrolled ? 'bg-navy-800' : 'bg-white'} ${mobileMenuOpen ? 'opacity-0 scale-0' : ''}`} />
+                <span className={`block w-5 h-[2px] rounded-full transition-all duration-300 origin-center ${scrolled ? 'bg-navy-800' : 'bg-white'} ${mobileMenuOpen ? '-rotate-45 -translate-y-[7px]' : ''}`} />
               </button>
             </div>
           </div>
@@ -239,42 +254,65 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
       </header>
 
       {/* ── Mobile Menu Overlay ── */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden">
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)} />
-          <div className="absolute top-0 right-0 h-full w-72 bg-white shadow-2xl flex flex-col">
-            <div className="flex items-center justify-between px-6 h-16 border-b border-slate-100">
-              <span className="font-medium text-slate-900">{isEn ? 'Menu' : 'Menú'}</span>
-              <button onClick={() => setMobileMenuOpen(false)} className="p-3 min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-500 hover:text-slate-900">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" /></svg>
-              </button>
-            </div>
-            <nav className="flex flex-col px-6 py-8 gap-1 flex-1">
-              {(isEn ? [
-                { label: 'Home', href: `/${lang}` },
-                { label: 'Coverage', href: '#coberturas-destacadas' },
-                { label: 'Why Us', href: '#por-que-aegis' },
-                { label: 'FAQ', href: '#faq' },
-                { label: 'Blog', href: '/en/blog' },
-              ] : [
-                { label: 'Inicio', href: `/${lang}` },
-                { label: 'Coberturas', href: '#coberturas-destacadas' },
-                { label: 'Por qué Nosotros', href: '#por-que-aegis' },
-                { label: 'FAQ', href: '#faq' },
-                { label: 'Blog', href: '/es/blog' },
-              ]).map(({ label, href }) => (
-                <a key={label} href={href} onClick={() => setMobileMenuOpen(false)} className="py-3.5 px-3 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-all border-b border-slate-100 last:border-0">{label}</a>
-              ))}
-            </nav>
-            <div className="px-6 pb-8">
-              <button onClick={() => { setMobileMenuOpen(false); openQuote(undefined, 'mobile_menu'); }} className="w-full py-3.5 rounded-xl bg-slate-900 text-white text-sm font-semibold text-center flex items-center justify-center gap-2 hover:bg-slate-800 transition-all">
-                {isEn ? 'Get a Free Quote' : 'Cotizar Ahora'}
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
+      <div className={`fixed inset-0 z-40 lg:hidden transition-all duration-300 ${mobileMenuOpen ? 'visible' : 'invisible pointer-events-none'}`}>
+        {/* Backdrop */}
+        <div
+          className={`absolute inset-0 bg-navy-800/60 backdrop-blur-sm transition-opacity duration-300 ${mobileMenuOpen ? 'opacity-100' : 'opacity-0'}`}
+          onClick={() => setMobileMenuOpen(false)}
+        />
+        {/* Drawer */}
+        <div className={`absolute top-0 right-0 h-full w-[300px] max-w-[85vw] bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-out ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+          {/* Header */}
+          <div className="flex items-center justify-between px-6 h-16 border-b border-slate-100/80">
+            <span className="font-sans font-bold text-navy-800 text-sm tracking-tight">{isEn ? 'Menu' : 'Menú'}</span>
+            <button
+              onClick={() => setMobileMenuOpen(false)}
+              className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-400 hover:text-navy-800 hover:bg-slate-50 transition-all"
+              aria-label={isEn ? 'Close menu' : 'Cerrar menú'}
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+          </div>
+          {/* Nav links */}
+          <nav className="flex flex-col px-4 py-6 gap-0.5 flex-1">
+            {(isEn ? [
+              { label: 'Home', href: `/${lang}` },
+              { label: 'Coverage', href: '#coberturas-destacadas' },
+              { label: 'Why Us', href: '#por-que-aegis' },
+              { label: 'FAQ', href: '#faq' },
+              { label: 'Blog', href: '/en/blog' },
+            ] : [
+              { label: 'Inicio', href: `/${lang}` },
+              { label: 'Coberturas', href: '#coberturas-destacadas' },
+              { label: 'Por qué Nosotros', href: '#por-que-aegis' },
+              { label: 'FAQ', href: '#faq' },
+              { label: 'Blog', href: '/es/blog' },
+            ]).map(({ label, href }) => (
+              <a
+                key={label}
+                href={href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-3.5 px-4 rounded-xl text-[15px] font-medium text-slate-700 hover:text-navy-800 hover:bg-navy-50 transition-all active:scale-[0.98]"
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+          {/* Bottom CTA */}
+          <div className="px-5 pb-8 pt-2 border-t border-slate-100/80">
+            <button
+              onClick={() => { setMobileMenuOpen(false); openQuote(undefined, 'mobile_menu'); }}
+              className="w-full py-3.5 rounded-xl bg-navy-500 text-white text-sm font-bold text-center flex items-center justify-center gap-2 hover:bg-navy-600 transition-all active:scale-[0.98] shadow-lg shadow-navy-500/20"
+            >
+              {isEn ? 'Get a Free Quote' : 'Cotizar Ahora'}
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            <p className="text-[11px] text-slate-400 text-center mt-3 font-body">
+              {isEn ? 'Free · No commitment · 2 min' : 'Gratis · Sin compromiso · 2 min'}
+            </p>
           </div>
         </div>
-      )}
+      </div>
 
       {/* ── Hero — Full Bleed ── */}
       <div className="relative w-full min-h-[85svh] sm:min-h-[680px] lg:min-h-[860px] flex flex-col justify-between overflow-hidden bg-slate-900">
