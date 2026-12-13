@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const categoryColors: Record<string, string> = {
-  Guías: 'bg-sage-100 text-sage-800',
+  Guías: 'bg-navy-100 text-navy-500',
   Auto: 'bg-blue-50 text-blue-700',
   Vida: 'bg-violet-50 text-violet-700',
   Salud: 'bg-rose-50 text-rose-700',
@@ -104,7 +104,7 @@ const mdxComponents = {
   ),
   li: (props: React.HTMLAttributes<HTMLLIElement>) => (
     <li className="text-slate-600 text-[15px] leading-[1.8] flex items-start gap-2.5">
-      <span className="mt-[11px] w-1.5 h-1.5 rounded-full bg-sage-400 shrink-0" />
+      <span className="mt-[11px] w-1.5 h-1.5 rounded-full bg-navy-300 shrink-0" />
       <span {...props} />
     </li>
   ),
@@ -113,13 +113,13 @@ const mdxComponents = {
   ),
   blockquote: (props: React.HTMLAttributes<HTMLElement>) => (
     <blockquote
-      className="border-l-[3px] border-sage-400 pl-5 py-2 my-8 bg-sage-50/50 rounded-r-xl pr-5"
+      className="border-l-[3px] border-navy-300 pl-5 py-2 my-8 bg-navy-50/50 rounded-r-xl pr-5"
       {...props}
     />
   ),
   hr: () => <hr className="my-10 border-stone-200" />,
   a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
-    <a className="text-sage-700 underline underline-offset-2 decoration-sage-300 hover:decoration-sage-500 transition-colors" {...props} />
+    <a className="text-navy-500 underline underline-offset-2 decoration-navy-200 hover:decoration-navy-400 transition-colors" {...props} />
   ),
   table: (props: React.HTMLAttributes<HTMLTableElement>) => (
     <div className="my-6 overflow-x-auto rounded-xl border border-stone-200/60">
@@ -163,6 +163,15 @@ export default function ArticlePage({ params }: Props) {
     author: {
       '@type': 'Person',
       name: post.author ?? 'Maria Fernanda',
+      jobTitle: isEn ? 'Licensed Insurance Agent' : 'Agente de Seguros Licenciada',
+      worksFor: {
+        '@type': 'InsuranceAgency',
+        name: 'Maria Fernanda Insurance Consulting',
+        url: BASE_URL,
+      },
+      knowsAbout: isEn
+        ? ['car insurance', 'life insurance', 'health insurance', 'commercial insurance', 'pet insurance', 'ITIN insurance']
+        : ['seguros de auto', 'seguros de vida', 'seguros de salud', 'seguros comerciales', 'seguros de mascotas', 'seguros con ITIN'],
     },
     publisher: {
       '@type': 'Organization',
@@ -185,15 +194,15 @@ export default function ArticlePage({ params }: Props) {
     ],
   };
 
-  // Generate FAQ schema if content has FAQ-like patterns
-  const faqItems = extractFAQFromHeadings(headings);
+  // Generate FAQ schema from question headings + their answer content
+  const faqItems = extractFAQFromContent(post.content);
   const faqSchema = faqItems.length > 0 ? {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqItems.map((q) => ({
+    mainEntity: faqItems.map(({ question, answer }) => ({
       '@type': 'Question',
-      name: q,
-      acceptedAnswer: { '@type': 'Answer', text: '' },
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
     })),
   } : null;
 
@@ -231,7 +240,7 @@ export default function ArticlePage({ params }: Props) {
             <ChevronRight className="w-3 h-3 text-slate-600" />
             <Link href={`/${lang}/blog`} className="hover:text-slate-200 transition-colors">Blog</Link>
             <ChevronRight className="w-3 h-3 text-slate-600" />
-            <span className="text-sage-400 font-medium">{catLabel}</span>
+            <span className="text-navy-300 font-medium">{catLabel}</span>
           </nav>
 
           {/* Badge + reading time */}
@@ -297,9 +306,9 @@ export default function ArticlePage({ params }: Props) {
             <div>
               <h2 className="text-2xl sm:text-3xl font-light text-slate-900 tracking-tight">
                 {isEn ? (
-                  <>Continue <span className="font-serif italic text-sage-700">Exploring</span></>
+                  <>Continue <span className="font-sans font-extrabold text-navy-500">Exploring</span></>
                 ) : (
-                  <>Continua <span className="font-serif italic text-sage-700">Explorando</span></>
+                  <>Continua <span className="font-sans font-extrabold text-navy-500">Explorando</span></>
                 )}
               </h2>
               <p className="text-sm text-slate-500 mt-2 font-light">
@@ -323,7 +332,7 @@ export default function ArticlePage({ params }: Props) {
                 href={`/${lang}/blog/${r.slug}`}
                 className="group bg-white rounded-[20px] overflow-hidden border border-stone-200/60 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
               >
-                <div className="relative h-44 overflow-hidden bg-gradient-to-br from-sage-50 to-sage-100">
+                <div className="relative h-44 overflow-hidden bg-gradient-to-br from-navy-50 to-navy-100">
                   {r.coverImage ? (
                     <img
                       src={r.coverImage}
@@ -332,8 +341,8 @@ export default function ArticlePage({ params }: Props) {
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
-                      <div className="w-8 h-8 rounded-lg border-2 border-sage-300/30 flex items-center justify-center">
-                        <div className="w-3 h-3 rounded bg-sage-300/20" />
+                      <div className="w-8 h-8 rounded-lg border-2 border-navy-200/30 flex items-center justify-center">
+                        <div className="w-3 h-3 rounded bg-navy-200/20" />
                       </div>
                     </div>
                   )}
@@ -342,7 +351,7 @@ export default function ArticlePage({ params }: Props) {
                   </span>
                 </div>
                 <div className="p-5">
-                  <h3 className="text-sm font-medium text-slate-900 leading-snug group-hover:text-sage-800 transition-colors line-clamp-2 mb-2">
+                  <h3 className="text-sm font-medium text-slate-900 leading-snug group-hover:text-navy-500 transition-colors line-clamp-2 mb-2">
                     {r.title}
                   </h3>
                   <p className="text-[12px] text-slate-500 line-clamp-2 leading-relaxed mb-3">
@@ -374,9 +383,9 @@ export default function ArticlePage({ params }: Props) {
           <div className="text-center sm:text-left">
             <h2 className="text-2xl sm:text-3xl font-light text-white tracking-tight mb-2">
               {isEn ? (
-                <>Ready to <span className="font-serif italic text-sage-300">compare</span>?</>
+                <>Ready to <span className="font-sans font-extrabold text-navy-200">compare</span>?</>
               ) : (
-                <>¿Lista para <span className="font-serif italic text-sage-300">comparar</span>?</>
+                <>¿Lista para <span className="font-sans font-extrabold text-navy-200">comparar</span>?</>
               )}
             </h2>
             <p className="text-sm text-slate-400 leading-relaxed max-w-md font-light">
@@ -387,7 +396,7 @@ export default function ArticlePage({ params }: Props) {
           </div>
           <Link
             href={isEn ? '/en#cotizador' : '/es#cotizador'}
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-white text-slate-900 text-sm font-semibold hover:bg-sage-50 transition-all active:scale-95 shadow-md shrink-0"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-white text-slate-900 text-sm font-semibold hover:bg-navy-50 transition-all active:scale-95 shadow-md shrink-0"
           >
             {isEn ? 'Get a Quote' : 'Cotizar ahora'}
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -411,7 +420,7 @@ export default function ArticlePage({ params }: Props) {
                   { href: `/${lang}/seguros/mascotas`, label: isEn ? 'Pet Insurance' : 'Seguro de Mascotas' },
                 ].map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-xs text-slate-500 hover:text-sage-700 transition-colors">
+                    <Link href={link.href} className="text-xs text-slate-500 hover:text-navy-500 transition-colors">
                       {link.label}
                     </Link>
                   </li>
@@ -428,7 +437,7 @@ export default function ArticlePage({ params }: Props) {
                   .slice(0, 4)
                   .map((p) => (
                     <li key={p.slug}>
-                      <Link href={`/${lang}/blog/${p.slug}`} className="text-xs text-slate-500 hover:text-sage-700 transition-colors line-clamp-1">
+                      <Link href={`/${lang}/blog/${p.slug}`} className="text-xs text-slate-500 hover:text-navy-500 transition-colors line-clamp-1">
                         {p.title}
                       </Link>
                     </li>
@@ -442,7 +451,7 @@ export default function ArticlePage({ params }: Props) {
                   .slice(0, 4)
                   .map((p) => (
                     <li key={p.slug}>
-                      <Link href={`/${lang}/blog/${p.slug}`} className="text-xs text-slate-500 hover:text-sage-700 transition-colors line-clamp-1">
+                      <Link href={`/${lang}/blog/${p.slug}`} className="text-xs text-slate-500 hover:text-navy-500 transition-colors line-clamp-1">
                         {p.title}
                       </Link>
                     </li>
@@ -455,22 +464,22 @@ export default function ArticlePage({ params }: Props) {
               </h3>
               <ul className="space-y-2">
                 <li>
-                  <Link href={`/${lang}`} className="text-xs text-slate-500 hover:text-sage-700 transition-colors">
+                  <Link href={`/${lang}`} className="text-xs text-slate-500 hover:text-navy-500 transition-colors">
                     {isEn ? 'Home' : 'Inicio'}
                   </Link>
                 </li>
                 <li>
-                  <Link href={`/${lang}/blog`} className="text-xs text-slate-500 hover:text-sage-700 transition-colors">
+                  <Link href={`/${lang}/blog`} className="text-xs text-slate-500 hover:text-navy-500 transition-colors">
                     Blog
                   </Link>
                 </li>
                 <li>
-                  <Link href={`/${lang}/politica-de-privacidad`} className="text-xs text-slate-500 hover:text-sage-700 transition-colors">
+                  <Link href={`/${lang}/politica-de-privacidad`} className="text-xs text-slate-500 hover:text-navy-500 transition-colors">
                     {isEn ? 'Privacy Policy' : 'Politica de Privacidad'}
                   </Link>
                 </li>
                 <li>
-                  <Link href={`/${lang}/terminos-de-uso`} className="text-xs text-slate-500 hover:text-sage-700 transition-colors">
+                  <Link href={`/${lang}/terminos-de-uso`} className="text-xs text-slate-500 hover:text-navy-500 transition-colors">
                     {isEn ? 'Terms of Use' : 'Terminos de Uso'}
                   </Link>
                 </li>
@@ -484,9 +493,23 @@ export default function ArticlePage({ params }: Props) {
 }
 
 /** Extract questions from headings (headings that start with ¿ or contain ?) */
-function extractFAQFromHeadings(headings: { id: string; text: string }[]): string[] {
-  return headings
-    .filter((h) => h.text.startsWith('¿') || h.text.includes('?'))
-    .map((h) => h.text);
+function extractFAQFromContent(content: string): { question: string; answer: string }[] {
+  const sections = content.split(/^## /gm).slice(1);
+  return sections
+    .filter((s) => {
+      const title = s.split('\n')[0].trim();
+      return title.startsWith('¿') || title.includes('?');
+    })
+    .map((s) => {
+      const lines = s.split('\n');
+      const question = lines[0].trim();
+      const answerLines = lines.slice(1)
+        .filter((l) => l.trim() && !l.startsWith('##') && !l.startsWith('import ') && !l.startsWith('<'))
+        .map((l) => l.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/^[->*]\s*/, '').trim())
+        .filter(Boolean);
+      const answer = answerLines.slice(0, 5).join(' ').substring(0, 500);
+      return { question, answer };
+    })
+    .filter((faq) => faq.answer.length > 20);
 }
 
