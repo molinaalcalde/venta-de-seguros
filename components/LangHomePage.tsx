@@ -96,6 +96,7 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
   const [heroIndex, setHeroIndex] = useState(0);
   const videoRef0 = useRef<HTMLVideoElement | null>(null);
   const videoRef1 = useRef<HTMLVideoElement | null>(null);
+  const videoRef1Mobile = useRef<HTMLVideoElement | null>(null);
   const videoRef2 = useRef<HTMLVideoElement | null>(null);
   const videoRefs = [videoRef0, videoRef1, videoRef2];
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -119,6 +120,16 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
         el.pause();
       }
     });
+    // Handle slot 1 mobile video separately (has its own ref)
+    const mobileEl = videoRef1Mobile.current;
+    if (mobileEl) {
+      if (heroIndex === 1) {
+        mobileEl.currentTime = HERO_VIDEOS[1].startTime;
+        mobileEl.play().catch(() => {});
+      } else {
+        mobileEl.pause();
+      }
+    }
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => {
       setHeroIndex(prev => (prev + 1) % HERO_VIDEOS.length);
@@ -194,10 +205,10 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
 
       {/* ── Fixed Sticky Navbar ── */}
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-white/90 backdrop-blur-xl border-b border-slate-200/60 shadow-sm' : 'bg-white/5 backdrop-blur-md border-b border-white/10'}`}>
-        <div className="max-w-[1720px] mx-auto px-6 lg:px-10">
-          <div className="flex items-center justify-between h-16">
-            <a className="shrink-0" href={`/${lang}`}>
-              <Image src="/logo.png" alt="Maria Fernanda Insurance Consulting" width={160} height={40} className={`h-10 w-auto transition-all duration-300 ${scrolled ? '' : 'brightness-0 invert'}`} />
+        <div className="max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-10">
+          <div className="flex items-center justify-between h-16 gap-2">
+            <a className="shrink-0 min-w-0" href={`/${lang}`}>
+              <Image src="/logo.png" alt="Maria Fernanda Insurance Consulting" width={160} height={40} className={`h-8 sm:h-10 w-auto transition-all duration-300 ${scrolled ? '' : 'brightness-0 invert'}`} />
             </a>
             <nav aria-label={isEn ? 'Main navigation' : 'Navegación principal'} className="hidden lg:flex items-center gap-7">
               {(isEn ? [
@@ -230,12 +241,12 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
                 );
               })}
             </nav>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <LanguageSwitcher scrolled={scrolled} />
               <button onClick={() => openQuote(undefined, 'desktop_nav')} className={`hidden lg:flex items-center gap-2 px-5 py-2 text-[13px] font-bold rounded-full transition-all duration-200 active:scale-95 ${scrolled ? 'bg-navy-500 text-white hover:bg-navy-600' : 'bg-white text-navy-800 hover:bg-white/90 shadow-lg'}`}>
                 {isEn ? 'Get a Quote' : 'Cotizar Ahora'}
               </button>
-              <button onClick={() => openQuote(undefined, 'mobile_nav')} className={`lg:hidden flex items-center px-4 py-2 min-h-[44px] text-xs font-semibold rounded-full transition-all duration-200 active:scale-95 ${scrolled ? 'bg-navy-500 text-white' : 'bg-white text-navy-800 shadow-lg'}`}>
+              <button onClick={() => openQuote(undefined, 'mobile_nav')} className={`lg:hidden flex items-center px-3 py-1.5 min-h-[36px] text-[11px] font-semibold rounded-full transition-all duration-200 active:scale-95 whitespace-nowrap ${scrolled ? 'bg-navy-500 text-white' : 'bg-white text-navy-800 shadow-lg'}`}>
                 {isEn ? 'Quote' : 'Cotizar'}
               </button>
               <button
@@ -327,7 +338,8 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
           className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 hidden md:block ${heroIndex === 1 ? 'opacity-100' : 'opacity-0'}`}
         />
         {/* Slot 1 — mobile */}
-        <video src="/videos/hero2-mobile.mp4" muted playsInline loop preload="metadata"
+        <video ref={videoRef1Mobile} src="/videos/hero2-mobile.mp4" muted playsInline loop preload="metadata"
+          onLoadedMetadata={() => { const el = videoRef1Mobile.current; if (el) el.currentTime = HERO_VIDEOS[1].startTime; }}
           className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 md:hidden ${heroIndex === 1 ? 'opacity-100' : 'opacity-0'}`}
         />
         {/* Slot 2 */}
