@@ -89,7 +89,7 @@ export default function BlogHeader({ lang }: { lang: Lang }) {
 
             {/* CTA + Lang + hamburger */}
             <div className="flex items-center gap-2">
-              <LanguageSwitcher scrolled={true} />
+              <div className="hidden lg:block"><LanguageSwitcher scrolled={true} /></div>
               <Link
                 href={isEn ? '/en#cotizador' : '/es#cotizador'}
                 className="hidden lg:flex items-center gap-2 px-4 py-2 text-[13px] font-bold rounded-xl bg-navy-500 text-white hover:bg-navy-600 transition-all active:scale-95"

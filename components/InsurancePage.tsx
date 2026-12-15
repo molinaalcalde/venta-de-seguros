@@ -437,7 +437,7 @@ export default function InsurancePage({ config, lang = 'es' }: { config: Insuran
                   <img src="/logo.png" alt="Maria Fernanda Insurance Consulting" className={`h-8 w-auto transition-all duration-300 ${navTransparent ? 'brightness-0 invert' : ''}`} />
                 </Link>
                 <div className="flex items-center gap-2">
-                  <LanguageSwitcher scrolled={!navTransparent} />
+                  <div className="hidden lg:block"><LanguageSwitcher scrolled={!navTransparent} /></div>
                   <button
                     onClick={() => setQuoteOpen(true)}
                     className={`px-4 py-2 rounded-full text-xs font-bold transition-all shadow-sm ${

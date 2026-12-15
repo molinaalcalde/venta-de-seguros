@@ -7,6 +7,8 @@ import {
   Syringe, Pill, ArrowRight, MapPin, ArrowLeft, Star,
   Shield, Lock, Headset, CreditCard, Tooth, Heart, CurrencyDollar,
 } from '@phosphor-icons/react';
+import { usePathname } from 'next/navigation';
+import { Globe } from 'lucide-react';
 import QuoteModal from '@/components/QuoteModal';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
@@ -264,6 +266,15 @@ export default function MascotasLangPage({ params }: { params: { lang: string } 
   const [geoLoading, setGeoLoading] = useState(true);
   const [openFaq, setOpenFaq]       = useState<number | null>(null);
   const [scrolled, setScrolled]     = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const esHref = pathname.startsWith('/en') ? pathname.replace(/^\/en/, '/es') : pathname;
+  const enHref = pathname.startsWith('/es') ? pathname.replace(/^\/es/, '/en') : pathname;
+
+  useEffect(() => {
+    if (mobileMenuOpen) { document.body.style.overflow = 'hidden'; } else { document.body.style.overflow = ''; }
+    return () => { document.body.style.overflow = ''; };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     fetch('https://ip-api.com/json/?fields=regionCode')
@@ -277,6 +288,19 @@ export default function MascotasLangPage({ params }: { params: { lang: string } 
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // iOS video autoplay fix
+  useEffect(() => {
+    document.querySelectorAll('video').forEach((v) => {
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+      (v as HTMLVideoElement).muted = true;
+      (v as HTMLVideoElement).defaultMuted = true;
+    });
+    document.querySelectorAll<HTMLVideoElement>('video[autoplay]').forEach((v) => {
+      if (v.paused) v.play().catch(() => {});
+    });
   }, []);
 
   const isEligibleState = userState && FETCH_STATES.has(userState);
@@ -311,14 +335,72 @@ export default function MascotasLangPage({ params }: { params: { lang: string } 
               <img src="/logo.png" alt="Maria Fernanda Insurance Consulting" className={`h-8 w-auto transition-all duration-300 ${scrolled ? '' : 'brightness-0 invert'}`} />
             </Link>
             <div className="flex items-center gap-2">
-              <LanguageSwitcher scrolled={scrolled} />
+              <div className="hidden lg:block"><LanguageSwitcher scrolled={scrolled} /></div>
               <button onClick={() => setQuoteOpen(true)} className={`px-4 py-2 rounded-full text-xs font-semibold transition-all shadow-sm ${scrolled ? 'bg-slate-900 hover:bg-slate-800 text-white' : 'bg-white text-slate-900 hover:bg-white/90'}`}>
                 {c.navBack}
+              </button>
+              <button className={`lg:hidden flex flex-col gap-[5px] p-3 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-all duration-200 ${scrolled ? 'hover:bg-slate-100' : 'hover:bg-white/10'}`} onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label={mobileMenuOpen ? (isEn ? 'Close menu' : 'Cerrar menú') : (isEn ? 'Open menu' : 'Abrir menú')} aria-expanded={mobileMenuOpen}>
+                <span className={`block w-5 h-[2px] rounded-full transition-all duration-300 origin-center ${scrolled ? 'bg-navy-800' : 'bg-white'} ${mobileMenuOpen ? 'rotate-45 translate-y-[7px]' : ''}`} />
+                <span className={`block w-5 h-[2px] rounded-full transition-all duration-300 ${scrolled ? 'bg-navy-800' : 'bg-white'} ${mobileMenuOpen ? 'opacity-0 scale-0' : ''}`} />
+                <span className={`block w-5 h-[2px] rounded-full transition-all duration-300 origin-center ${scrolled ? 'bg-navy-800' : 'bg-white'} ${mobileMenuOpen ? '-rotate-45 -translate-y-[7px]' : ''}`} />
               </button>
             </div>
           </div>
         </div>
       </header>
+
+      {/* Mobile drawer */}
+      <div className={`fixed inset-0 z-[60] lg:hidden transition-all duration-300 ${mobileMenuOpen ? 'visible' : 'invisible pointer-events-none'}`}>
+        <div className={`absolute inset-0 bg-navy-800/60 backdrop-blur-sm transition-opacity duration-300 ${mobileMenuOpen ? 'opacity-100' : 'opacity-0'}`} onClick={() => setMobileMenuOpen(false)} />
+        <div className={`absolute top-0 right-0 h-full w-[300px] max-w-[85vw] bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-out ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+          <div className="flex items-center justify-between px-6 h-14 border-b border-slate-100/80">
+            <span className="font-sans font-bold text-navy-800 text-sm tracking-tight">{isEn ? 'Menu' : 'Menú'}</span>
+            <button onClick={() => setMobileMenuOpen(false)} className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-400 hover:text-navy-800 hover:bg-slate-50 transition-all" aria-label={isEn ? 'Close menu' : 'Cerrar menú'}>
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+          </div>
+          <div className="flex items-center gap-3 mx-4 mt-4 px-4 py-2.5 rounded-xl bg-slate-50">
+            <Globe className="w-4 h-4 text-slate-400" />
+            <span className="text-sm text-slate-500">{isEn ? 'Language' : 'Idioma'}</span>
+            <div className="ml-auto flex items-center gap-1.5">
+              <a href={esHref} onClick={() => setMobileMenuOpen(false)} className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${!isEn ? 'bg-white text-navy-800 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>ES</a>
+              <a href={enHref} onClick={() => setMobileMenuOpen(false)} className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${isEn ? 'bg-white text-navy-800 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>EN</a>
+            </div>
+          </div>
+          <nav className="flex flex-col px-4 py-4 gap-0.5 flex-1 overflow-y-auto">
+            <a href={isEn ? '/en' : '/es'} onClick={() => setMobileMenuOpen(false)} className="py-3 px-4 rounded-xl text-[15px] font-medium text-slate-700 hover:text-navy-800 hover:bg-navy-50 transition-all">{isEn ? 'Home' : 'Inicio'}</a>
+            <div className="mt-2 mb-1 px-4"><span className="text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400">{isEn ? 'Coverage' : 'Coberturas'}</span></div>
+            {(isEn ? [
+              { href: '/en/car-insurance', label: 'Car Insurance' },
+              { href: '/en/life-insurance', label: 'Life Insurance' },
+              { href: '/en/health-insurance', label: 'Health Insurance' },
+              { href: '/en/dental-insurance', label: 'Dental Insurance' },
+              { href: '/en/pet-insurance', label: 'Pet Insurance' },
+              { href: '/en/commercial-auto', label: 'Commercial Auto' },
+              { href: '/en/business-insurance', label: 'Business Insurance' },
+              { href: '/en/home-auto-bundle', label: 'Home + Auto Bundle' },
+            ] : [
+              { href: '/es/seguros/auto', label: 'Seguro de Auto' },
+              { href: '/es/seguros/vida', label: 'Seguro de Vida' },
+              { href: '/es/seguros/salud', label: 'Seguro de Salud' },
+              { href: '/es/seguros/dental', label: 'Seguro Dental' },
+              { href: '/es/seguros/mascotas', label: 'Seguro de Mascotas' },
+              { href: '/es/seguros/auto-comercial', label: 'Auto Comercial' },
+              { href: '/es/seguros/comercial', label: 'Seguro Comercial' },
+              { href: '/es/seguros/paquete-casa-auto', label: 'Paquete Casa + Auto' },
+            ]).map(({ href, label }) => (
+              <a key={href} href={href} onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-4 rounded-xl text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-navy-50 transition-all active:scale-[0.98]">{label}</a>
+            ))}
+            <a href={`/${lang}/blog`} onClick={() => setMobileMenuOpen(false)} className="mt-2 py-3 px-4 rounded-xl text-[15px] font-medium text-slate-700 hover:text-navy-800 hover:bg-navy-50 transition-all">Blog</a>
+          </nav>
+          <div className="px-5 pb-8 pt-2 border-t border-slate-100/80">
+            <button onClick={() => { setMobileMenuOpen(false); setQuoteOpen(true); }} className="w-full py-3.5 rounded-xl bg-navy-500 text-white text-sm font-bold text-center flex items-center justify-center gap-2 hover:bg-navy-600 transition-all active:scale-[0.98] shadow-lg shadow-navy-500/20">
+              {isEn ? 'Get a Free Quote' : 'Cotizar gratis'}
+              <ArrowRight weight="bold" className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </div>
 
       <main className="bg-[#fafbfa] min-h-screen">
 
