@@ -889,13 +889,15 @@ export default function InsurancePage({ config, lang = 'es' }: { config: Insuran
                     ? 'Independent insurance for families and businesses across the US'
                     : 'Seguros para familias y negocios hispanos · Atención en español · ITIN aceptado'}
                 </p>
-                <button
-                  onClick={() => setQuoteOpen(true)}
-                  className="px-4 py-2 rounded-full bg-white hover:bg-slate-100 text-slate-900 text-xs font-semibold transition-all"
-                >
-                  {isEn ? 'Get a quote' : 'Cotizar gratis'}
-                </button>
-                <a href="mailto:info@consultingbymf.com" className="text-xs text-slate-400 hover:text-white transition-colors mt-2 inline-block">info@consultingbymf.com</a>
+                <div className="flex flex-wrap items-center gap-3 mt-1">
+                  <button
+                    onClick={() => setQuoteOpen(true)}
+                    className="px-4 py-2 rounded-full bg-white hover:bg-slate-100 text-slate-900 text-xs font-semibold transition-all"
+                  >
+                    {isEn ? 'Get a quote' : 'Cotizar gratis'}
+                  </button>
+                  <a href="mailto:info@consultingbymf.com" className="text-xs text-slate-400 hover:text-white transition-colors">info@consultingbymf.com</a>
+                </div>
                 <div className="flex items-center gap-3 mt-4">
                   <a href="https://www.instagram.com/insurancebymf_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-slate-500 hover:text-white transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">

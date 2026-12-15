@@ -205,7 +205,6 @@ export default function WhatsAppButton() {
         className={`fixed bottom-20 md:bottom-6 right-5 z-50 group${quoteOpen ? ' hidden md:block' : ''}${showForm ? ' pointer-events-none opacity-0' : ''}`}
         style={{ transition: 'opacity 200ms' }}
       >
-        <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-20 animate-[ping_3s_cubic-bezier(0,0,0.2,1)_infinite]" />
         <span className="relative flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#25D366] shadow-[0_4px_14px_rgba(37,211,102,0.4)] transition-transform duration-200 group-hover:scale-110 group-active:scale-95">
           <WaIcon className="w-7 h-7 text-white" />
         </span>
