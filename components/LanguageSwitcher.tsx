@@ -50,6 +50,12 @@ const BLOG_SLUG_MAP: Record<string, string> = {
   'insurance-without-ssn': 'seguro-sin-ssn',
   'seguro-de-vida-para-inmigrantes': 'life-insurance-for-immigrants',
   'life-insurance-for-immigrants': 'seguro-de-vida-para-inmigrantes',
+  'que-hacer-despues-accidente-auto': 'what-to-do-after-car-accident',
+  'what-to-do-after-car-accident': 'que-hacer-despues-accidente-auto',
+  'seguro-de-inquilinos-renters-insurance': 'renters-insurance-guide',
+  'renters-insurance-guide': 'seguro-de-inquilinos-renters-insurance',
+  'como-ahorrar-seguro-de-auto': 'how-to-save-on-car-insurance',
+  'how-to-save-on-car-insurance': 'como-ahorrar-seguro-de-auto',
 };
 
 function switchToLang(pathname: string, targetLang: 'es' | 'en'): string {
