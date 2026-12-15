@@ -2,10 +2,12 @@
 
 import { useState, useEffect, useRef, Fragment } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   ArrowLeft, ArrowRight, CheckCircle, Star,
   type Icon,
 } from '@phosphor-icons/react';
+import { Globe } from 'lucide-react';
 import QuoteModal, { type InsType } from '@/components/QuoteModal';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
@@ -329,6 +331,10 @@ export default function InsurancePage({ config, lang = 'es' }: { config: Insuran
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const t = THEMES[config.theme];
   const isEn = lang === 'en';
+  const pathname = usePathname();
+  // Compute lang-switched URL: swap /es/ ↔ /en/ prefix
+  const esHref = pathname.startsWith('/en') ? pathname.replace(/^\/en/, '/es') : pathname;
+  const enHref = pathname.startsWith('/es') ? pathname.replace(/^\/es/, '/en') : pathname;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -345,6 +351,20 @@ export default function InsurancePage({ config, lang = 'es' }: { config: Insuran
     }
     return () => { document.body.style.overflow = ''; };
   }, [mobileMenuOpen]);
+
+  // iOS video autoplay fix: set muted HTML attribute (React only sets JS property)
+  useEffect(() => {
+    document.querySelectorAll('video').forEach((v) => {
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+      (v as HTMLVideoElement).muted = true;
+      (v as HTMLVideoElement).defaultMuted = true;
+    });
+    // Force play on hero videos
+    document.querySelectorAll<HTMLVideoElement>('video[autoplay]').forEach((v) => {
+      if (v.paused) v.play().catch(() => {});
+    });
+  }, []);
 
   const serviceSchema = {
     '@context': 'https://schema.org',
@@ -462,6 +482,23 @@ export default function InsurancePage({ config, lang = 'es' }: { config: Insuran
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" d="M6 18L18 6M6 6l12 12" /></svg>
             </button>
           </div>
+          {/* Language switcher */}
+          <div className="flex items-center gap-3 mx-4 mt-4 px-4 py-2.5 rounded-xl bg-slate-50">
+            <Globe className="w-4 h-4 text-slate-400" />
+            <span className="text-sm text-slate-500">{isEn ? 'Language' : 'Idioma'}</span>
+            <div className="ml-auto flex items-center gap-1.5">
+              <a
+                href={esHref}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${!isEn ? 'bg-white text-navy-800 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+              >ES</a>
+              <a
+                href={enHref}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${isEn ? 'bg-white text-navy-800 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+              >EN</a>
+            </div>
+          </div>
           <nav className="flex flex-col px-4 py-4 gap-0.5 flex-1 overflow-y-auto">
             <Link href={isEn ? '/en' : '/'} onClick={() => setMobileMenuOpen(false)} className="py-3 px-4 rounded-xl text-[15px] font-medium text-slate-700 hover:text-navy-800 hover:bg-navy-50 transition-all">
               {isEn ? 'Home' : 'Inicio'}
@@ -499,14 +536,14 @@ export default function InsurancePage({ config, lang = 'es' }: { config: Insuran
               {/* Desktop video */}
               <video
                 src={config.heroVideo}
-                autoPlay muted loop playsInline
+                autoPlay muted loop playsInline preload="auto"
                 className={`absolute inset-0 w-full h-full object-cover ${config.heroVideoMobile ? 'hidden md:block' : 'object-top md:object-center'}`}
               />
               {/* Mobile video (vertical) */}
               {config.heroVideoMobile && (
                 <video
                   src={config.heroVideoMobile}
-                  autoPlay muted loop playsInline
+                  autoPlay muted loop playsInline preload="auto"
                   className="absolute inset-0 w-full h-full object-cover md:hidden"
                 />
               )}
