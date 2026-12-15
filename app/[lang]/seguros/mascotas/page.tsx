@@ -336,7 +336,7 @@ export default function MascotasLangPage({ params }: { params: { lang: string } 
             </Link>
             <div className="flex items-center gap-2">
               <div className="hidden lg:block"><LanguageSwitcher scrolled={scrolled} /></div>
-              <button onClick={() => setQuoteOpen(true)} className={`px-4 py-2 rounded-full text-xs font-semibold transition-all shadow-sm ${scrolled ? 'bg-slate-900 hover:bg-slate-800 text-white' : 'bg-white text-slate-900 hover:bg-white/90'}`}>
+              <button onClick={() => setQuoteOpen(true)} className={`hidden lg:inline-flex px-4 py-2 rounded-full text-xs font-semibold transition-all shadow-sm ${scrolled ? 'bg-slate-900 hover:bg-slate-800 text-white' : 'bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-sm'}`}>
                 {c.navBack}
               </button>
               <button className={`lg:hidden flex flex-col gap-[5px] p-3 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-all duration-200 ${scrolled ? 'hover:bg-slate-100' : 'hover:bg-white/10'}`} onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label={mobileMenuOpen ? (isEn ? 'Close menu' : 'Cerrar menú') : (isEn ? 'Open menu' : 'Abrir menú')} aria-expanded={mobileMenuOpen}>
@@ -450,16 +450,18 @@ export default function MascotasLangPage({ params }: { params: { lang: string } 
           </div>
         </section>
 
-        {/* ── Stats bar ── */}
-        <section className="bg-white border-b border-slate-100">
-          <div className="max-w-5xl mx-auto px-5 lg:px-8 py-6">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-              {c.statsBar.map(({ value, label }) => (
-                <div key={label}>
-                  <p className="text-2xl font-light text-[#2d5a35] tracking-tight">{value}</p>
-                  <p className="text-xs text-slate-500 mt-0.5">{label}</p>
-                </div>
-              ))}
+        {/* ── Stats bar — floating tab overlapping hero ── */}
+        <section className="relative -mt-8 z-10 pb-4">
+          <div className="max-w-4xl mx-auto px-5 lg:px-8">
+            <div className="bg-white rounded-2xl shadow-lg border border-slate-100 px-6 py-5">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                {c.statsBar.map(({ value, label }) => (
+                  <div key={label}>
+                    <p className="text-2xl font-light text-[#2d5a35] tracking-tight">{value}</p>
+                    <p className="text-xs text-slate-500 mt-0.5">{label}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
