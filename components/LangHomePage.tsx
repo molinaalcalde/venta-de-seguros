@@ -132,25 +132,46 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
     setHeroIndex(prev => (prev + 1) % HERO_VIDEOS.length);
   }, []);
 
+  // Hero src map: only the ACTIVE slot gets a src loaded.
+  // Inactive slots have src removed so iOS doesn't count them as active videos.
+  // This keeps total concurrent videos low (1 hero + visible cards).
+  const HERO_SRCS = [HERO_VIDEOS[0].src, '/videos/hero2-desktop.mp4', HERO_VIDEOS[2].src];
+
   useEffect(() => {
     HERO_VIDEOS.forEach((v, i) => {
       const el = videoRefs[i].current;
       if (!el) return;
       if (i === heroIndex) {
+        // Load src if needed and play
+        if (el.getAttribute('src') !== HERO_SRCS[i]) {
+          el.src = HERO_SRCS[i];
+        }
         el.currentTime = v.startTime;
         el.play().catch(() => {});
       } else {
+        // Unload inactive hero videos to free iOS video slots
         el.pause();
+        if (el.hasAttribute('src')) {
+          el.removeAttribute('src');
+          el.load();
+        }
       }
     });
-    // Handle slot 1 mobile video separately (has its own ref)
+    // Slot 1 mobile variant
     const mobileEl = videoRef1Mobile.current;
     if (mobileEl) {
       if (heroIndex === 1) {
+        if (mobileEl.getAttribute('src') !== '/videos/hero2-mobile.mp4') {
+          mobileEl.src = '/videos/hero2-mobile.mp4';
+        }
         mobileEl.currentTime = HERO_VIDEOS[1].startTime;
         mobileEl.play().catch(() => {});
       } else {
         mobileEl.pause();
+        if (mobileEl.hasAttribute('src')) {
+          mobileEl.removeAttribute('src');
+          mobileEl.load();
+        }
       }
     }
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -376,25 +397,25 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
 
       {/* ── Hero — Full Bleed ── */}
       <div className="relative w-full min-h-[85svh] sm:min-h-[680px] lg:min-h-[860px] flex flex-col justify-between overflow-hidden bg-slate-900">
-        {/* Slot 0 — always eager, first paint */}
+        {/* Slot 0 — always eager, first paint (src set in JSX for instant load) */}
         <video ref={videoRefs[0]} src={HERO_VIDEOS[0].src} autoPlay muted playsInline loop preload="auto"
           onLoadedMetadata={() => { const el = videoRefs[0].current; if (el) el.currentTime = HERO_VIDEOS[0].startTime; }}
-          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${heroIndex === 0 ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
+          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${heroIndex === 0 ? 'opacity-100' : 'opacity-0 invisible'}`}
         />
-        {/* Slot 1 — desktop */}
-        <video ref={videoRefs[1]} src="/videos/hero2-desktop.mp4" muted playsInline loop preload="metadata"
+        {/* Slot 1 — desktop (src managed by useEffect to save iOS video slots) */}
+        <video ref={videoRefs[1]} muted playsInline loop preload="none"
           onLoadedMetadata={() => { const el = videoRefs[1].current; if (el) el.currentTime = HERO_VIDEOS[1].startTime; }}
-          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 hidden md:block ${heroIndex === 1 ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
+          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 hidden md:block ${heroIndex === 1 ? 'opacity-100' : 'opacity-0 invisible'}`}
         />
-        {/* Slot 1 — mobile */}
-        <video ref={videoRef1Mobile} src="/videos/hero2-mobile.mp4" muted playsInline loop preload="metadata"
+        {/* Slot 1 — mobile (src managed by useEffect) */}
+        <video ref={videoRef1Mobile} muted playsInline loop preload="none"
           onLoadedMetadata={() => { const el = videoRef1Mobile.current; if (el) el.currentTime = HERO_VIDEOS[1].startTime; }}
-          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 md:hidden ${heroIndex === 1 ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
+          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 md:hidden ${heroIndex === 1 ? 'opacity-100' : 'opacity-0 invisible'}`}
         />
-        {/* Slot 2 */}
-        <video ref={videoRefs[2]} src={HERO_VIDEOS[2].src} muted playsInline loop preload="metadata"
+        {/* Slot 2 (src managed by useEffect) */}
+        <video ref={videoRefs[2]} muted playsInline loop preload="none"
           onLoadedMetadata={() => { const el = videoRefs[2].current; if (el) el.currentTime = HERO_VIDEOS[2].startTime; }}
-          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${heroIndex === 2 ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
+          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${heroIndex === 2 ? 'opacity-100' : 'opacity-0 invisible'}`}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/15 to-black/70 z-[1]"></div>
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-black/50 z-[1]"></div>
