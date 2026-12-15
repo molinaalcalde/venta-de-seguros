@@ -76,49 +76,27 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
     return () => observers.forEach((o) => o.disconnect());
   }, []);
 
-  // ── Auto-play card videos when visible (iOS Safari fix) ──
-  // iOS limits simultaneous video playback to ~2-3 videos.
-  // Strategy: store original src, remove src when not visible, restore + play when visible.
+  // ── Card videos: native autoplay handles everything ──
+  // iOS Safari autoplays muted+playsinline videos natively.
+  // No JS intervention needed — just pause off-screen ones to save resources.
   useEffect(() => {
-    const timer = setTimeout(() => {
-      const videos = document.querySelectorAll<HTMLVideoElement>('video[data-card-video]');
-      if (!videos.length) return;
-      // Store original src and remove it so iOS doesn't count them as active
-      const srcMap = new Map<HTMLVideoElement, string>();
-      videos.forEach((v) => {
-        srcMap.set(v, v.src);
-        v.removeAttribute('src');
-        v.load();
-      });
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const video = entry.target as HTMLVideoElement;
-            const originalSrc = srcMap.get(video);
-            if (entry.isIntersecting && originalSrc) {
-              if (!video.src || video.src === '') {
-                video.src = originalSrc;
-                video.load();
-              }
-              video.play().catch(() => {});
-            } else {
-              video.pause();
-              video.removeAttribute('src');
-              video.load();
-            }
-          });
-        },
-        { threshold: 0.05, rootMargin: '100px 0px' }
-      );
-      videos.forEach((v) => obs.observe(v));
-      (window as any).__cardVideoObs = obs;
-      (window as any).__cardVideoSrcMap = srcMap;
-    }, 300);
-    return () => {
-      clearTimeout(timer);
-      const obs = (window as any).__cardVideoObs;
-      if (obs) obs.disconnect();
-    };
+    const videos = document.querySelectorAll<HTMLVideoElement>('video[data-card-video]');
+    if (!videos.length) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) {
+            if (video.paused) video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '200px 0px' }
+    );
+    videos.forEach((v) => obs.observe(v));
+    return () => obs.disconnect();
   }, []);
 
   // ── Bio badge rotation (EN only) ──
@@ -401,22 +379,22 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
         {/* Slot 0 — always eager, first paint */}
         <video ref={videoRefs[0]} src={HERO_VIDEOS[0].src} autoPlay muted playsInline loop preload="auto"
           onLoadedMetadata={() => { const el = videoRefs[0].current; if (el) el.currentTime = HERO_VIDEOS[0].startTime; }}
-          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${heroIndex === 0 ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${heroIndex === 0 ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
         />
         {/* Slot 1 — desktop */}
         <video ref={videoRefs[1]} src="/videos/hero2-desktop.mp4" muted playsInline loop preload="metadata"
           onLoadedMetadata={() => { const el = videoRefs[1].current; if (el) el.currentTime = HERO_VIDEOS[1].startTime; }}
-          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 hidden md:block ${heroIndex === 1 ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 hidden md:block ${heroIndex === 1 ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
         />
         {/* Slot 1 — mobile */}
         <video ref={videoRef1Mobile} src="/videos/hero2-mobile.mp4" muted playsInline loop preload="metadata"
           onLoadedMetadata={() => { const el = videoRef1Mobile.current; if (el) el.currentTime = HERO_VIDEOS[1].startTime; }}
-          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 md:hidden ${heroIndex === 1 ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 md:hidden ${heroIndex === 1 ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
         />
         {/* Slot 2 */}
         <video ref={videoRefs[2]} src={HERO_VIDEOS[2].src} muted playsInline loop preload="metadata"
           onLoadedMetadata={() => { const el = videoRefs[2].current; if (el) el.currentTime = HERO_VIDEOS[2].startTime; }}
-          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${heroIndex === 2 ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${heroIndex === 2 ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/15 to-black/70 z-[1]"></div>
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-black/50 z-[1]"></div>
