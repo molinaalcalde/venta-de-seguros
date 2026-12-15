@@ -47,69 +47,71 @@ export default function BlogHeader({ lang }: { lang: Lang }) {
   }, [mobileOpen]);
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm'
-          : 'bg-white border-b border-stone-100'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-14">
-          {/* Logo */}
-          <Link href={isEn ? '/en' : '/es'} className="shrink-0">
-            <img
-              src="/logo.png"
-              alt="Maria Fernanda Insurance Consulting"
-              className="h-9 w-auto"
-            />
-          </Link>
-
-          {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-0.5">
-            {links.map(({ label, href }) => (
-              <Link
-                key={label}
-                href={href}
-                className={`px-3.5 py-2 text-[13px] font-medium rounded-xl transition-all duration-200 ${
-                  label === 'Blog'
-                    ? 'text-navy-500 bg-navy-50'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-                }`}
-              >
-                {label}
-              </Link>
-            ))}
-          </nav>
-
-          {/* CTA + Lang + hamburger */}
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher scrolled={true} />
-            <Link
-              href={isEn ? '/en#cotizador' : '/es#cotizador'}
-              className="hidden lg:flex items-center gap-2 px-4 py-2 text-[13px] font-bold rounded-xl bg-navy-500 text-white hover:bg-navy-600 transition-all active:scale-95"
-            >
-              {isEn ? 'Get a Quote' : 'Cotizar Ahora'}
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+    <>
+      <header
+        className={`sticky top-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? 'bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm'
+            : 'bg-white border-b border-stone-100'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-14">
+            {/* Logo */}
+            <Link href={isEn ? '/en' : '/es'} className="shrink-0">
+              <img
+                src="/logo.png"
+                alt="Maria Fernanda Insurance Consulting"
+                className="h-9 w-auto"
+              />
             </Link>
 
-            {/* Hamburger */}
-            <button
-              className="lg:hidden flex flex-col gap-[5px] p-3 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl hover:bg-slate-100 transition-all duration-200"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label={mobileOpen ? (isEn ? 'Close menu' : 'Cerrar menú') : (isEn ? 'Open menu' : 'Abrir menú')}
-              aria-expanded={mobileOpen}
-            >
-              <span className={`block w-5 h-[2px] rounded-full bg-navy-800 transition-all duration-300 origin-center ${mobileOpen ? 'rotate-45 translate-y-[7px]' : ''}`} />
-              <span className={`block w-5 h-[2px] rounded-full bg-navy-800 transition-all duration-300 ${mobileOpen ? 'opacity-0 scale-0' : ''}`} />
-              <span className={`block w-5 h-[2px] rounded-full bg-navy-800 transition-all duration-300 origin-center ${mobileOpen ? '-rotate-45 -translate-y-[7px]' : ''}`} />
-            </button>
+            {/* Desktop nav */}
+            <nav className="hidden lg:flex items-center gap-0.5">
+              {links.map(({ label, href }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  className={`px-3.5 py-2 text-[13px] font-medium rounded-xl transition-all duration-200 ${
+                    label === 'Blog'
+                      ? 'text-navy-500 bg-navy-50'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  }`}
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
+
+            {/* CTA + Lang + hamburger */}
+            <div className="flex items-center gap-2">
+              <LanguageSwitcher scrolled={true} />
+              <Link
+                href={isEn ? '/en#cotizador' : '/es#cotizador'}
+                className="hidden lg:flex items-center gap-2 px-4 py-2 text-[13px] font-bold rounded-xl bg-navy-500 text-white hover:bg-navy-600 transition-all active:scale-95"
+              >
+                {isEn ? 'Get a Quote' : 'Cotizar Ahora'}
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+
+              {/* Hamburger */}
+              <button
+                className="lg:hidden flex flex-col gap-[5px] p-3 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl hover:bg-slate-100 transition-all duration-200"
+                onClick={() => setMobileOpen(!mobileOpen)}
+                aria-label={mobileOpen ? (isEn ? 'Close menu' : 'Cerrar menú') : (isEn ? 'Open menu' : 'Abrir menú')}
+                aria-expanded={mobileOpen}
+              >
+                <span className={`block w-5 h-[2px] rounded-full bg-navy-800 transition-all duration-300 origin-center ${mobileOpen ? 'rotate-45 translate-y-[7px]' : ''}`} />
+                <span className={`block w-5 h-[2px] rounded-full bg-navy-800 transition-all duration-300 ${mobileOpen ? 'opacity-0 scale-0' : ''}`} />
+                <span className={`block w-5 h-[2px] rounded-full bg-navy-800 transition-all duration-300 origin-center ${mobileOpen ? '-rotate-45 -translate-y-[7px]' : ''}`} />
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* Mobile menu - drawer overlay */}
-      <div className={`fixed inset-0 z-40 lg:hidden transition-all duration-300 ${mobileOpen ? 'visible' : 'invisible pointer-events-none'}`}>
+      {/* Mobile menu - drawer overlay (MUST be outside <header> to avoid stacking context issues) */}
+      <div className={`fixed inset-0 z-[60] lg:hidden transition-all duration-300 ${mobileOpen ? 'visible' : 'invisible pointer-events-none'}`}>
         <div
           className={`absolute inset-0 bg-navy-800/60 backdrop-blur-sm transition-opacity duration-300 ${mobileOpen ? 'opacity-100' : 'opacity-0'}`}
           onClick={() => setMobileOpen(false)}
@@ -149,6 +151,6 @@ export default function BlogHeader({ lang }: { lang: Lang }) {
           </div>
         </div>
       </div>
-    </header>
+    </>
   );
 }
