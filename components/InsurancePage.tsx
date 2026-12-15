@@ -440,7 +440,7 @@ export default function InsurancePage({ config, lang = 'es' }: { config: Insuran
                   <div className="hidden lg:block"><LanguageSwitcher scrolled={!navTransparent} /></div>
                   <button
                     onClick={() => setQuoteOpen(true)}
-                    className={`px-4 py-2 rounded-full text-xs font-bold transition-all shadow-sm ${
+                    className={`hidden lg:inline-flex px-4 py-2 rounded-full text-xs font-bold transition-all shadow-sm ${
                       navTransparent
                         ? 'bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-sm'
                         : 'bg-navy-500 hover:bg-navy-600 text-white'

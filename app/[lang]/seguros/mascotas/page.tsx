@@ -734,6 +734,18 @@ export default function MascotasLangPage({ params }: { params: { lang: string } 
         </footer>
       </main>
 
+      {/* ── Sticky mobile bottom bar ── */}
+      <div className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/95 backdrop-blur-sm border-t border-slate-200 px-5 py-3 flex items-center justify-between shadow-[0_-4px_24px_rgba(0,0,0,0.08)]">
+        <div>
+          <p className="text-xs font-bold text-slate-900">{isEn ? 'From $30/mo' : 'Desde $30/mes'}</p>
+          <p className="text-[10px] text-slate-500">{isEn ? 'No commitment · No credit check' : 'Sin compromiso · Sin revisión de crédito'}</p>
+        </div>
+        <button onClick={() => setQuoteOpen(true)} className="flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-emerald-700 text-white text-xs font-bold shadow-sm">
+          {isEn ? 'Get a Quote' : 'Cotizar gratis'}
+          <ArrowRight weight="bold" className="w-3.5 h-3.5" />
+        </button>
+      </div>
+
       <QuoteModal open={quoteOpen} onClose={() => setQuoteOpen(false)} initialType="Mascotas" />
     </>
   );
