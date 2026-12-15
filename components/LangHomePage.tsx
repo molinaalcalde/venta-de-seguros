@@ -646,6 +646,7 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
               <div className="relative h-52 w-full overflow-hidden bg-slate-800">
                 <video src="/videos/comercial.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                <span className="absolute bottom-4 right-4 text-xs font-medium text-white/90 bg-black/40 px-2.5 py-1 rounded-full backdrop-blur-sm">{isEn ? 'Vans, trucks & fleets' : 'Vans, camiones y flotas'}</span>
               </div>
               <div className="p-6 sm:p-7 flex flex-col justify-between flex-grow">
                 <div className="space-y-3">
@@ -669,6 +670,7 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
               <div className="relative h-52 w-full overflow-hidden bg-slate-800">
                 <video src="/videos/salud.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                <span className="absolute bottom-4 right-4 text-xs font-medium text-white/90 bg-black/40 px-2.5 py-1 rounded-full backdrop-blur-sm">{isEn ? 'Individual & family plans' : 'Planes individuales y familiares'}</span>
               </div>
               <div className="p-6 sm:p-7 flex flex-col justify-between flex-grow">
                 <div className="space-y-3">
