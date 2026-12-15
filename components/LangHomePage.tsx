@@ -76,27 +76,16 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
     return () => observers.forEach((o) => o.disconnect());
   }, []);
 
-  // ── Card videos: native autoplay handles everything ──
-  // iOS Safari autoplays muted+playsinline videos natively.
-  // No JS intervention needed — just pause off-screen ones to save resources.
+  // ── Fix React muted attribute bug for iOS Safari autoplay ──
+  // React sets `muted` as a JS property, NOT as an HTML attribute.
+  // iOS Safari checks the HTML attribute to allow autoplay policy.
+  // This forces the attribute on all video elements.
   useEffect(() => {
-    const videos = document.querySelectorAll<HTMLVideoElement>('video[data-card-video]');
-    if (!videos.length) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const video = entry.target as HTMLVideoElement;
-          if (entry.isIntersecting) {
-            if (video.paused) video.play().catch(() => {});
-          } else {
-            video.pause();
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '200px 0px' }
-    );
-    videos.forEach((v) => obs.observe(v));
-    return () => obs.disconnect();
+    const allVideos = document.querySelectorAll('video');
+    allVideos.forEach((v) => {
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+    });
   }, []);
 
   // ── Bio badge rotation (EN only) ──
@@ -356,31 +345,8 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
               </a>
             ))}
           </nav>
-          {/* Language switcher — mobile, inside drawer */}
-          <div className="px-4 pb-4">
-            <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-50">
-              <Globe className="w-4 h-4 text-slate-400" />
-              <span className="text-sm text-slate-500">{isEn ? 'Language' : 'Idioma'}</span>
-              <div className="ml-auto flex items-center gap-1.5">
-                <a
-                  href={isEn ? `/es` : `/${lang}`}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${!isEn ? 'bg-white text-navy-800 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
-                >
-                  ES
-                </a>
-                <a
-                  href={isEn ? `/${lang}` : `/en`}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${isEn ? 'bg-white text-navy-800 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
-                >
-                  EN
-                </a>
-              </div>
-            </div>
-          </div>
-          {/* Bottom CTA */}
-          <div className="px-5 pb-8 pt-2 border-t border-slate-100/80">
+          {/* Bottom CTA + language */}
+          <div className="px-5 pb-24 pt-2 border-t border-slate-100/80">
             <button
               onClick={() => { setMobileMenuOpen(false); openQuote(undefined, 'mobile_menu'); }}
               className="w-full py-3.5 rounded-xl bg-navy-500 text-white text-sm font-bold text-center flex items-center justify-center gap-2 hover:bg-navy-600 transition-all active:scale-[0.98] shadow-lg shadow-navy-500/20"
@@ -391,6 +357,27 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
             <p className="text-[11px] text-slate-400 text-center mt-3 font-body">
               {isEn ? 'Free · No commitment · 2 min' : 'Gratis · Sin compromiso · 2 min'}
             </p>
+            {/* Language switcher */}
+            <div className="flex items-center justify-center gap-3 mt-5 pt-4 border-t border-slate-100">
+              <Globe className="w-4 h-4 text-slate-400" />
+              <span className="text-xs text-slate-400">{isEn ? 'Language' : 'Idioma'}</span>
+              <div className="flex items-center gap-1.5">
+                <a
+                  href={isEn ? `/es` : `/${lang}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${!isEn ? 'bg-slate-100 text-navy-800' : 'text-slate-400 hover:text-slate-600'}`}
+                >
+                  ES
+                </a>
+                <a
+                  href={isEn ? `/${lang}` : `/en`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${isEn ? 'bg-slate-100 text-navy-800' : 'text-slate-400 hover:text-slate-600'}`}
+                >
+                  EN
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -498,8 +485,8 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Card – Auto */}
             <div className="group bg-white rounded-[28px] overflow-hidden shadow-sm border border-stone-200/70 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-              <div className="relative h-52 w-full overflow-hidden">
-                <video src="/videos/hero3.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover" />
+              <div className="relative h-52 w-full overflow-hidden bg-slate-800">
+                <video src="/videos/hero3.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="hidden md:block w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                 <span className="absolute bottom-4 right-4 text-xs font-medium text-white/90 bg-black/40 px-2.5 py-1 rounded-full backdrop-blur-sm">{isEn ? 'Compare 10+ carriers' : 'Compara 10+ aseguradoras'}</span>
               </div>
@@ -522,8 +509,8 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
 
             {/* Card – Mascotas */}
             <div className="group bg-white rounded-[28px] overflow-hidden shadow-sm border border-stone-200/70 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-              <div className="relative h-52 w-full overflow-hidden">
-                <video src="/videos/mascotas-card.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover" />
+              <div className="relative h-52 w-full overflow-hidden bg-slate-800">
+                <video src="/videos/mascotas-card.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="hidden md:block w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                 <span className="absolute bottom-4 right-4 text-xs font-medium text-white/90 bg-black/40 px-2.5 py-1 rounded-full backdrop-blur-sm">{isEn ? 'Up to 90% reimbursement' : 'Reembolso hasta 90%'}</span>
               </div>
@@ -550,8 +537,8 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
 
             {/* Card – Vida */}
             <div className="group bg-white rounded-[28px] overflow-hidden shadow-sm border border-stone-200/70 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-              <div className="relative h-52 w-full overflow-hidden">
-                <video src="/videos/vida.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover" />
+              <div className="relative h-52 w-full overflow-hidden bg-slate-800">
+                <video src="/videos/vida.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="hidden md:block w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                 <span className="absolute bottom-4 right-4 text-xs font-medium text-white/90 bg-black/40 px-2.5 py-1 rounded-full backdrop-blur-sm">{isEn ? 'Up to $300k, no medical exam' : 'Hasta $300k sin examen médico'}</span>
               </div>
@@ -574,8 +561,8 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
 
             {/* Card – Comercial */}
             <div className="group bg-white rounded-[28px] overflow-hidden shadow-sm border border-stone-200/70 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-              <div className="relative h-52 w-full overflow-hidden">
-                <video src="/videos/comercial-negocio.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover" />
+              <div className="relative h-52 w-full overflow-hidden bg-slate-800">
+                <video src="/videos/comercial-negocio.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="hidden md:block w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                 <span className="absolute bottom-4 right-4 text-xs font-medium text-white/90 bg-black/40 px-2.5 py-1 rounded-full backdrop-blur-sm">{isEn ? 'SMBs & Enterprises' : 'PyMEs y Corporativos'}</span>
               </div>
@@ -598,8 +585,8 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
 
             {/* Card – Auto Comercial */}
             <div className="group bg-white rounded-[28px] overflow-hidden shadow-sm border border-stone-200/70 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-              <div className="relative h-52 w-full overflow-hidden">
-                <video src="/videos/comercial.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover" />
+              <div className="relative h-52 w-full overflow-hidden bg-slate-800">
+                <video src="/videos/comercial.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="hidden md:block w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
               </div>
               <div className="p-6 sm:p-7 flex flex-col justify-between flex-grow">
@@ -621,8 +608,8 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
 
             {/* Card – Salud */}
             <div className="group bg-white rounded-[28px] overflow-hidden shadow-sm border border-stone-200/70 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-              <div className="relative h-52 w-full overflow-hidden">
-                <video src="/videos/salud.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover" />
+              <div className="relative h-52 w-full overflow-hidden bg-slate-800">
+                <video src="/videos/salud.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="hidden md:block w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
               </div>
               <div className="p-6 sm:p-7 flex flex-col justify-between flex-grow">
@@ -645,8 +632,8 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
 
             {/* Card – Dental */}
             <div className="group bg-white rounded-[28px] overflow-hidden shadow-sm border border-stone-200/70 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-              <div className="relative h-52 w-full overflow-hidden">
-                <video src="/videos/dental.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover" />
+              <div className="relative h-52 w-full overflow-hidden bg-slate-800">
+                <video src="/videos/dental.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="hidden md:block w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                 <span className="absolute bottom-4 right-4 text-xs font-medium text-white/90 bg-black/40 px-2.5 py-1 rounded-full backdrop-blur-sm">{isEn ? 'Preventive care included' : 'Cobertura preventiva incluida'}</span>
               </div>
@@ -669,8 +656,8 @@ export default function LangHomePage({ params }: { params: { lang: string } }) {
 
             {/* Card – Paquete */}
             <div className="group bg-white rounded-[28px] overflow-hidden shadow-sm border border-stone-200/70 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-              <div className="relative h-52 w-full overflow-hidden">
-                <video src="/videos/paquete.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover" />
+              <div className="relative h-52 w-full overflow-hidden bg-slate-800">
+                <video src="/videos/paquete.mp4" data-card-video autoPlay muted loop playsInline preload="metadata" className="hidden md:block w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                 <span className="absolute bottom-4 right-4 text-xs font-medium text-white/90 bg-black/40 px-2.5 py-1 rounded-full backdrop-blur-sm">{isEn ? 'Multi-policy discount' : 'Descuento por combinar'}</span>
               </div>
