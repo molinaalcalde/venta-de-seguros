@@ -7,6 +7,9 @@ const BASE_URL = 'https://consultingbymf.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
+  verification: {
+    google: 'H2IclkR-wZjsbdPLzZB0ZiTHhbEV8B64Ig-z7hE-DXk',
+  },
   title: {
     default: 'Maria Fernanda Insurance Consulting | Seguros en Español para la Comunidad Hispana',
     template: '%s | Maria Fernanda Insurance Consulting',
