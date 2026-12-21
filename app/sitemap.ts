@@ -116,32 +116,38 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const enPosts = getAllPosts('en');
 
   const blogPostEntries: MetadataRoute.Sitemap = [
-    ...esPosts.map((p) => ({
-      url: `${BASE_URL}/es/blog/${p.slug}`,
-      lastModified: new Date(p.date + 'T12:00:00'),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-      alternates: {
-        languages: {
-          'es-US': `${BASE_URL}/es/blog/${p.slug}`,
-          'en-US': `${BASE_URL}/en/blog/${p.slug}`,
-          'x-default': `${BASE_URL}/es/blog/${p.slug}`,
+    ...esPosts.map((p) => {
+      const enSlug = p.translationSlug ?? p.slug;
+      return {
+        url: `${BASE_URL}/es/blog/${p.slug}`,
+        lastModified: new Date(p.date + 'T12:00:00'),
+        changeFrequency: 'monthly' as const,
+        priority: 0.7,
+        alternates: {
+          languages: {
+            'es-US': `${BASE_URL}/es/blog/${p.slug}`,
+            'en-US': `${BASE_URL}/en/blog/${enSlug}`,
+            'x-default': `${BASE_URL}/es/blog/${p.slug}`,
+          },
         },
-      },
-    })),
-    ...enPosts.map((p) => ({
-      url: `${BASE_URL}/en/blog/${p.slug}`,
-      lastModified: new Date(p.date + 'T12:00:00'),
-      changeFrequency: 'monthly' as const,
-      priority: 0.65,
-      alternates: {
-        languages: {
-          'es-US': `${BASE_URL}/es/blog/${p.slug}`,
-          'en-US': `${BASE_URL}/en/blog/${p.slug}`,
-          'x-default': `${BASE_URL}/es/blog/${p.slug}`,
+      };
+    }),
+    ...enPosts.map((p) => {
+      const esSlug = p.translationSlug ?? p.slug;
+      return {
+        url: `${BASE_URL}/en/blog/${p.slug}`,
+        lastModified: new Date(p.date + 'T12:00:00'),
+        changeFrequency: 'monthly' as const,
+        priority: 0.65,
+        alternates: {
+          languages: {
+            'es-US': `${BASE_URL}/es/blog/${esSlug}`,
+            'en-US': `${BASE_URL}/en/blog/${p.slug}`,
+            'x-default': `${BASE_URL}/es/blog/${esSlug}`,
+          },
         },
-      },
-    })),
+      };
+    }),
   ];
 
   return [
