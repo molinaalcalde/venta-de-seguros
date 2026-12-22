@@ -247,7 +247,129 @@ const configEn: InsurancePageConfig = {
   },
 };
 
+const configPt: InsurancePageConfig = {
+  quoteType: 'Vida',
+  badgeIcon: Heart,
+  badge: 'ITIN aceito · Beneficios em vida disponiveis · Beneficiarios em qualquer pais',
+  heroLine1: 'Seguro de Vida',
+  heroItalic: 'proteja hoje o futuro de quem voce mais ama',
+  heroSubtitle: 'Um seguro de vida pode ajudar sua familia a enfrentar gastos, dividas e compromissos financeiros se voce vier a faltar. Orientamos voce para escolher entre opcoes temporarias e permanentes, de acordo com suas necessidades e orcamento.',
+  trustBadges: ['ITIN aceito', 'Opcoes sem exame medico', 'Beneficios em vida em certos planos', 'Beneficiarios em qualquer pais'],
+  priceFrom: '',
+  heroVideo: '/videos/hero-vida.mp4',
+  eligibilityTitle: 'Sim, voce pode se segurar mesmo que...',
+  eligibilityText: 'Estas sao as situacoes mais comuns de pessoas que cotaram sem esperar e encontraram opcoes que nao sabiam que existiam:',
+  eligibilityItems: [
+    'Ache que esta fora do seu orcamento',
+    'Queira usar seu ITIN no lugar do SSN',
+    'Seus beneficiarios morem no Brasil ou outro pais',
+    'Nao tenha historico de credito nos EUA',
+    'Tenha condicoes de saude preexistentes (ha planos sem exame)',
+    'Nunca tenha tido seguro de vida e nao saiba por onde comecar',
+  ],
+  features: [
+    {
+      icon: Users,
+      title: 'Uma decisao que pode fazer a diferenca para sua familia',
+      desc: 'Se a renda principal falta, muitas familias nao cobrem nem um mes de gastos. Um seguro de vida pode ajudar a cobrir hipotecas, dividas e gastos do lar. Orientamos voce para encontrar uma opcao que caiba no seu orcamento.',
+    },
+    {
+      icon: CurrencyDollar,
+      title: 'Beneficios em vida, disponiveis em certos planos',
+      desc: 'Alguns planos incluem beneficios em vida que permitem acessar parte do beneficio se voce for diagnosticado com uma doenca critica, cronica ou terminal. O acesso e as condicoes dependem do plano e da seguradora. Explicamos as opcoes disponiveis em portugues.',
+    },
+    {
+      icon: Lock,
+      title: 'O preco que voce fixa hoje nao sobe, nunca',
+      desc: 'Uma pessoa saudavel de 30 anos pode ter $250,000 de cobertura por menos de $20/mes durante 20 anos. O preco que voce fixa ao contratar se mantem durante toda a vigencia da apolice, sem importar quantos anos passem ou se sua saude mudar. Espera um ano: paga mais para sempre. A diferenca entre cotar hoje e fazer isso em cinco anos pode ser $50 por mes durante duas decadas.',
+    },
+  ],
+  coverageItems: [
+    'Beneficio por falecimento (Death Benefit) para sua familia',
+    'Living Benefits: doenca critica (infarto, cancer, derrame)',
+    'Living Benefits: doenca cronica (incapacidade para atividades diarias)',
+    'Living Benefits: doenca terminal (menos de 24 meses de vida)',
+    'Beneficiarios em qualquer pais do mundo',
+    'Vida a termo (Term Life): a opcao mais economica',
+    'Vida permanente com valor em dinheiro (Whole Life)',
+    'Ate $300,000 sem exame medico em planos qualificados',
+  ],
+  steps: [
+    {
+      title: 'Conte-nos sua situacao, sem pressao',
+      desc: 'ITIN aceito. Muitos planos aprovam sem exame medico, apenas perguntas basicas sobre idade e saude. Gratis e sem compromisso.',
+    },
+    {
+      title: 'Explicamos termo vs permanente em palavras simples',
+      desc: 'A diferenca entre Vida a Termo e Vida Permanente de acordo com seu orcamento e as necessidades reais da sua familia. Sem jargao, sem pressa.',
+    },
+    {
+      title: 'Apolice ativa em 1 a 3 dias uteis',
+      desc: 'Voce recebe sua documentacao por email e pode designar beneficiarios em qualquer pais. Sua familia fica protegida esta semana.',
+    },
+  ],
+  testimonials: [
+    {
+      name: 'Rosa M.',
+      location: 'Houston, Texas',
+      text: 'Nunca pensei que poderia ter cobertura aqui. Em minutos tinha cotacao com meu ITIN. O melhor: designei minha mae no Brasil como beneficiaria. Nao sabia que isso era possivel.',
+    },
+    {
+      name: 'Jorge L.',
+      location: 'Chicago, Illinois',
+      text: 'Os Living Benefits me convenceram. Nao so protejo minha familia se algo me acontecer, se eu for diagnosticado com algo grave posso usar o dinheiro para o tratamento. Isso vale muito quando voce nao tem familia aqui.',
+    },
+    {
+      name: 'Carmen G.',
+      location: 'Dallas, Texas',
+      text: 'Me explicaram em portugues a diferenca entre termo e permanente, e por que na minha idade convinha o termo. Sem pressao, sem pressa. Contratei no mesmo dia algo que ha anos deveria ter tido.',
+    },
+  ],
+  faq: [
+    {
+      q: 'Por que muitas pessoas nao tem seguro de vida?',
+      a: 'As razoes mais comuns: acreditar que o custo esta fora do orcamento, nao saber quais opcoes existem, ou nao ter alguem que explique em portugues. Ajudamos voce a explorar alternativas de acordo com sua situacao.',
+    },
+    {
+      q: 'Posso ter seguro de vida usando meu ITIN?',
+      a: 'Sim. Voce nao precisa de SSN para contratar seguro de vida nos EUA. O ITIN e identificacao valida para a maioria das seguradoras. Tambem aceitamos passaporte vigente do pais de origem como documento adicional.',
+    },
+    {
+      q: 'Quanto custa realmente um seguro de vida?',
+      a: 'O custo varia de acordo com sua idade, saude, valor de cobertura e tipo de plano. Muitas pessoas superestimam o preco real. Damos uma cotacao personalizada para que voce compare opcoes com informacao real.',
+    },
+    {
+      q: 'O que sao os beneficios em vida e como funcionam?',
+      a: 'Alguns planos de seguro de vida incluem beneficios em vida que permitem acessar parte do beneficio se voce for diagnosticado com uma doenca terminal, critica ou cronica. O acesso, as condicoes e os valores dependem do plano e da seguradora. O que e adiantado e descontado do beneficio final. Explicamos as opcoes disponiveis.',
+    },
+    {
+      q: 'Minha familia em outro pais pode receber o seguro?',
+      a: 'Sim. Voce pode designar beneficiarios que morem no Brasil, Portugal ou qualquer pais do mundo. Eles nao precisam de documentos americanos nem morar nos EUA. O dinheiro chega a eles quando precisarem.',
+    },
+    {
+      q: 'Qual e a diferenca entre seguro a termo e permanente?',
+      a: 'O seguro a termo (Term Life) cobre por um periodo definido (10, 20 ou 30 anos) e e o mais economico. Ideal para proteger sua familia enquanto os filhos crescem ou voce tem dividas importantes. O seguro permanente (Whole Life) dura toda a sua vida, nao vence e acumula valor em dinheiro que voce pode usar como emprestimo. Custa mais mas nao tem data de vencimento.',
+    },
+    {
+      q: 'Preciso de exame medico para contratar?',
+      a: 'Nem sempre. Muitos planos aprovam ate $300,000 de cobertura sem exame medico, apenas com um questionario de saude basico. Os planos sem exame sao especialmente uteis se voce tem condicoes preexistentes ou nao tem historico medico nos EUA. Os planos com exame oferecem mensalidades mais baixas se voce tem boa saude.',
+    },
+    {
+      q: 'O preco do seguro de vida pode mudar depois de contratar?',
+      a: 'Nos planos a termo, o preco que voce fixa ao contratar se mantem durante toda a vigencia da apolice. Nos planos permanentes, o preco tambem se mantem estavel. O custo final depende da sua idade, saude e o tipo de plano que voce escolher.',
+    },
+  ],
+  ctaTitle: 'O respaldo que sua familia',
+  ctaItalic: 'precisa hoje',
+  ctaSubtitle: 'Beneficios em vida disponiveis em certos planos. ITIN aceito. Sua assessora em portugues te orienta. Gratis, sem compromisso.',
+  ctaButton: 'Cotar gratis',
+  theme: 'emerald',
+  schema: {
+    description: 'Seguro de vida nos EUA. ITIN aceito. Beneficios em vida disponiveis em certos planos. Beneficiarios em qualquer pais. Opcoes sem exame medico em planos qualificados.',
+  },
+};
+
 export default function VidaPage({ params }: { params: { lang: string } }) {
-  const config = params.lang === 'en' ? configEn : configEs;
+  const config = params.lang === 'en' ? configEn : params.lang === 'pt' ? configPt : configEs;
   return <InsurancePage config={config} lang={params.lang} />;
 }

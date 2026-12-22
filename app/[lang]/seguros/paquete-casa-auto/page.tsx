@@ -236,7 +236,123 @@ const configEn: InsurancePageConfig = {
   },
 };
 
+const configPt: InsurancePageConfig = {
+  quoteType: 'Paquete',
+  badgeIcon: House,
+  badge: 'ITIN aceito · 10+ seguradoras · Pacote Casa + Auto · Cotacao gratis',
+  heroLine1: 'Seguro de Casa e Auto',
+  heroItalic: 'um unico agente para tudo, e quase sempre mais barato que ter separados',
+  heroSubtitle: 'Quando voce tem os seguros em companhias diferentes, paga a mais e quando precisa de ajuda nao sabe para quem ligar. Um pacote com a mesma seguradora te da um unico contato e pode economizar ate $1,184 por ano. Comparamos 10+ seguradoras para encontrar a combinacao que convem para voce.',
+  trustBadges: ['ITIN aceito', '10+ seguradoras', 'Economize ate $1,184/ano', 'Cotacao gratis'],
+  priceFrom: 'A partir de $15/mes o residencial',
+  eligibilityTitle: 'Para quem e este seguro',
+  eligibilityText: 'Se voce tem carro e aluga ou tem casa propria, combinar os dois seguros com a mesma seguradora quase sempre custa menos e e mais simples quando voce precisa usar.',
+  eligibilityItems: [
+    'Inquilinos com carro que querem um unico seguro para tudo',
+    'Proprietarios de casa que nunca compararam se estao pagando a mais',
+    'Familias que tem os seguros em companhias diferentes',
+    'Quem mudou de apartamento e nao atualizou seu seguro',
+    'ITIN aceito (nao precisa de SSN para qualificar)',
+  ],
+  features: [
+    {
+      icon: Warning,
+      title: 'Seus moveis, sua roupa, seu computador. Se houver um incendio, ninguem cobre isso se voce nao tem seu proprio seguro.',
+      desc: 'O seguro do dono do predio cobre o predio. O que esta dentro do seu apartamento, suas coisas, depende de voce. O custo medio de recuperar o que se danifica em um incendio ou roubo e $6,000. Um seguro residencial para inquilinos custa entre $15 e $22 por mes. A maioria nao sabe ate que precisa.',
+    },
+    {
+      icon: Phone,
+      title: 'Quando algo ruim acontece, voce nao quer ligar para duas companhias diferentes.',
+      desc: 'Se uma tempestade danifica seu carro e sua casa ao mesmo tempo, com seguros separados voce tem dois sinistros, duas empresas, dois processos diferentes. Com o pacote, um unico agente cuida de tudo. E alem disso, as seguradoras oferecem descontos de ate 25% por combinar as duas apolices. Isso representa entre $466 e $1,184 por ano que fica no seu bolso.',
+    },
+    {
+      icon: PiggyBank,
+      title: '88% das pessoas acredita que o seguro residencial custa mais de $50 por mes. A media real e $15 a $22.',
+      desc: 'Esse erro custa caro. A maioria das pessoas que nao tem seguro residencial nao o tem porque acredita que nao pode pagar, nao porque nao precisa. O seguro residencial tambem cobre responsabilidade civil se alguem se machuca no seu apartamento, gastos de hospedagem se voce tiver que sair temporariamente, e roubo fora do lar. Tudo isso por menos do que custa um cafe por dia.',
+    },
+  ],
+  coverageItems: [
+    'Moveis, roupas, eletrodomesticos e objetos pessoais',
+    'Danos por incendio, agua e fenomenos naturais',
+    'Roubo dentro e fora do lar',
+    'Responsabilidade civil se alguem se machuca no seu espaco',
+    'Gastos de hospedagem temporaria se voce nao pode morar no seu lar',
+    'Desconto no seu seguro de auto ao combinar ambas as apolices',
+  ],
+  steps: [
+    {
+      title: 'Conte-nos o que voce tem em 5 minutos',
+      desc: 'Estado, tipo de moradia e carro que dirige. Identificamos as combinacoes disponiveis e quanto desconto se aplica no seu caso.',
+    },
+    {
+      title: 'Comparamos o custo real: separado vs. em pacote',
+      desc: 'Voce ve exatamente quanto paga hoje e quanto pagaria combinado. Sem termos tecnicos. A diferenca costuma surpreender.',
+    },
+    {
+      title: 'Um unico agente para os dois. Revisao anual incluida.',
+      desc: 'Quando voce precisa de algo, liga para um unico numero. E todo ano verificamos se apareceu uma opcao melhor, porque os precos mudam e a maioria dos agentes nao volta a ligar.',
+    },
+  ],
+  testimonials: [
+    {
+      name: 'Carmen R.',
+      location: 'Houston, Texas',
+      text: 'Tinha o seguro do carro com uma companhia e o do apartamento com outra. Ninguem me disse que podia ter os dois juntos. Minha assessora os combinou e agora pago $87 a menos por mes. Isso e mais de $1,000 por ano que ficava no meu bolso ha anos.',
+    },
+    {
+      name: 'Miguel A.',
+      location: 'Orlando, Florida',
+      text: 'Me roubaram o laptop e o celular do apartamento. Pensei que nenhum seguro cobria isso porque estava na minha casa. Mas sim cobria meu seguro residencial. Recuperei $1,800. Desde entao nunca mais tive os seguros sem revisar.',
+    },
+    {
+      name: 'Patricia G.',
+      location: 'Chicago, Illinois',
+      text: 'Nunca tinha tido seguro residencial porque achava que custava muito. Minha assessora me explicou que era $18 por mes. Com o desconto por combinar com o auto, o custo do auto baixou mais do que eu pago pelo residencial. Sai ganhando nos dois.',
+    },
+  ],
+  faq: [
+    {
+      q: 'O que cobre o seguro residencial para inquilinos?',
+      a: 'Cobre seus pertences pessoais diante de incendio, roubo ou danos por agua. Tambem inclui responsabilidade civil se alguem se machuca no seu apartamento e gastos de hospedagem se voce nao pode morar no seu lar temporariamente. Nao cobre o predio em si, isso e responsabilidade do proprietario. Um plano basico custa em media $15 a $22 por mes.',
+    },
+    {
+      q: 'Quanto se economiza combinando o seguro de casa e auto?',
+      a: 'O desconto por pacote varia entre 10% e 25% dependendo da seguradora e do estado. A economia media e entre $466 e $1,184 por ano. O valor exato depende do seu perfil, localizacao e as coberturas que voce escolher.',
+    },
+    {
+      q: 'Qual a vantagem de ter os dois seguros na mesma companhia?',
+      a: 'Quando um mesmo evento afeta seu carro e seu lar ao mesmo tempo, como uma tempestade ou roubo, voce lida com um unico agente e um unico processo. Com seguros em companhias diferentes voce tem que gerenciar dois sinistros separadamente. Alem disso, o desconto por pacote reduz o custo total dos dois.',
+    },
+    {
+      q: 'Posso ter seguro residencial com ITIN sem SSN?',
+      a: 'Sim. Os planos de seguro residencial aceitam ITIN sem restricoes. Voce nao precisa de numero de seguro social para qualificar nem para cotar.',
+    },
+    {
+      q: 'O seguro residencial cobre roubo fora da minha casa?',
+      a: 'Sim, na maioria dos planos. Se roubam seu celular ou laptop fora do seu apartamento, como no seu carro ou na rua, o seguro residencial pode cobrir de acordo com os termos do plano.',
+    },
+    {
+      q: 'O que acontece se ja tenho os seguros separados?',
+      a: 'Voce pode combina-los a qualquer momento. Revisamos o custo atual vs. o pacote e mostramos se vale a pena fazer a mudanca agora ou esperar a data de renovacao. Sem compromisso.',
+    },
+    {
+      q: 'Por que minha seguradora nunca me ofereceu o pacote?',
+      a: 'Alguns agentes trabalham para uma unica companhia e so oferecem seus proprios produtos. Um agente independente compara 10+ seguradoras e pode encontrar a combinacao que reduz o custo total dos dois seguros, nao so um.',
+    },
+  ],
+  ctaTitle: 'Dois seguros, um unico agente, um unico pagamento',
+  ctaItalic: 'e quase sempre mais barato que ter separados',
+  ctaSubtitle: 'ITIN aceito. 10+ seguradoras comparadas. Cotacao gratis.',
+  ctaButton: 'Cotar gratis',
+  theme: 'violet',
+  heroVideo: '/videos/paquete.mp4',
+  schema: {
+    description: 'Pacote seguro de casa e auto para brasileiros nos EUA. ITIN aceito. Um unico agente para os dois. Economize ate 25%, entre $466 e $1,184 por ano. Para inquilinos e proprietarios. Cotacao gratis.',
+    price: '15',
+  },
+};
+
 export default function PaquetePage({ params }: { params: { lang: string } }) {
-  const config = params.lang === 'en' ? configEn : configEs;
+  const config = params.lang === 'en' ? configEn : params.lang === 'pt' ? configPt : configEs;
   return <InsurancePage config={config} lang={params.lang} />;
 }

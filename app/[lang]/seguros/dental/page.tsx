@@ -246,7 +246,129 @@ const configEn: InsurancePageConfig = {
   },
 };
 
+const configPt: InsurancePageConfig = {
+  quoteType: 'Dental',
+  badgeIcon: Tooth,
+  badge: 'ITIN aceito · Sem espera em preventivo · A partir de $19/mes · Cotacao gratis',
+  heroLine1: 'Seguro Dental',
+  heroItalic: 'nos EUA o seguro dental cobre mais quando nada doi',
+  heroSubtitle: 'No Brasil voce vai ao dentista quando doi. Nos EUA o sistema funciona ao contrario: limpezas, revisao e raios X custam $0 com o plano desde o primeiro dia. Uma coroa ou canal tem periodos de espera de 6 a 12 meses. Quem entra quando ja tem o problema espera. Quem entra antes tem tudo coberto quando precisar. Comparamos os planos disponiveis para encontrar o certo antes que a dor chegue.',
+  trustBadges: ['ITIN aceito', 'Sem espera em preventivo', 'Limpezas a 100%', 'A partir de $19/mes'],
+  priceFrom: 'A partir de $19/mes',
+  eligibilityTitle: 'Para quem e este seguro',
+  eligibilityText: 'Se voce esta ha tempo sem ir ao dentista ou so vai quando ja tem dor, o seguro dental e o que muda esse padrao.',
+  eligibilityItems: [
+    'Adultos sem cobertura dental no trabalho ou que trabalham por conta propria',
+    'Familias com filhos que precisam de limpezas e revisoes regulares',
+    'Quem tem ITIN e nunca soube que podia ter seguro dental aqui',
+    'Pessoas que foram ao dentista sem seguro e receberam uma conta inesperada',
+    'Quem esta ha anos sem ir e nao sabe por onde comecar',
+  ],
+  features: [
+    {
+      icon: Warning,
+      title: 'A cada minuto, dois hispanos vao a urgencia por dor de dente.',
+      desc: 'Uma sala de emergencia cobra entre $1,500 e $3,000 por uma visita por dor dental. Nao arrumam o dente, so dao analgesicos. O canal que com o seguro custa entre $150 e $280 vira uma visita de urgencia de $2,000 mais o procedimento depois. Com o plano certo, uma emergencia dental vai ao dentista, nao a urgencia.',
+    },
+    {
+      icon: Tooth,
+      title: 'Se voce tem diabetes, o que acontece na sua boca afeta diretamente seu acucar.',
+      desc: 'Os hispanos tem 80% mais probabilidade de ter diabetes tipo 2 que os brancos nao hispanos. A relacao entre doenca de gengiva e diabetes e bidirecional: a periodontite dificulta o controle do acucar e a diabetes piora a doenca dental. Duas limpezas por ano nao sao cosmetica, sao parte do cuidado com sua saude.',
+    },
+    {
+      icon: CurrencyDollar,
+      title: 'Seu plano tem um limite anual. Uma coroa ja o consome.',
+      desc: 'A maioria dos planos dentais cobre ate $1,500 por ano. Uma coroa custa entre $800 e $2,500. Um canal entre $700 e $1,800. Se voce precisa dos dois no mesmo ano, o seguro para de pagar antes de terminar o tratamento. Comparamos planos por limite anual, periodo de espera e cobertura real, nao so por preco mensal. O plano mais barato e quase sempre o que sai mais caro.',
+    },
+  ],
+  coverageItems: [
+    'Limpezas profissionais (2 por ano) a 100%, sem periodo de espera',
+    'Exame dental e raios X a 100%',
+    'Obturacoes e restauracoes a 80%',
+    'Extracoes simples e cirurgicas a 80%',
+    'Canal a 50%',
+    'Coroas e pontes a 50%',
+    'Ortodontia infantil (planos selecionados)',
+    'Implantes (planos premium selecionados)',
+  ],
+  steps: [
+    {
+      title: 'Conte-nos sua situacao em 5 minutos',
+      desc: 'Se precisa de tratamento maior em breve, se tem familia, se tem ITIN. Com essa informacao encontramos o plano que cobre o que voce precisa e evitamos surpresas de periodo de espera.',
+    },
+    {
+      title: 'Comparamos planos pelo que realmente importa',
+      desc: 'Limite anual, periodo de espera por tipo de tratamento, rede de dentistas e preco mensal real. Explicamos exatamente o que cobre e o que nao antes de assinar.',
+    },
+    {
+      title: 'Preventivo ativo desde o primeiro dia',
+      desc: 'Limpezas e revisoes desde que voce ativa a apolice. Se tem dentista preferido, verificamos que esteja na rede antes de contratar.',
+    },
+  ],
+  testimonials: [
+    {
+      name: 'Patricia C.',
+      location: 'Miami, Florida',
+      text: 'Meus filhos nao iam ao dentista ha 2 anos. Com o plano familiar agora vamos todos, eu tambem, que era a que sempre adiava. Sem SSN, bom preco e sem surpresas na conta.',
+    },
+    {
+      name: 'Miguel A.',
+      location: 'San Antonio, Texas',
+      text: 'Aguentei a dor de dente 3 meses porque nao tinha seguro. Arrumaram meu canal por $280 com o plano. Sem seguro seria $1,400. Nunca mais espero.',
+    },
+    {
+      name: 'Rosa V.',
+      location: 'Orlando, Florida',
+      text: 'Fazia anos que nao ia ao dentista porque nao entendia como funcionava o seguro aqui. No Brasil voce ia e pagava. Aqui nao sabia o que perguntar nem como comecar. Minha assessora me explicou tudo em portugues, o que cobre cada plano e o que nao, sem pressao. Pela primeira vez alguem me explicou sem querer me vender uma unica companhia.',
+    },
+  ],
+  faq: [
+    {
+      q: 'Quanto custa ir ao dentista sem seguro nos EUA?',
+      a: 'Limpeza e revisao entre $150 e $300. Obturacao entre $200 e $300 por dente. Canal entre $700 e $1,500. Coroa entre $1,000 e $2,500. Implante entre $3,000 e $6,000. Com um plano a partir de $19 por mes, as limpezas custam $0 e os tratamentos baixam entre 50% e 80%.',
+    },
+    {
+      q: 'Por que o seguro dental nos EUA cobre mais quando nada doi?',
+      a: 'Nos EUA o seguro dental e desenhado para o cuidado preventivo: limpezas, revisao e raios X tem cobertura desde o primeiro dia sem periodo de espera. Os tratamentos maiores como coroas ou canais tem esperas de 6 a 12 meses. O sistema premia quem entra antes do problema. Se voce contrata quando ja tem dor, o plano nao cobre esse tratamento de imediato.',
+    },
+    {
+      q: 'Faz sentido ter seguro dental se posso ir ao dentista no Brasil?',
+      a: 'Para quem mora perto da fronteira com o Mexico, o turismo dental pode ser uma opcao. Mas para quem mora na Florida, Nova York, Nova Jersey ou Illinois, uma viagem significa combustivel, hotel, tempo perdido e sem acompanhamento local se houver complicacoes. Com um plano a partir de $19 por mes, a limpeza preventiva custa $0 e o dentista esta a 15 minutos da sua casa. Calculamos qual opcao faz mais sentido para sua situacao especifica.',
+    },
+    {
+      q: 'Qual e a diferenca entre plano HMO e PPO dental?',
+      a: 'HMO: copagamentos fixos, sem franquia, mais economico, mas voce tem que usar dentistas da rede. PPO: mais liberdade para escolher dentista, tem franquia anual e limite de cobertura entre $1,000 e $2,000 por ano. O HMO e ideal se voce quer previsibilidade de custos. O PPO se voce quer flexibilidade ou ja tem um dentista de confianca.',
+    },
+    {
+      q: 'Preciso de SSN para ter seguro dental?',
+      a: 'Nao. Voce pode contratar com seu ITIN como identificacao. Nao e necessario SSN nem historico de credito nos EUA.',
+    },
+    {
+      q: 'O plano cobre ortodontia para meus filhos?',
+      a: 'Alguns planos incluem ortodontia para menores de 18 anos com limite entre $1,000 e $2,000 vitalicio. Varia por plano e estado. Se o aparelho e prioridade, consulte-nos antes de contratar.',
+    },
+    {
+      q: 'Como sei se ha um plano sem periodo de espera no meu estado?',
+      a: 'Algumas seguradoras oferecem planos sem periodos de espera para tratamento maior. Se voce tem 12 meses ou mais com cobertura dental continua, muitos planos eliminam automaticamente os periodos de espera. Se voce tem um tratamento proximo, isso e a primeira coisa que verificamos antes de recomendar qualquer plano.',
+    },
+    {
+      q: 'Por que usar um agente independente e nao contratar direto?',
+      a: 'Se voce contrata direto com Delta Dental ou Cigna, so ve os planos deles. Um agente independente compara entre 10 e mais seguradoras, revisa o limite anual, os periodos de espera e se seu dentista atual esta na rede. O preco que voce paga e o mesmo. A diferenca e que alguem verifica que o plano realmente cubra o que voce precisa antes de assinar.',
+    },
+  ],
+  ctaTitle: 'Nao importa ha quanto tempo voce nao vai.',
+  ctaItalic: 'o plano cobre desde a primeira visita',
+  ctaSubtitle: 'Sem julgamentos, sem perguntas. ITIN aceito. A partir de $19/mes. Cotacao gratis.',
+  ctaButton: 'Cotar gratis',
+  heroVideo: '/videos/hero-dental.mp4',
+  theme: 'cyan',
+  schema: {
+    description: 'Seguro dental para brasileiros nos EUA. ITIN aceito. Sem espera em servicos preventivos. Limpezas a 100%. Agente independente compara 10 seguradoras. Planos individuais a partir de $19 por mes e familiares. Coroas, canais e ortodontia.',
+    price: '19',
+  },
+};
+
 export default function DentalPage({ params }: { params: { lang: string } }) {
-  const config = params.lang === 'en' ? configEn : configEs;
+  const config = params.lang === 'en' ? configEn : params.lang === 'pt' ? configPt : configEs;
   return <InsurancePage config={config} lang={params.lang} />;
 }

@@ -370,7 +370,191 @@ const configEn: InsurancePageConfig = {
   },
 };
 
+const configPt: InsurancePageConfig = {
+  quoteType: 'Comercial',
+  badgeIcon: Buildings,
+  badge: 'ITIN ou EIN aceitos · COI em 24hs · Cotacao gratis · Atendimento em portugues',
+  heroLine1: 'Seguro de Negocio',
+  heroItalic: 'porque sua LLC nao te protege como voce pensa',
+  heroSubtitle: 'O erro mais comum dos donos de negocio: acreditar que a LLC os protege de processos. Nao e assim. Se um cliente se machuca, se voce danifica a propriedade de alguem ou se tem que fechar por um incendio, paga o negocio. Cotamos diversas seguradoras por voce, explicamos cada opcao em portugues, e todo ano revisamos que voce continue bem coberto.',
+  trustBadges: ['ITIN ou EIN aceitos', 'A partir de $19/mes', 'COI em 24 horas', 'Cotacao gratis'],
+  priceFrom: 'A partir de $19/mes',
+  eligibilityTitle: 'Seu negocio esta realmente protegido?',
+  eligibilityText: 'A maioria acredita que sim, ate que algo acontece. Estes sao os negocios que mais ajudamos:',
+  eligibilityItems: [
+    'Restaurantes, padarias, lojas e negocios de comida',
+    'Empreiteiros: construcao, encanamento, eletricidade, jardinagem',
+    'Saloes de beleza, barbearias, spas e esteticas',
+    'Empresas de limpeza, mudancas e servicos para o lar',
+    'Trabalhadores independentes com clientes ou contratos',
+    'Qualquer negocio que recebe clientes ou tem funcionarios',
+  ],
+  features: [
+    {
+      icon: Scales,
+      title: 'Um processo custa $75,000 mesmo que voce ganhe',
+      desc: 'O custo medio de defender um processo por responsabilidade civil e $75,000, mesmo se o negocio nao teve culpa (Hiscox). O GL cobre honorarios legais, indenizacoes e danos a terceiros. A partir de $19/mes, e a primeira cobertura que qualquer negocio com clientes precisa.',
+    },
+    {
+      icon: Certificate,
+      title: 'Sem COI, voce perde o local ou o contrato',
+      desc: 'O Certificado de Seguro (COI) e a primeira coisa que um proprietario, cliente corporativo ou empreiteiro geral exige. Sem ele, voce nao trabalha. Emitimos em menos de 24 horas para que voce nao perca nenhuma oportunidade.',
+    },
+    {
+      icon: ShieldCheck,
+      title: 'BOP: tudo coberto, um unico pagamento',
+      desc: 'A apolice BOP combina Responsabilidade Civil e protecao de propriedade (local, equipamento, inventario) em um pacote. Tambem cobre perda de renda se voce tiver que fechar temporariamente. Mais cobertura, menos preco do que contratar separadamente.',
+    },
+  ],
+  coverageItems: [
+    'Responsabilidade Civil Geral (GL): a partir de $19/mes',
+    'Protecao de propriedade: local, equipamento e inventario',
+    'Apolice BOP (GL + Propriedade combinados)',
+    'Interrupcao do negocio: cobre renda se fechar temporariamente',
+    'Compensacao trabalhista (Workers Comp): obrigatoria com funcionarios',
+    'Responsabilidade de produtos',
+    'Equipamentos e maquinaria especializada',
+    'Certificado de Seguro (COI) em menos de 24 horas',
+  ],
+  industrySections: [
+    {
+      emoji: '🍽️',
+      industry: 'Restaurantes e bares',
+      highlight: 'Liquor Liability e obrigatoria se voce serve alcool',
+      coverages: [
+        'GL: queda ou lesao de cliente no local',
+        'Liquor Liability: exigida pela licenca de bebidas',
+        'Falha de equipamento: refrigeracao, fornos, cozinhas',
+        'Interrupcao do negocio: cobre renda se fechar',
+      ],
+    },
+    {
+      emoji: '🔨',
+      industry: 'Empreiteiros e construcao',
+      highlight: 'Sem GL, nao consegue o contrato nem entra na obra',
+      coverages: [
+        'GL: requerida para contratos e acesso a obras',
+        'Ferramentas e equipamento em campo',
+        'Workers Comp: industria de maior sinistralidade',
+        'COI imediato: muitos contratos exigem no mesmo dia',
+      ],
+    },
+    {
+      emoji: '✂️',
+      industry: 'Saloes, barbearias e spas',
+      highlight: 'Uma reacao adversa pode custar mais que um ano de mensalidade',
+      coverages: [
+        'GL: queda no local ou reacao a produto',
+        'Professional Liability: tratamento mal aplicado',
+        'BOP: cadeiras, equipamentos e inventario de produtos',
+        'Workers Comp se voce tem estilistas contratados',
+      ],
+    },
+    {
+      emoji: '🧹',
+      industry: 'Limpeza e servicos para o lar',
+      highlight: 'O bonding e o que pedem antes de dar acesso ao local',
+      coverages: [
+        'GL: dano acidental a propriedade do cliente',
+        'Bonding: protege o cliente em caso de roubo',
+        'Workers Comp: trabalho fisico com alto risco',
+        'Commercial Auto: veiculos usados para trabalhar',
+      ],
+    },
+    {
+      emoji: '💼',
+      industry: 'Trabalhadores independentes',
+      highlight: 'Muitos clientes corporativos exigem GL antes de te contratar',
+      coverages: [
+        'GL: requisito de clientes corporativos',
+        'Professional Liability: erros no servico',
+        'COI por projeto: sem apolice anual longa',
+        'Cobertura ativa em menos de 24 horas',
+      ],
+    },
+  ],
+  steps: [
+    {
+      title: 'Conte-nos sobre seu negocio',
+      desc: 'Tipo de negocio, localizacao e funcionarios. Voce pode usar seu ITIN ou EIN. Gratis, sem compromisso.',
+    },
+    {
+      title: 'Cotacao por industria, nao generica',
+      desc: 'Um restaurante, um salao e um empreiteiro tem riscos diferentes. Seu preco reflete seu negocio real.',
+    },
+    {
+      title: 'Apolice ativa e COI em 24 horas',
+      desc: 'Pronto para apresentar a proprietarios, clientes ou empreiteiros gerais. No mesmo dia na maioria dos casos.',
+    },
+  ],
+  testimonials: [
+    {
+      name: 'Alejandra C.',
+      location: 'Los Angeles, California',
+      text: 'Uma cliente escorregou no meu salao e ameacou me processar. O seguro cobriu os honorarios legais e o acordo. Sem o seguro teria que fechar o negocio.',
+    },
+    {
+      name: 'Roberto H.',
+      location: 'Miami, Florida',
+      text: 'Achava que minha LLC me protegia. Me explicaram que nao, e que sem seguro um processo sai das contas do negocio. Consegui o BOP por menos do que eu pensava.',
+    },
+    {
+      name: 'Carmen M.',
+      location: 'Houston, Texas',
+      text: 'Meu proprietario exigiu o COI para renovar o local. Tive em menos de 24 horas. Sem esse papel, perdia o local que tanto me custou conseguir.',
+    },
+  ],
+  faq: [
+    {
+      q: 'A LLC me protege se me processarem?',
+      a: 'Nao diretamente. A LLC protege seus bens pessoais das dividas do negocio, mas se um cliente te processa por negligencia, os honorarios legais e a indenizacao sao pagos pelo negocio. Sem seguro, isso pode esvaziar suas contas e forcar o fechamento.',
+    },
+    {
+      q: 'Qual seguro minimo meu negocio precisa?',
+      a: 'A Responsabilidade Civil Geral (GL) cobre lesoes e danos a clientes ou terceiros, a partir de $19/mes. Se voce tem local ou inventario, adicione protecao de propriedade (ou o BOP que os combina). Com funcionarios, Workers Comp e obrigatoria por lei em quase todos os estados.',
+    },
+    {
+      q: 'Quando preciso de Workers Comp?',
+      a: 'Na maioria dos estados, desde que voce contrata seu primeiro funcionario, mesmo que seja meio periodo ou temporario. As multas por nao ter superam o custo de anos de mensalidade. Se voce paga alguem para trabalhar no seu negocio, verifique os requisitos do seu estado.',
+    },
+    {
+      q: 'Posso segurar meu negocio com ITIN no lugar de SSN?',
+      a: 'Sim. Aceitamos ITIN para proprietarios individuais e EIN para negocios registrados como LLC ou corporacao. Sua informacao e confidencial e so e usada para a cotacao.',
+    },
+    {
+      q: 'O que e o COI e por que me pedem?',
+      a: 'O Certificado de Seguro prova que voce tem seguro ativo com os limites exigidos. Proprietarios, clientes corporativos e empreiteiros gerais pedem antes de deixar voce trabalhar ou entrar em um local. Emitimos em menos de 24 horas.',
+    },
+    {
+      q: 'Meu seguro residencial cobre meu negocio?',
+      a: 'Nao. As apolices residenciais excluem explicitamente a atividade comercial. Se voce recebe clientes em casa, guarda inventario ou usa equipamento do negocio, precisa de cobertura comercial separada.',
+    },
+    {
+      q: 'Meu seguro de carro pessoal cobre se uso o veiculo para trabalhar?',
+      a: 'Nao. Se voce usa seu veiculo para entregar produtos, visitar clientes ou transportar equipamento do negocio, sua apolice pessoal provavelmente nao cobre um acidente nessas circunstancias. Pergunte-nos sobre cobertura comercial de auto.',
+    },
+    {
+      q: 'Posso comecar com o basico e ampliar depois?',
+      a: 'Sim. Muitos donos de negocio comecam so com GL e adicionam cobertura a medida que o negocio cresce. Revisamos sua apolice todo ano e avisamos se algo mudou ou se encontramos preco melhor.',
+    },
+    {
+      q: 'Que informacoes precisam para cotar?',
+      a: 'Tipo de negocio, estado, quantidade aproximada de funcionarios e se voce tem local fisico ou trabalha de casa. Voce pode usar seu ITIN ou EIN. E gratis e sem compromisso.',
+    },
+  ],
+  ctaTitle: 'Proteja o que voce',
+  ctaItalic: 'construiu',
+  ctaSubtitle: 'A partir de $19/mes. COI em 24 horas. ITIN e EIN aceitos. Gratis, sem compromisso.',
+  ctaButton: 'Cotar gratis',
+  heroVideo: '/videos/comercial-negocio.mp4',
+  theme: 'purple',
+  schema: {
+    description: 'Seguro comercial para pequenos negocios nos EUA. ITIN e EIN aceitos. BOP, responsabilidade civil, Workers Comp e protecao de propriedade. Restaurantes, saloes, empreiteiros e mais. A partir de $19/mes.',
+    price: '19',
+  },
+};
+
 export default function ComercialPage({ params }: { params: { lang: string } }) {
-  const config = params.lang === 'en' ? configEn : configEs;
+  const config = params.lang === 'en' ? configEn : params.lang === 'pt' ? configPt : configEs;
   return <InsurancePage config={config} />;
 }

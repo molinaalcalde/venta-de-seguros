@@ -26,6 +26,10 @@ const STATE_NAMES_EN: Record<string, string> = {
   NJ: 'New Jersey', FL: 'Florida', IA: 'Iowa',
   NV: 'Nevada', PA: 'Pennsylvania', RI: 'Rhode Island', TX: 'Texas',
 };
+const STATE_NAMES_PT: Record<string, string> = {
+  NJ: 'Nova Jersey', FL: 'Florida', IA: 'Iowa',
+  NV: 'Nevada', PA: 'Pensilvania', RI: 'Rhode Island', TX: 'Texas',
+};
 
 // ── Content ──────────────────────────────────────────────────────────────────
 const CONTENT = {
@@ -250,6 +254,117 @@ const CONTENT = {
     noCommit: 'No commitment · Response within 24 hours',
     footerTagline: 'Pet insurance for families across the US · Any licensed vet · Annual review included',
   },
+  pt: {
+    plans: [
+      { name: '70% Reembolso', tier: '70%', desc: 'Opcao de menor custo. Voce cobre 30% do gasto elegivel e recupera 70%.', highlight: false, cta: 'Cotar 70%' },
+      { name: '80% Reembolso', tier: '80%', desc: 'O equilibrio ideal. Recupere 80% dos gastos elegiveis cobertos.', highlight: true, cta: 'Cotar 80%' },
+      { name: '90% Reembolso', tier: '90%', desc: 'Cobertura maxima. Recupere 90% dos gastos elegiveis cobertos.', highlight: false, cta: 'Cotar 90%' },
+    ],
+    planFeatures: ['Qualquer veterinario nos Estados Unidos', 'Cuidado dental do seu pet', 'Taxa de consulta incluida', 'Condicoes hereditarias de raca', 'Emergencias e cirurgias', 'Medicamentos prescritos'],
+    plansMostPopular: 'Mais popular',
+    plansTitle: 'Escolha sua',
+    plansItalic: 'porcentagem de reembolso',
+    plansSubtitle: 'Todos os planos cobrem o mesmo. Voce decide quanto recuperar. O preco se ajusta de acordo com seu pet e estado.',
+    coverage: [
+      { label: 'Qualquer veterinario nos Estados Unidos' },
+      { label: 'Cuidado dental do seu pet (todos os dentes adultos)' },
+      { label: 'Emergencias e internacoes' },
+      { label: 'Taxa de consulta medica incluida' },
+      { label: 'Condicoes hereditarias e de raca' },
+      { label: 'Medicamentos e diagnosticos de laboratorio' },
+    ],
+    coverageTitle: 'O que esta',
+    coverageItalic: 'coberto?',
+    coverageSubtitle: 'Cobertura real para seu cachorro ou gato. Sujeito a termos e condicoes.',
+    howTitle: 'Como funciona o reembolso',
+    howSubtitle: 'Simples, rapido',
+    howItalic: 'e sem burocracia.',
+    howSteps: [
+      'Leve seu pet a qualquer veterinario licenciado nos Estados Unidos',
+      'Pague a conta e envie o recibo pelo portal do seguro (app ou web)',
+      'Receba seu reembolso de acordo com seu plano em aproximadamente uma semana',
+    ],
+    howDisclaimer: 'Sujeito aos termos e condicoes da apolice.',
+    quoteTitle: 'Cote online',
+    quoteItalic: 'em 5 minutos',
+    quoteEligible: () => `Obtenha o preco real para seu cachorro ou gato. 100% online, sem compromisso.`,
+    quoteNotEligible: 'Um assessor em portugues te guia em todo o processo sem custo.',
+    quoteSteps: [
+      { step: '01', title: 'Dados do seu pet', desc: 'Insira o nome, raca, idade e sexo do seu cachorro ou gato. O sistema atualiza o preco em tempo real.' },
+      { step: '02', title: 'Personalize seu plano', desc: 'Escolha a porcentagem de reembolso (70%, 80% ou 90%), a franquia e o maximo anual de acordo com seu orcamento.' },
+      { step: '03', title: 'Pague e ative', desc: 'Pague com cartao de credito ou debito. A apolice fica ativa imediatamente. Voce recebe sua apolice por email.' },
+    ],
+    quoteCTAEligible: () => ({ title: `Proteja seu pet`, desc: 'Cote online o seguro para seu cachorro ou gato. Sem compromisso, sem ligacoes.', btn: 'Proteger meu pet agora' }),
+    quoteCTANotEligible: { title: 'Proteja seu pet', titleItalic: 'hoje mesmo', desc: 'Um assessor em portugues te guia em todo o processo sem custo.', btn: 'Cotar seguro para meu pet' },
+    whyTitle: 'Por que',
+    whyItalic: 'nos escolher?',
+    whyCards: [
+      { title: 'Qualquer Veterinario', desc: 'Leve seu pet a qualquer veterinario licenciado nos Estados Unidos, incluindo especialistas e urgencias. Sem rede restrita nem referencias.' },
+      { title: 'Voce escolhe o plano', desc: 'Escolha a porcentagem de reembolso (70%, 80% ou 90%), a franquia e o maximo anual de acordo com seu orcamento.' },
+      { title: 'Tudo em Portugues', desc: 'Agentes reais que te atendem em portugues do inicio ao fim. Sem menus automaticos nem tradutores.' },
+      { title: 'Sem Surpresas', desc: 'O preco que voce ve e o que paga. Sem taxas de inscricao nem cobrangas ocultas.' },
+    ],
+    testimonialsTitle: 'O que dizem',
+    testimonialsItalic: 'nossos clientes',
+    testimonials: [
+      { name: 'Carmen R.', location: 'Houston, Texas', text: 'Meu cachorro teve uma cirurgia de emergencia. Enviei a conta pelo portal naquela mesma noite e em menos de uma semana me depositaram 80% de tudo. Nao acreditava que fosse tao facil.', plan: '80% Reembolso' },
+      { name: 'Andres M.', location: 'Miami, Florida', text: 'Pensei que o processo ia ser complicado. Entrei no portal, inseri os dados da minha gata e em 10 minutos tinha a apolice ativa. Nao esperava que fosse tao direto.', plan: '70% Reembolso' },
+      { name: 'Lucia P.', location: 'Newark, New Jersey', text: 'Tres pets segurados com 90% de reembolso. O atendimento em portugues e real, voce fala com uma pessoa, nao com um menu automatico.', plan: '90% Reembolso' },
+    ],
+    testimonialsNote: '',
+    availTitle: 'Disponibilidade de compra direta online',
+    availDesc: 'A compra direta online esta disponivel em: Nova Jersey, Florida, Iowa, Nevada, Pensilvania, Rhode Island e Texas. Para residentes de outros estados, um assessor em portugues te guiara no processo sem custo.',
+    faqTitle: 'Perguntas',
+    faqItalic: 'frequentes',
+    faq: [
+      { q: 'Preciso de SSN ou ITIN para segurar meu pet?', a: 'Nao. Nao e necessario SSN nem ITIN. Para segurar seu pet voce so precisa do seu nome, endereco e os dados basicos do seu pet: nome, raca, idade e sexo. O processo e completamente online.' },
+      { q: 'Como funciona o reembolso?', a: 'O processo e simples: leve seu pet a qualquer veterinario licenciado nos EUA ou Canada, pague a conta, e depois envie o recibo pelo portal do seguro. Voce recebe seu reembolso de acordo com a porcentagem do seu plano (70%, 80% ou 90%) em aproximadamente uma semana.' },
+      { q: 'Quanto tempo demora o reembolso?', a: 'Em media, os reembolsos sao processados em menos de uma semana apos voce enviar a conta pelo portal. Os prazos exatos podem variar de acordo com o caso. Sujeito a termos e condicoes.' },
+      { q: 'Quanto custa o seguro de pet?', a: 'O preco varia de acordo com raca, idade, estado e a porcentagem de reembolso que voce escolher (70%, 80% ou 90%). Voce tambem pode personalizar a franquia e o maximo anual para ajustar o preco ao seu orcamento. Para obter o preco exato para seu pet, cote online, e gratis e sem compromisso. Sujeito a termos e condicoes.' },
+      { q: 'Posso ir a qualquer veterinario?', a: 'Sim. Nao ha rede restrita. Voce pode levar seu pet a qualquer veterinario licenciado nos Estados Unidos, incluindo especialistas e hospitais de emergencia. A cobertura tambem se aplica no Canada. Nao se aplica fora dos EUA e Canada.' },
+      { q: 'O seguro cobre doencas preexistentes?', a: 'As doencas preexistentes geralmente nao estao cobertas. As condicoes hereditarias de raca podem estar cobertas se nao eram preexistentes no momento de contratar a apolice. Consulte os termos exatos com um assessor para seu caso especifico.' },
+      { q: 'A compra online esta disponivel no meu estado?', a: 'Dependendo do seu estado, voce pode completar o processo 100% online ou com a ajuda de um assessor em portugues sem custo. Insira sua localizacao e indicamos a melhor opcao disponivel para voce.' },
+    ],
+    footerInsurance: 'Nossos Seguros',
+    footerLinks: [
+      { href: '/seguros/auto', label: 'Seguro de Carro' },
+      { href: '/seguros/vida', label: 'Seguro de Vida' },
+      { href: '/seguros/salud', label: 'Seguro de Saude' },
+      { href: '/seguros/dental', label: 'Seguro Dental' },
+      { href: '/seguros/mascotas', label: 'Seguro de Pet' },
+      { href: '/seguros/auto-comercial', label: 'Auto Comercial' },
+      { href: '/seguros/comercial', label: 'Seguro Comercial' },
+      { href: '/seguros/paquete-casa-auto', label: 'Pacote Casa + Auto' },
+      { href: '/seguros/proteccion-extra', label: 'Protecao Extra' },
+    ],
+    footerDisclaimer: 'Os precos sao referenciais e variam de acordo com raca, idade, estado e plano escolhido. Sujeito a aprovacao e termos e condicoes da Fetch Pet Insurance. Maria Fernanda Insurance Consulting atua como agente afiliado da Fetch Pet Insurance nos estados indicados.',
+    heroBadge1: '1 em cada 3 pets precisara de uma emergencia · A partir de $30/mes',
+    heroBadge2: '',
+    heroTitle: 'Seguro de',
+    heroTitleSpan: 'Pet',
+    heroItalic: 'que reembolsa rapido',
+    heroDesc: 'Va a qualquer veterinario nos Estados Unidos. Envie a conta pelo portal e receba seu reembolso de ate 90% em menos de uma semana.',
+    heroCTAEligible: 'Cotar seguro para meu pet',
+    heroCTANotEligible: 'Cotar seguro para meu pet',
+    heroSubtext: 'Preco personalizavel · Sem compromisso',
+    statsBar: [
+      { value: 'Ate 90%', label: 'De reembolso' },
+      { value: 'Qualquer', label: 'Veterinario nos Estados Unidos' },
+      { value: 'Rapido', label: 'Reembolso em dias' },
+      { value: 'Qualquer', label: 'Idade do seu pet' },
+    ],
+    features: [
+      { icon: Stethoscope, title: 'Qualquer Veterinario', desc: 'Sem rede restrita. Leve seu pet a qualquer veterinario licenciado nos Estados Unidos, incluindo especialistas e emergencias.' },
+      { icon: CurrencyDollar, title: 'Ate 90% de Reembolso', desc: 'Voce escolhe a porcentagem: 70%, 80% ou 90% dos gastos elegiveis cobertos. Tambem personaliza a franquia e o maximo anual. Sujeito a termos e condicoes.' },
+      { icon: Heart, title: 'Sem limite de idade', desc: 'Voce pode segurar seu cachorro ou gato independente da idade. Muitos seguros recusam pets mais velhos ou cobram mais por isso. Aqui nao ha limite de idade para se inscrever.' },
+    ],
+    quoteBtnEligible: 'Ver preco para meu cachorro ou gato',
+    quoteBtnNotEligible: 'Falar com um assessor em portugues',
+    navBack: 'Cotar gratis',
+    fetchRedirectNote: 'Conectamos voce com Fetch Pet Insurance para sua cotacao · Maria Fernanda, agente certificada',
+    noCommit: 'Sem compromisso · Resposta em menos de 24 horas',
+    footerTagline: 'Seguros para a comunidade brasileira · Qualquer veterinario nos EUA',
+  },
 };
 
 // ── Coverage icons ───────────────────────────────────────────────────────────
@@ -257,9 +372,9 @@ const COVERAGE_ICONS = [Stethoscope, Tooth, FirstAidKit, CheckCircle, Heart, Pil
 
 export default function MascotasLangPage({ params }: { params: { lang: string } }) {
   const { lang } = params;
-  const isEn = lang === 'en';
-  const c = isEn ? CONTENT.en : CONTENT.es;
-  const STATE_NAMES = isEn ? STATE_NAMES_EN : STATE_NAMES_ES;
+  const c = lang === 'en' ? CONTENT.en : lang === 'pt' ? CONTENT.pt : CONTENT.es;
+  const STATE_NAMES = lang === 'en' ? STATE_NAMES_EN : lang === 'pt' ? STATE_NAMES_PT : STATE_NAMES_ES;
+  const tx = (es: string, en: string, pt: string) => lang === 'en' ? en : lang === 'pt' ? pt : es;
 
   const [quoteOpen, setQuoteOpen]   = useState(false);
   const [userState, setUserState]   = useState<string | null>(null);
@@ -313,8 +428,8 @@ export default function MascotasLangPage({ params }: { params: { lang: string } 
     },
     {
       '@context': 'https://schema.org', '@type': 'Service',
-      name: isEn ? 'Pet Insurance — Fetch Pet Insurance' : 'Seguro de Mascotas — Fetch Pet Insurance',
-      description: isEn ? 'Pet insurance with up to 90% reimbursement. Any licensed vet in the USA. Annual policy review included.' : 'Seguro de mascotas con reembolso de hasta el 90%. Cualquier veterinario con licencia en EE.UU. o Canadá. Revisión anual incluida.',
+      name: tx('Seguro de Mascotas — Fetch Pet Insurance', 'Pet Insurance — Fetch Pet Insurance', 'Seguro de Pet — Fetch Pet Insurance'),
+      description: tx('Seguro de mascotas con reembolso de hasta el 90%. Cualquier veterinario con licencia en EE.UU. o Canadá. Revisión anual incluida.', 'Pet insurance with up to 90% reimbursement. Any licensed vet in the USA. Annual policy review included.', 'Seguro de pet com reembolso de ate 90%. Qualquer veterinario licenciado nos EUA. Revisao anual incluida.'),
       provider: { '@type': 'InsuranceAgency', name: 'Maria Fernanda Insurance Consulting', url: 'https://consultingbymf.com' },
       areaServed: { '@type': 'Country', name: 'United States' },
     },
@@ -339,7 +454,7 @@ export default function MascotasLangPage({ params }: { params: { lang: string } 
               <button onClick={() => setQuoteOpen(true)} className={`hidden lg:inline-flex px-4 py-2 rounded-full text-xs font-semibold transition-all shadow-sm ${scrolled ? 'bg-slate-900 hover:bg-slate-800 text-white' : 'bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-sm'}`}>
                 {c.navBack}
               </button>
-              <button className={`lg:hidden flex flex-col gap-[5px] p-3 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-all duration-200 ${scrolled ? 'hover:bg-slate-100' : 'hover:bg-white/10'}`} onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label={mobileMenuOpen ? (isEn ? 'Close menu' : 'Cerrar menú') : (isEn ? 'Open menu' : 'Abrir menú')} aria-expanded={mobileMenuOpen}>
+              <button className={`lg:hidden flex flex-col gap-[5px] p-3 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-all duration-200 ${scrolled ? 'hover:bg-slate-100' : 'hover:bg-white/10'}`} onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label={mobileMenuOpen ? tx('Cerrar menú', 'Close menu', 'Fechar menu') : tx('Abrir menú', 'Open menu', 'Abrir menu')} aria-expanded={mobileMenuOpen}>
                 <span className={`block w-5 h-[2px] rounded-full transition-all duration-300 origin-center ${scrolled ? 'bg-navy-800' : 'bg-white'} ${mobileMenuOpen ? 'rotate-45 translate-y-[7px]' : ''}`} />
                 <span className={`block w-5 h-[2px] rounded-full transition-all duration-300 ${scrolled ? 'bg-navy-800' : 'bg-white'} ${mobileMenuOpen ? 'opacity-0 scale-0' : ''}`} />
                 <span className={`block w-5 h-[2px] rounded-full transition-all duration-300 origin-center ${scrolled ? 'bg-navy-800' : 'bg-white'} ${mobileMenuOpen ? '-rotate-45 -translate-y-[7px]' : ''}`} />
@@ -354,23 +469,27 @@ export default function MascotasLangPage({ params }: { params: { lang: string } 
         <div className={`absolute inset-0 bg-navy-800/60 backdrop-blur-sm transition-opacity duration-300 ${mobileMenuOpen ? 'opacity-100' : 'opacity-0'}`} onClick={() => setMobileMenuOpen(false)} />
         <div className={`absolute top-0 right-0 h-full w-[300px] max-w-[85vw] bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-out ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
           <div className="flex items-center justify-between px-6 h-14 border-b border-slate-100/80">
-            <span className="font-sans font-bold text-navy-800 text-sm tracking-tight">{isEn ? 'Menu' : 'Menú'}</span>
-            <button onClick={() => setMobileMenuOpen(false)} className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-400 hover:text-navy-800 hover:bg-slate-50 transition-all" aria-label={isEn ? 'Close menu' : 'Cerrar menú'}>
+            <span className="font-sans font-bold text-navy-800 text-sm tracking-tight">{tx('Menú', 'Menu', 'Menu')}</span>
+            <button onClick={() => setMobileMenuOpen(false)} className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-400 hover:text-navy-800 hover:bg-slate-50 transition-all" aria-label={tx('Cerrar menú', 'Close menu', 'Fechar menu')}>
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" d="M6 18L18 6M6 6l12 12" /></svg>
             </button>
           </div>
           <div className="flex items-center gap-3 mx-4 mt-4 px-4 py-2.5 rounded-xl bg-slate-50">
             <Globe className="w-4 h-4 text-slate-400" />
-            <span className="text-sm text-slate-500">{isEn ? 'Language' : 'Idioma'}</span>
+            <span className="text-sm text-slate-500">{tx('Idioma', 'Language', 'Idioma')}</span>
             <div className="ml-auto flex items-center gap-1.5">
-              <a href={esHref} onClick={() => setMobileMenuOpen(false)} className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${!isEn ? 'bg-white text-navy-800 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>ES</a>
-              <a href={enHref} onClick={() => setMobileMenuOpen(false)} className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${isEn ? 'bg-white text-navy-800 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>EN</a>
+              {(['es', 'en', 'pt'] as const).map((l) => {
+                const href = pathname.replace(/^\/(es|en|pt)/, `/${l}`);
+                return (
+                  <a key={l} href={href} onClick={() => setMobileMenuOpen(false)} className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${lang === l ? 'bg-white text-navy-800 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>{l.toUpperCase()}</a>
+                );
+              })}
             </div>
           </div>
           <nav className="flex flex-col px-4 py-4 gap-0.5 flex-1 overflow-y-auto">
-            <a href={isEn ? '/en' : '/es'} onClick={() => setMobileMenuOpen(false)} className="py-3 px-4 rounded-xl text-[15px] font-medium text-slate-700 hover:text-navy-800 hover:bg-navy-50 transition-all">{isEn ? 'Home' : 'Inicio'}</a>
-            <div className="mt-2 mb-1 px-4"><span className="text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400">{isEn ? 'Coverage' : 'Coberturas'}</span></div>
-            {(isEn ? [
+            <a href={`/${lang}`} onClick={() => setMobileMenuOpen(false)} className="py-3 px-4 rounded-xl text-[15px] font-medium text-slate-700 hover:text-navy-800 hover:bg-navy-50 transition-all">{tx('Inicio', 'Home', 'Início')}</a>
+            <div className="mt-2 mb-1 px-4"><span className="text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400">{tx('Coberturas', 'Coverage', 'Coberturas')}</span></div>
+            {(lang === 'en' ? [
               { href: '/en/car-insurance', label: 'Car Insurance' },
               { href: '/en/life-insurance', label: 'Life Insurance' },
               { href: '/en/health-insurance', label: 'Health Insurance' },
@@ -380,14 +499,14 @@ export default function MascotasLangPage({ params }: { params: { lang: string } 
               { href: '/en/business-insurance', label: 'Business Insurance' },
               { href: '/en/home-auto-bundle', label: 'Home + Auto Bundle' },
             ] : [
-              { href: '/es/seguros/auto', label: 'Seguro de Auto' },
-              { href: '/es/seguros/vida', label: 'Seguro de Vida' },
-              { href: '/es/seguros/salud', label: 'Seguro de Salud' },
-              { href: '/es/seguros/dental', label: 'Seguro Dental' },
-              { href: '/es/seguros/mascotas', label: 'Seguro de Mascotas' },
-              { href: '/es/seguros/auto-comercial', label: 'Auto Comercial' },
-              { href: '/es/seguros/comercial', label: 'Seguro Comercial' },
-              { href: '/es/seguros/paquete-casa-auto', label: 'Paquete Casa + Auto' },
+              { href: `/${lang}/seguros/auto`, label: tx('Seguro de Auto', '', 'Seguro de Carro') },
+              { href: `/${lang}/seguros/vida`, label: tx('Seguro de Vida', '', 'Seguro de Vida') },
+              { href: `/${lang}/seguros/salud`, label: tx('Seguro de Salud', '', 'Seguro de Saúde') },
+              { href: `/${lang}/seguros/dental`, label: tx('Seguro Dental', '', 'Seguro Dental') },
+              { href: `/${lang}/seguros/mascotas`, label: tx('Seguro de Mascotas', '', 'Seguro de Pet') },
+              { href: `/${lang}/seguros/auto-comercial`, label: 'Auto Comercial' },
+              { href: `/${lang}/seguros/comercial`, label: tx('Seguro Comercial', '', 'Seguro Comercial') },
+              { href: `/${lang}/seguros/paquete-casa-auto`, label: tx('Paquete Casa + Auto', '', 'Pacote Casa + Auto') },
             ]).map(({ href, label }) => (
               <a key={href} href={href} onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-4 rounded-xl text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-navy-50 transition-all active:scale-[0.98]">{label}</a>
             ))}
@@ -395,7 +514,7 @@ export default function MascotasLangPage({ params }: { params: { lang: string } 
           </nav>
           <div className="px-5 pb-8 pt-2 border-t border-slate-100/80">
             <button onClick={() => { setMobileMenuOpen(false); setQuoteOpen(true); }} className="w-full py-3.5 rounded-xl bg-navy-500 text-white text-sm font-bold text-center flex items-center justify-center gap-2 hover:bg-navy-600 transition-all active:scale-[0.98] shadow-lg shadow-navy-500/20">
-              {isEn ? 'Get a Free Quote' : 'Cotizar gratis'}
+              {tx('Cotizar gratis', 'Get a Free Quote', 'Cotar gratis')}
               <ArrowRight weight="bold" className="w-4 h-4" />
             </button>
           </div>
@@ -520,7 +639,7 @@ export default function MascotasLangPage({ params }: { params: { lang: string } 
                 </div>
               ))}
             </div>
-            <p className="text-xs text-slate-400 text-center mt-6">*{isEn ? 'Price varies by breed, age, state, deductible, and annual maximum. Subject to Fetch Pet Insurance terms and conditions.' : 'El precio varía según raza, edad, estado, deductible y máximo anual elegido. Sujeto a términos y condiciones de Fetch Pet Insurance.'}</p>
+            <p className="text-xs text-slate-400 text-center mt-6">*{tx('El precio varía según raza, edad, estado, deductible y máximo anual elegido. Sujeto a términos y condiciones de Fetch Pet Insurance.', 'Price varies by breed, age, state, deductible, and annual maximum. Subject to Fetch Pet Insurance terms and conditions.', 'O preco varia de acordo com raca, idade, estado, franquia e maximo anual escolhido. Sujeito a termos e condicoes da Fetch Pet Insurance.')}</p>
           </div>
         </section>
 
@@ -737,11 +856,11 @@ export default function MascotasLangPage({ params }: { params: { lang: string } 
       {/* ── Sticky mobile bottom bar ── */}
       <div className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/95 backdrop-blur-sm border-t border-slate-200 px-5 py-3 flex items-center justify-between shadow-[0_-4px_24px_rgba(0,0,0,0.08)]">
         <div>
-          <p className="text-xs font-bold text-slate-900">{isEn ? 'From $30/mo' : 'Desde $30/mes'}</p>
-          <p className="text-[10px] text-slate-500">{isEn ? 'No commitment · No credit check' : 'Sin compromiso · Sin revisión de crédito'}</p>
+          <p className="text-xs font-bold text-slate-900">{tx('Desde $30/mes', 'From $30/mo', 'A partir de $30/mes')}</p>
+          <p className="text-[10px] text-slate-500">{tx('Sin compromiso · Sin revisión de crédito', 'No commitment · No credit check', 'Sem compromisso · Sem verificacao de credito')}</p>
         </div>
         <button onClick={() => setQuoteOpen(true)} className="flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-emerald-700 text-white text-xs font-bold shadow-sm">
-          {isEn ? 'Get a Quote' : 'Cotizar gratis'}
+          {tx('Cotizar gratis', 'Get a Quote', 'Cotar gratis')}
           <ArrowRight weight="bold" className="w-3.5 h-3.5" />
         </button>
       </div>

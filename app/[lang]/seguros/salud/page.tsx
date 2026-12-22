@@ -246,7 +246,129 @@ const configEn: InsurancePageConfig = {
   },
 };
 
+const configPt: InsurancePageConfig = {
+  quoteType: 'Salud',
+  badgeIcon: Hospital,
+  badge: 'ITIN aceito · 10+ seguradoras · Revisao anual incluida · Cotacao gratis',
+  heroLine1: 'Seguro de Saude',
+  heroItalic: 'sem seguro medico, uma urgencia custa em media $2,600',
+  heroSubtitle: 'Com o plano certo, essa mesma visita custa $455. 55% dos hispanos nos EUA tem um seguro que nao os cobre bem ou simplesmente nao tem nenhum. Comparamos 10+ seguradoras para encontrar o plano que realmente funciona para sua familia, em portugues e sem custo.',
+  trustBadges: ['ITIN aceito', '10+ seguradoras comparadas', 'Revisao anual incluida', 'Cotacao gratis'],
+  priceFrom: 'A partir de $381/mes',
+  eligibilityTitle: 'Para quem e este seguro',
+  eligibilityText: 'Para quem trabalha por conta propria, cujo empregador nao oferece cobertura, ou para quem ja tem seguro mas nunca revisou e nao sabe se esta pagando a mais.',
+  eligibilityItems: [
+    'Trabalhadores independentes e por conta propria',
+    'Familias que nunca tiveram seguro nos EUA',
+    'Quem tem ITIN (nao precisa de SSN para qualificar)',
+    'Empregados cujo trabalho nao oferece beneficios de saude',
+    'Quem tem seguro ativo e quer comparar opcoes para 2027',
+  ],
+  features: [
+    {
+      icon: Warning,
+      title: 'Sem seguro, uma conta pode apagar anos de trabalho',
+      desc: 'Um parto sem cobertura custa entre $15,000 e $30,000. Uma internacao de 3 dias custa $30,000 ou mais. Uma apendicite pode chegar a $35,000. 50% dos adultos hispanos nos EUA tem divida medica ativa hoje. O seguro nao e um gasto mensal extra. E o que protege tudo o que voce ja construiu.',
+    },
+    {
+      icon: Shield,
+      title: 'Comparamos 10+ seguradoras. Voce escolhe com toda a informacao',
+      desc: 'Nao trabalhamos para nenhuma companhia em particular. Comparamos cada plano disponivel no seu estado: preco mensal, o que cobre, quais medicos inclui e quanto voce pagaria se precisasse usar. A maioria das pessoas escolhe o plano mais barato sem saber que a franquia pode triplicar o custo real.',
+    },
+    {
+      icon: FirstAid,
+      title: 'As mensalidades para 2027 sobem ate 15%. Quem nao revisa, paga a mais',
+      desc: 'As seguradoras propuseram aumentos de entre 10% e 25% para 2027. Cigna sai do mercado em todos os estados. Quem tem esse plano precisa escolher um novo. Revisamos sua cobertura atual todo ano em novembro para garantir que voce continue tendo a melhor opcao disponivel.',
+    },
+  ],
+  coverageItems: [
+    'Consultas medicas e especialistas',
+    'Internacao e cirurgias',
+    'Medicamentos com copagamento reduzido',
+    'Emergencias',
+    'Laboratorio, raios X e imagem',
+    'Saude mental e terapia',
+    'Maternidade e pediatria',
+    'Servicos preventivos anuais a 100%',
+  ],
+  steps: [
+    {
+      title: 'Conte-nos sua situacao em 5 minutos',
+      desc: 'Renda, tamanho da familia e estado. Identificamos cada plano para o qual voce qualifica e o que cobre realmente.',
+    },
+    {
+      title: 'Comparamos cada opcao em portugues, sem termos tecnicos',
+      desc: 'Preco mensal, o que cobre, quais medicos inclui e quanto voce pagaria se precisasse usar. Voce ve o custo real, nao so a mensalidade.',
+    },
+    {
+      title: 'Inscricao e revisao anual incluida',
+      desc: 'Acompanhamos voce ate que seu cartao esteja ativo. E todo novembro revisamos seu plano para garantir que continua sendo a melhor opcao disponivel. A maioria dos agentes desaparece depois da venda.',
+    },
+  ],
+  testimonials: [
+    {
+      name: 'Lucia M.',
+      location: 'Houston, Texas',
+      text: 'Meu marido teve um acidente pequeno no trabalho, nada grave, mas a sala de emergencia nos cobrou $2,800. Pagamos em 8 meses. Foi isso que me fez ligar. Agora os tres estamos no mesmo plano e entre todos pagamos $89 por mes. Nao acredito que demorei tanto por medo do preco.',
+    },
+    {
+      name: 'Carlos V.',
+      location: 'Orlando, Florida',
+      text: 'Trabalho por conta propria e sempre disse que resolveria o seguro depois. Depois veio uma visita a urgencia por uma dor no peito, nada grave, mas a conta foi de $3,400. Minha assessora me explicou minhas opcoes e comparou varios planos. Acabei pagando $164 por mes. Quem dera tivesse ligado antes da conta.',
+    },
+    {
+      name: 'Sandra R.',
+      location: 'Chicago, Illinois',
+      text: 'Meu filho menor tem asma. Antes comprava o inalador de bolso, $180 cada vez que acabava. Pensei que com ITIN nao podia ter seguro. Me enganei. Agora o inalador me custa $15, ele tem pediatra fixa e eu vou ao medico sem calcular se vai dar.',
+    },
+  ],
+  faq: [
+    {
+      q: 'Posso ter seguro com ITIN sem SSN?',
+      a: 'Sim. Os planos privados aceitam ITIN sem restricoes em todos os estados. Orientamos voce de acordo com sua situacao exata.',
+    },
+    {
+      q: 'Quanto custa o seguro medico?',
+      a: 'Um plano basico custa em media $381 por mes para um adulto. Um plano intermediario entre $486 e $497 por mes. O custo depende da sua idade, estado e o plano que voce escolher. Como referencia, uma unica urgencia sem seguro custa em media $2,600.',
+    },
+    {
+      q: 'Qual a diferenca entre um plano basico e um intermediario?',
+      a: 'O plano basico tem mensalidade mais baixa mas voce paga mais quando vai ao medico. O plano intermediario equilibra melhor o que voce paga todo mes com o que paga quando usa. Explicamos qual convem de acordo com quanto voce usa o seguro.',
+    },
+    {
+      q: 'Quando posso me inscrever?',
+      a: 'A inscricao para planos 2027 vai de 1 de novembro a 15 de janeiro. Para cobertura a partir de 1 de janeiro voce deve se inscrever antes de 15 de dezembro. Fora desse periodo so pode se inscrever diante de eventos como perda de emprego, nascimento ou mudanca.',
+    },
+    {
+      q: 'O que acontece se eu perder a data de inscricao?',
+      a: 'Sem um evento de vida qualificado, a proxima oportunidade e novembro de 2027. Isso pode significar ate 12 meses sem cobertura.',
+    },
+    {
+      q: 'Vale a pena o seguro do trabalho se eu perder o emprego?',
+      a: 'Quase nunca. Quando voce perde o emprego te oferecem continuar pagando tudo, incluindo o que antes pagava seu empregador mais uma taxa extra. Isso geralmente representa 3 ou 4 vezes o que voce pagava antes. Um plano novo quase sempre sai mais barato.',
+    },
+    {
+      q: 'Posso incluir toda minha familia em um so plano?',
+      a: 'Sim. Os planos familiares cobrem seu conjuge e filhos em uma unica apolice. Calculamos a opcao mais conveniente para o tamanho e situacao da sua familia.',
+    },
+    {
+      q: 'Por que usar um agente independente e nao contratar sozinho?',
+      a: 'Se voce contrata direto com uma seguradora, so ve os planos deles. Um agente independente compara 10+ companhias, explica as diferencas reais e esta disponivel quando voce precisa usar o seguro e ha um problema com o sinistro.',
+    },
+  ],
+  ctaTitle: 'Ainda sem seguro medico?',
+  ctaItalic: 'hoje e o melhor momento para cotar',
+  ctaSubtitle: 'ITIN aceito. Comparamos 10+ seguradoras. Sem compromisso.',
+  ctaButton: 'Cotar gratis',
+  theme: 'blue',
+  heroVideo: '/videos/salud.mp4',
+  schema: {
+    description: 'Seguro de saude para brasileiros com ITIN nos EUA. Agente independente compara 10+ seguradoras. Planos individuais e familiares. Inscricao aberta de 1 de novembro a 15 de janeiro. Atendimento em portugues.',
+    price: '381',
+  },
+};
+
 export default function SaludPage({ params }: { params: { lang: string } }) {
-  const config = params.lang === 'en' ? configEn : configEs;
+  const config = params.lang === 'en' ? configEn : params.lang === 'pt' ? configPt : configEs;
   return <InsurancePage config={config} lang={params.lang} />;
 }

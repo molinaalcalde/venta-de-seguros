@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 
-export type Lang = 'es' | 'en';
+export type Lang = 'es' | 'en' | 'pt';
 
 export type BlogCategory =
   | 'Guías'
@@ -31,6 +31,15 @@ export const CATEGORIES: Record<Lang, { slug: BlogCategory; label: string }[]> =
     { slug: 'Comercial', label: 'Business' },
     { slug: 'Ahorro', label: 'Savings' },
     { slug: 'Noticias', label: 'News' },
+  ],
+  pt: [
+    { slug: 'Guías', label: 'Guias' },
+    { slug: 'Auto', label: 'Auto' },
+    { slug: 'Vida', label: 'Vida' },
+    { slug: 'Salud', label: 'Saúde' },
+    { slug: 'Comercial', label: 'Comercial' },
+    { slug: 'Ahorro', label: 'Economia' },
+    { slug: 'Noticias', label: 'Notícias' },
   ],
 };
 
@@ -128,7 +137,8 @@ export function getRelatedPosts(currentSlug: string, lang: Lang, limit = 3): Pos
 
 export function formatDate(dateStr: string, lang: Lang = 'es'): string {
   const date = new Date(dateStr + 'T12:00:00');
-  return date.toLocaleDateString(lang === 'en' ? 'en-US' : 'es-US', {
+  const locale = lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-BR' : 'es-US';
+  return date.toLocaleDateString(locale, {
     year: 'numeric',
     month: 'long',
     day: 'numeric',

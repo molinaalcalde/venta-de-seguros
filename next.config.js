@@ -31,6 +31,8 @@ const nextConfig = {
       // Blog antiguo sin prefijo → /es/blog (301)
       { source: '/blog', destination: '/es/blog', permanent: true },
       { source: '/blog/:slug*', destination: '/es/blog/:slug*', permanent: true },
+      // Root sin idioma → /es (default)
+      { source: '/', destination: '/es', permanent: false },
 
       // URLs internas en inglés con slug español → slug en inglés traducido (301)
       // Evita que los bots indexen /en/seguros/mascotas en lugar de /en/pet-insurance

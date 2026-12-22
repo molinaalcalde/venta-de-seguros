@@ -10,20 +10,32 @@ interface Props {
   params: { lang: string };
 }
 
+const blogMeta: Record<string, { title: string; description: string }> = {
+  es: {
+    title: 'Blog de Seguros — Guías Prácticas para la Comunidad Hispana',
+    description: 'Artículos prácticos sobre seguros en Estados Unidos escritos en español. Aprende sobre seguro de vida, auto, salud y más sin tecnicismos.',
+  },
+  en: {
+    title: 'Insurance Blog — Practical Guides for the Hispanic Community',
+    description: 'Practical articles about insurance in the United States. Learn about life, auto, health insurance and more without jargon.',
+  },
+  pt: {
+    title: 'Blog de Seguros — Guias Práticas para a Comunidade Brasileira',
+    description: 'Artigos práticos sobre seguros nos Estados Unidos em português. Aprenda sobre seguro de vida, carro, saúde e mais sem termos técnicos.',
+  },
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const isEn = params.lang === 'en';
+  const meta = blogMeta[params.lang] ?? blogMeta.es;
   return {
-    title: isEn
-      ? 'Insurance Blog — Practical Guides for the Hispanic Community'
-      : 'Blog de Seguros — Guías Prácticas para la Comunidad Hispana',
-    description: isEn
-      ? 'Practical articles about insurance in the United States. Learn about life, auto, health insurance and more without jargon.'
-      : 'Artículos prácticos sobre seguros en Estados Unidos escritos en español. Aprende sobre seguro de vida, auto, salud y más sin tecnicismos.',
+    title: meta.title,
+    description: meta.description,
     alternates: {
       canonical: `${BASE_URL}/${params.lang}/blog`,
       languages: {
         'es-US': `${BASE_URL}/es/blog`,
         'en-US': `${BASE_URL}/en/blog`,
+        'pt-BR': `${BASE_URL}/pt/blog`,
         'x-default': `${BASE_URL}/es/blog`,
       },
     },
@@ -40,23 +52,66 @@ const categoryColors: Record<string, string> = {
   Noticias: 'bg-cyan-50 text-cyan-700',
 };
 
+// UI strings for all 3 languages
+const t = (lang: string, key: string): string => {
+  const strings: Record<string, Record<string, string>> = {
+    resourcesLabel: { es: 'Recursos y Guías', en: 'Resources & Guides', pt: 'Recursos e Guias' },
+    heroLine1: { es: 'Blog de', en: 'Insurance', pt: 'Blog de' },
+    heroLine2: { es: 'Seguros', en: 'Blog', pt: 'Seguros' },
+    heroSubtitle: {
+      es: 'Guías prácticas sobre seguros en Estados Unidos. Sin tecnicismos, sin letra chica. En tu idioma.',
+      en: 'Practical guides about insurance in the United States. No jargon, no fine print. In your language.',
+      pt: 'Guias práticas sobre seguros nos Estados Unidos. Sem termos técnicos, sem letras miúdas. No seu idioma.',
+    },
+    featured: { es: 'Destacado', en: 'Featured', pt: 'Destaque' },
+    readArticle: { es: 'Leer artículo', en: 'Read article', pt: 'Ler artigo' },
+    readSuffix: { es: 'de lectura', en: 'read', pt: 'de leitura' },
+    newsletterTitle1: { es: 'Recibe nuestras ', en: 'Get our ', pt: 'Receba nossas ' },
+    newsletterTitle2: { es: 'Guias de Seguros', en: 'Insurance Insights', pt: 'Guias de Seguros' },
+    newsletterSubtitle: {
+      es: 'Tips y comparativas directo a tu correo. Sin spam, sin presion de venta.',
+      en: 'Tips and comparisons directly to your inbox. No spam, no sales pitches.',
+      pt: 'Dicas e comparativos direto no seu e-mail. Sem spam, sem pressão de venda.',
+    },
+    emailPlaceholder: { es: 'Tu correo electronico', en: 'Your email address', pt: 'Seu e-mail' },
+    subscribe: { es: 'Suscribirse', en: 'Subscribe', pt: 'Inscrever-se' },
+    privacyNote: {
+      es: 'Al suscribirte, aceptas nuestra politica de privacidad.',
+      en: 'By subscribing, you accept our privacy policy.',
+      pt: 'Ao se inscrever, você aceita nossa política de privacidade.',
+    },
+    freeQuote: { es: 'Cotizacion Gratis', en: 'Free Quote', pt: 'Cotação Grátis' },
+    ctaTitle1: { es: '¿Lista para ', en: 'Ready to ', pt: 'Pronto para ' },
+    ctaTitle2: { es: 'comparar', en: 'compare', pt: 'comparar' },
+    ctaTitle3: { es: ' tus opciones?', en: ' your options?', pt: ' suas opções?' },
+    ctaSubtitle: {
+      es: 'Un asesor bilingue te contacta en 24 horas. Sin costo, sin compromiso.',
+      en: 'A bilingual advisor contacts you within 24 hours. No cost, no commitment.',
+      pt: 'Um consultor bilíngue entra em contato em 24 horas. Sem custo, sem compromisso.',
+    },
+    ctaButton: { es: 'Cotizar ahora', en: 'Get a Quote', pt: 'Cotar agora' },
+  };
+  return strings[key]?.[lang] ?? strings[key]?.es ?? key;
+};
+
 export default function BlogPage({ params }: Props) {
   const lang = params.lang as Lang;
-  const isEn = lang === 'en';
   const posts = getAllPosts(lang);
-  const categories = CATEGORIES[lang];
+  const categories = CATEGORIES[lang] ?? CATEGORIES.es;
   const featured = posts[0];
   const rest = posts.slice(1);
 
   const blogSchema = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: isEn ? 'Insurance Blog' : 'Blog de Seguros',
-    description: isEn
+    name: lang === 'en' ? 'Insurance Blog' : 'Blog de Seguros',
+    description: lang === 'en'
       ? 'Practical insurance guides for the Hispanic community in the US'
+      : lang === 'pt'
+      ? 'Guias práticas de seguros para a comunidade brasileira nos EUA'
       : 'Guías prácticas de seguros para la comunidad hispana en EE.UU.',
     url: `${BASE_URL}/${lang}/blog`,
-    inLanguage: isEn ? 'en-US' : 'es-US',
+    inLanguage: lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-BR' : 'es-US',
     publisher: {
       '@type': 'Organization',
       name: 'Maria Fernanda Insurance Consulting',
@@ -85,19 +140,17 @@ export default function BlogPage({ params }: Props) {
             <div className="inline-flex items-center gap-2 mb-5">
               <div className="w-1.5 h-1.5 rounded-full bg-navy-200 animate-pulse" />
               <span className="text-xs uppercase tracking-[0.2em] font-semibold text-navy-200">
-                {isEn ? 'Resources & Guides' : 'Recursos y Guías'}
+                {t(lang, 'resourcesLabel')}
               </span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-light text-white tracking-tight leading-[1.1] mb-5">
-              {isEn ? 'Insurance' : 'Blog de'}{' '}
+              {t(lang, 'heroLine1')}{' '}
               <span className="font-sans font-extrabold font-normal text-navy-200">
-                {isEn ? 'Blog' : 'Seguros'}
+                {t(lang, 'heroLine2')}
               </span>
             </h1>
             <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-lg font-light">
-              {isEn
-                ? 'Practical guides about insurance in the United States. No jargon, no fine print. In your language.'
-                : 'Guías prácticas sobre seguros en Estados Unidos. Sin tecnicismos, sin letra chica. En tu idioma.'}
+              {t(lang, 'heroSubtitle')}
             </p>
           </div>
         </div>
@@ -126,7 +179,7 @@ export default function BlogPage({ params }: Props) {
             {/* Destacado badge */}
             <div className="absolute top-6 right-6 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-white text-[11px] font-semibold border border-white/20">
               <div className="w-1.5 h-1.5 rounded-full bg-navy-300" />
-              {isEn ? 'Featured' : 'Destacado'}
+              {t(lang, 'featured')}
             </div>
 
             {/* Content overlay */}
@@ -151,10 +204,10 @@ export default function BlogPage({ params }: Props) {
                 <div className="flex items-center gap-3 text-xs text-slate-400">
                   <time>{formatDate(featured.date, lang)}</time>
                   <span className="text-slate-600">·</span>
-                  <span>{featured.readingTime} min {isEn ? 'read' : 'de lectura'}</span>
+                  <span>{featured.readingTime} min {t(lang, 'readSuffix')}</span>
                 </div>
                 <span className="inline-flex items-center gap-2 text-sm font-semibold text-white group-hover:gap-3 transition-all">
-                  {isEn ? 'Read article' : 'Leer artículo'}
+                  {t(lang, 'readArticle')}
                   <ArrowRight className="w-4 h-4" />
                 </span>
               </div>
@@ -176,34 +229,26 @@ export default function BlogPage({ params }: Props) {
       <section className="max-w-4xl mx-auto px-5 sm:px-8 pb-16">
         <div className="bg-white rounded-[28px] border border-stone-200/60 shadow-sm p-8 sm:p-12 text-center">
           <h2 className="text-2xl sm:text-3xl font-light text-slate-900 tracking-tight mb-3">
-            {isEn ? (
-              <>Get our <span className="font-sans font-extrabold text-navy-500">Insurance Insights</span></>
-            ) : (
-              <>Recibe nuestras <span className="font-sans font-extrabold text-navy-500">Guias de Seguros</span></>
-            )}
+            {t(lang, 'newsletterTitle1')}<span className="font-sans font-extrabold text-navy-500">{t(lang, 'newsletterTitle2')}</span>
           </h2>
           <p className="text-sm text-slate-500 mb-7 leading-relaxed max-w-md mx-auto font-light">
-            {isEn
-              ? 'Tips and comparisons directly to your inbox. No spam, no sales pitches.'
-              : 'Tips y comparativas directo a tu correo. Sin spam, sin presion de venta.'}
+            {t(lang, 'newsletterSubtitle')}
           </p>
           <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" action="#">
             <input
               type="email"
-              placeholder={isEn ? 'Your email address' : 'Tu correo electronico'}
+              placeholder={t(lang, 'emailPlaceholder')}
               className="flex-1 px-5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-100 focus:border-navy-200 transition-all"
             />
             <button
               type="submit"
               className="px-6 py-3 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-700 transition-all active:scale-95"
             >
-              {isEn ? 'Subscribe' : 'Suscribirse'}
+              {t(lang, 'subscribe')}
             </button>
           </form>
           <p className="text-[11px] text-slate-400 mt-4">
-            {isEn
-              ? 'By subscribing, you accept our privacy policy.'
-              : 'Al suscribirte, aceptas nuestra politica de privacidad.'}
+            {t(lang, 'privacyNote')}
           </p>
         </div>
       </section>
@@ -214,26 +259,20 @@ export default function BlogPage({ params }: Props) {
           <div className="inline-flex items-center gap-2 mb-5">
             <div className="w-1.5 h-1.5 rounded-full bg-navy-300" />
             <span className="text-xs uppercase tracking-[0.2em] font-semibold text-navy-300">
-              {isEn ? 'Free Quote' : 'Cotizacion Gratis'}
+              {t(lang, 'freeQuote')}
             </span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-light text-white tracking-tight mb-4">
-            {isEn ? (
-              <>Ready to <span className="font-sans font-extrabold text-navy-200">compare</span> your options?</>
-            ) : (
-              <>¿Lista para <span className="font-sans font-extrabold text-navy-200">comparar</span> tus opciones?</>
-            )}
+            {t(lang, 'ctaTitle1')}<span className="font-sans font-extrabold text-navy-200">{t(lang, 'ctaTitle2')}</span>{t(lang, 'ctaTitle3')}
           </h2>
           <p className="text-sm sm:text-base text-slate-400 mb-8 leading-relaxed max-w-lg mx-auto font-light">
-            {isEn
-              ? 'A bilingual advisor contacts you within 24 hours. No cost, no commitment.'
-              : 'Un asesor bilingue te contacta en 24 horas. Sin costo, sin compromiso.'}
+            {t(lang, 'ctaSubtitle')}
           </p>
           <Link
-            href={isEn ? '/en#cotizador' : '/es#cotizador'}
+            href={`/${lang}#cotizador`}
             className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-white text-slate-900 text-sm font-semibold hover:bg-navy-50 transition-all active:scale-95 shadow-lg hover:shadow-xl"
           >
-            {isEn ? 'Get a Quote' : 'Cotizar ahora'}
+            {t(lang, 'ctaButton')}
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>

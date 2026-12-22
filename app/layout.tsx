@@ -88,7 +88,7 @@ export default function RootLayout({
   const lang = headersList.get('x-lang') ?? 'es';
 
   return (
-    <html lang={lang === 'en' ? 'en-US' : 'es-US'} className="scroll-smooth">
+    <html lang={lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-BR' : 'es-US'} className="scroll-smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

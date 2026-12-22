@@ -374,7 +374,193 @@ const configEn: InsurancePageConfig = {
   },
 };
 
+const configPt: InsurancePageConfig = {
+  quoteType: 'Auto',
+  badgeIcon: Car,
+  badge: 'Comparamos diversas seguradoras · Atendimento em portugues',
+  heroLine1: 'Seu seguro de carro aumentou?',
+  heroItalic: 'comparamos 10+ seguradoras para voce nao pagar a mais',
+  heroSubtitle: 'A maioria dos motoristas paga o aumento sem questionar. Nos comparamos diversas seguradoras por voce, explicamos cada opcao em portugues, e todo ano revisamos sua apolice. Sem custo para voce: a seguradora nos paga.',
+  trustBadges: ['10+ seguradoras comparadas', 'A partir de $89/mes', 'Resposta em 24 horas', 'Carteira de motorista do seu estado'],
+  priceFrom: 'A partir de $89/mes',
+  eligibilityTitle: 'Qual e a sua situacao?',
+  eligibilityText: 'Cada motorista tem uma historia diferente. Conte-nos a sua e encontramos a cobertura que faz sentido para voce.',
+  eligibilityItems: [
+    'E seu primeiro seguro de carro nos EUA e voce nao sabe qual cobertura precisa',
+    'Sua mensalidade subiu e ninguem explicou por que',
+    'Voce financiou o carro e o banco exige full coverage, mas voce nao sabe o que isso significa',
+    'Voce teve um acidente e o processo de sinistro foi confuso e demorado',
+    'Voce tem acidentes ou infracoes anteriores e nao sabe se qualifica para um seguro',
+    'Voce tem varios motoristas em casa e quer segurar todos',
+  ],
+  eligibilityTabs: [
+    {
+      label: 'Primeira vez',
+      icon: Question,
+      items: [
+        'E seu primeiro seguro de carro nos EUA e voce nao sabe qual cobertura precisa',
+        'Voce financiou o carro e o banco exige full coverage, mas voce nao sabe o que isso significa',
+      ],
+    },
+    {
+      label: 'Pagando a mais',
+      icon: TrendUp,
+      items: [
+        'Sua mensalidade subiu e ninguem explicou por que',
+        'Voce tem acidentes ou infracoes anteriores e nao sabe se qualifica para um preco melhor',
+      ],
+    },
+    {
+      label: 'Situacao familiar',
+      icon: UsersThree,
+      items: [
+        'Voce tem varios motoristas em casa e quer segurar todos',
+        'Voce teve um acidente e o processo de sinistro foi confuso e demorado',
+      ],
+    },
+  ],
+  featuresHeading: {
+    label: 'Por que comparar',
+    title: 'Tres coisas que a seguradora',
+    italic: 'nao te conta',
+    subtitle: 'Situacoes onde a maioria dos motoristas perde dinheiro e como as resolvemos.',
+  },
+  features: [
+    {
+      icon: ArrowsLeftRight,
+      title: 'Sua seguradora nao te compara com ninguem. Convem para ela que voce nao faca isso.',
+      desc: 'As seguradoras diretas so mostram SEU preco. Um agente independente compara 10+ opcoes por voce e explica as diferencas reais: cobertura, preco e condicoes. Voce nao precisa de numero de seguro social para cotar.',
+    },
+    {
+      icon: CurrencyDollar,
+      title: 'Primeiro carro financiado: o que a concessionaria nao te explica',
+      desc: 'Se voce financiou o carro, o banco exige full coverage, nao e opcional. O minimum liability so cobre a outra pessoa, nao voce. Seu historico de direcao de outro pais nao se transfere: voce comeca do zero. Dizemos exatamente o que voce precisa.',
+    },
+    {
+      icon: TrendUp,
+      title: 'Sua mensalidade subiu. Explicamos por que e o que voce pode fazer.',
+      desc: 'Os carros modernos tem sensores que custam milhares para reparar. As pecas subiram 30-40% desde 2020. Nao e pessoal, mas comparar entre seguradoras e a forma mais eficaz de recuperar essa diferenca.',
+    },
+  ],
+  coverageItems: [
+    'Responsabilidade civil (Liability): obrigatoria por lei, protege outros',
+    'Colisao (Collision): danos ao seu veiculo em acidentes',
+    'Danos completos (Comprehensive): roubo, granizo, incendio, vandalismo',
+    'Motorista sem seguro (UM/UIM): protecao se o outro nao tem seguro',
+    'Gap Insurance: se voce financiou e deve mais do que o carro vale',
+    'Carro reserva enquanto o seu esta no conserto',
+    'Protecao de lesoes pessoais (PIP/MedPay)',
+    'Assistencia na estrada 24/7',
+  ],
+  steps: [
+    {
+      title: 'Conte-nos sua situacao',
+      desc: 'Info basica sobre seu carro e sua situacao atual. Gratis, sem compromisso, em portugues.',
+    },
+    {
+      title: 'Comparamos diversas seguradoras',
+      desc: 'Nao trabalhamos para uma so companhia. Buscamos a melhor cobertura ao preco mais justo para o seu caso.',
+    },
+    {
+      title: 'Seu cartao chega hoje, e todo ano revisamos',
+      desc: 'O cartao digital chega por email no mesmo dia. E em 12 meses entramos em contato para ver se ha uma opcao melhor disponivel para voce.',
+    },
+  ],
+  testimonials: [
+    {
+      name: 'Carmen L.',
+      location: 'Miami, Florida',
+      text: 'Era meu primeiro seguro de carro nos EUA e eu nao sabia nem por onde comecar. Maria Fernanda me explicou cada cobertura em portugues, sem pressa. Comparei tres opcoes e escolhi a que fazia sentido para minha situacao. Em 15 minutos eu tinha a apolice ativa.',
+    },
+    {
+      name: 'Roberto M.',
+      location: 'Houston, Texas',
+      text: 'A concessionaria queria me vender o seguro la mesmo. Por instinto liguei para Maria Fernanda antes de assinar. Ela comparou opcoes e consegui a mesma cobertura por $180 a menos por mes. Em um ano sao mais de $2,000 de diferenca.',
+    },
+    {
+      name: 'Patricia V.',
+      location: 'Los Angeles, California',
+      text: 'Minha seguradora aumentou $60 por mes sem um unico acidente. Maria Fernanda me explicou que era por causa dos custos de reparo dos carros modernos, algo que a companhia nunca me disse. Depois comparou opcoes e economizei $720 por ano.',
+    },
+  ],
+  faq: [
+    {
+      q: 'Quais documentos preciso para cotar um seguro de carro?',
+      a: 'Para cotar precisamos de: nome completo, data de nascimento, endereco onde o veiculo fica guardado, numero da carteira de motorista, informacoes do veiculo (ano, marca, modelo ou VIN), e historico de direcao. Voce nao precisa de numero de seguro social para cotar.',
+    },
+    {
+      q: 'Quanto voce cobra pelo servico?',
+      a: 'Nada. A comissao e paga pela seguradora, nao por voce. Voce paga exatamente o mesmo que pagaria indo direto com a companhia, mas com alguem que compara diversas opcoes por voce e esta do seu lado quando voce precisa fazer um sinistro.',
+    },
+    {
+      q: 'O que preciso se e meu primeiro carro nos EUA?',
+      a: 'Tres coisas que a concessionaria geralmente nao explica: (1) Se voce financiou o carro, o banco exige full coverage, voce nao pode escolher so liability. (2) O "minimum coverage" so cobre danos a outras pessoas, seu proprio carro nao fica coberto. (3) Seu historico de direcao de outro pais nao se transfere: voce comeca sem historico nos EUA e isso aumenta a mensalidade no primeiro ano. Ajudamos voce a escolher a cobertura certa para sua situacao.',
+    },
+    {
+      q: 'Por que minha mensalidade subiu se nao tive acidentes?',
+      a: 'E o maior aumento em quase 50 anos: 14% em 2023. Os carros modernos tem sensores e cameras que custam muito mais para reparar que antes, as pecas subiram 30-40% desde 2020, e mais acidentes pos-pandemia aumentaram os custos gerais. Nao e pessoal, mas comparar entre seguradoras e a forma mais eficaz de recuperar essa diferenca.',
+    },
+    {
+      q: 'O que e "full coverage" e o que cobre realmente?',
+      a: '"Full coverage" nao e um produto oficial. Combina tres coberturas: Liability (protege outros, obrigatoria), Collision (danos ao seu carro em acidentes) e Comprehensive (roubo, granizo, vandalismo). O que NAO cobre: falhas mecanicas, seus pertences pessoais dentro do carro, a diferenca se voce deve mais do que o carro vale (Gap Insurance), nem o carro reserva. Muitas familias descobrem esses limites no pior momento.',
+    },
+    {
+      q: 'O que acontece se o outro motorista nao tem seguro?',
+      a: 'Em varios estados mais de 15% dos motoristas dirige sem seguro. Se baterem em voce e o culpado nao tiver cobertura, voce pode ficar sem receber a menos que tenha cobertura UM/UIM (Uninsured/Underinsured Motorist). E uma das coberturas mais importantes e menos conhecidas.',
+    },
+    {
+      q: 'Quanto custa um seguro de carro?',
+      a: 'A partir de $89/mes para cobertura basica de responsabilidade civil. O estado, o veiculo e o historico de direcao sao os fatores principais. Comparamos entre diversas companhias para encontrar o melhor preco disponivel para sua situacao.',
+    },
+    {
+      q: 'Podem me segurar se tenho acidentes ou infracoes anteriores?',
+      a: 'Sim. Trabalhamos com seguradoras que aceitam motoristas com historico de acidentes ou infracoes. O preco pode ser maior, mas encontramos cobertura. Explicamos exatamente quais opcoes voce tem de acordo com seu historico.',
+    },
+  ],
+  ctaTitle: 'Sua cobertura certa',
+  ctaItalic: 'ao preco justo',
+  ctaSubtitle: 'Sem verificacao de credito. Comparamos diversas seguradoras. Se proteger hoje e o primeiro passo. Todo ano revisamos sua apolice para garantir que voce continua pagando o preco justo.',
+  ctaButton: 'Cotar gratis',
+  theme: 'blue',
+  heroVideo: '/videos/hero-auto-new.mp4',
+  schema: {
+    description: 'Agente de seguros de carro para familias brasileiras. Comparamos diversas seguradoras para encontrar a melhor cobertura ao preco justo. Atendimento em portugues. A partir de $89/mes.',
+    price: '89',
+  },
+  stats: [
+    {
+      value: '$144 a mais/ano',
+      label: 'e o que pagam em media os motoristas latinos comparado com motoristas brancos pela mesma cobertura.',
+      source: 'Insurance Journal · 2024',
+    },
+    {
+      value: '55%',
+      label: 'dos hispanos nos EUA tem seguro de carro, contra 80% da populacao geral.',
+      source: 'Claritas · 2024',
+    },
+    {
+      value: '48%',
+      label: 'dos motoristas receberam um aumento de mensalidade no ultimo ano sem receber uma explicacao clara.',
+      source: 'JD Power · 2025',
+    },
+  ],
+  agentComparison: {
+    heading: 'Agente independente',
+    independentLabel: 'Com Maria Fernanda',
+    directLabel: 'Direto com a seguradora',
+    rows: [
+      { independent: 'Compara 10+ seguradoras ao mesmo tempo', direct: 'So suas proprias tarifas' },
+      { independent: 'Sua agente te conhece e lembra do seu caso', direct: 'Voce comeca do zero a cada ligacao' },
+      { independent: 'Revisao anual da sua apolice incluida', direct: 'Nunca mais entram em contato' },
+      { independent: 'Te acompanha se precisar fazer um sinistro', direct: 'Voce sozinho contra o sistema' },
+      { independent: 'Explica cada opcao em portugues, sem pressa', direct: 'Call center de plantao' },
+      { independent: 'Um so contato para tudo', direct: 'Muda de agente a cada renovacao' },
+    ],
+    testimonialIndex: 1,
+  },
+};
+
 export default function AutoPage({ params }: { params: { lang: string } }) {
-  const config = params.lang === 'en' ? configEn : configEs;
+  const config = params.lang === 'en' ? configEn : params.lang === 'pt' ? configPt : configEs;
   return <InsurancePage config={config} lang={params.lang} />;
 }

@@ -33,6 +33,18 @@ export const TIPO_LABEL_EN: Record<string, string> = {
   Paquete:       'Home + Auto Bundle',
 };
 
+export const TIPO_LABEL_PT: Record<string, string> = {
+  Auto:          'Seguro de Carro',
+  AutoComercial: 'Auto Comercial',
+  Mascotas:      'Seguro Pet',
+  Vida:          'Seguro de Vida',
+  Salud:         'Plano de Saude',
+  Comercial:     'Seguro Empresarial',
+  Umbrella:      'Protecao Extra',
+  Dental:        'Seguro Dental',
+  Paquete:       'Pacote Casa + Auto',
+};
+
 export const REEL_SLIDES = [
   {
     src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDhpcaKyb3Dv730KusfGdXUSFLVOmaJp0G2G_CD1Tm9Jj8IxgPMza1YquaADeho2Ikn26nxl7iqjIrPOURTfaDHqJv5XuULnS9ZYK-j_TvrMATbnyT3XwxMK_SXvT6R8JhS23olqKL_HGLrsx-7qrUCiD5ifWYXJwbKk0vl3dc1gyau-UNkcZqYOdgu426BczMtMhs16n4lm2CTfZHpi3SW9-mvjm3PCIitHa2T_1vtp0wuOsas8BA5',
@@ -69,8 +81,18 @@ export const solutionsTabs_en = [
   { label: 'Umbrella Coverage', category: 'Asset Protection', title: 'Your policy covers $300K. The accident cost $600K. Who pays the difference?', description: "The difference comes from your savings, your home, your business — unless you have umbrella coverage. Less than $1 a day for $1 million in additional protection. The last line of defense for what you've built. Subject to terms and conditions.", cta: 'Get umbrella quote', price: '', priceLabel: '' },
 ];
 
+export const solutionsTabs_pt = [
+  { label: 'Seguro de Carro', category: 'Protecao na Estrada', title: 'Latinos pagam $144 a mais por ano no seguro de carro do que outros motoristas. O motivo: nao comparam.', description: 'Sem seguro na maioria dos estados: multa de ate $5.000, suspensao da carteira e responsabilidade pessoal por todos os danos. ITIN aceito, sem historico de credito para cotar. Sujeito a termos e condicoes.', cta: 'Cotar carro gratis', price: 'Compare 10+ seguradoras', priceLabel: 'Cotacao sem custo e sem compromisso' },
+  { label: 'Plano de Saude', category: 'Sua Saude, sua Prioridade', title: '55% dos hispanos nos EUA nao tem plano de saude. Uma ida a emergencia sem seguro pode custar $3.000 ou mais.', description: 'Existem 10 ou mais planos de saude diferentes e ninguem te explica em portugues. E exatamente isso que fazemos. Comparamos seguradoras para encontrar o plano que cobre sua familia: consultas, medicamentos, emergencias e servicos preventivos. ITIN aceito. Sujeito a termos e condicoes.', cta: 'Ver planos de saude', price: '', priceLabel: '' },
+  { label: 'Seguro de Vida', category: 'Protecao para sua Familia', title: 'Proteja hoje o futuro de quem voce mais ama.', description: 'Um seguro de vida pode ajudar sua familia a lidar com despesas, dividas e compromissos financeiros se voce vier a faltar. Orientamos voce para escolher entre opcoes temporarias e permanentes, de acordo com suas necessidades e orcamento. Beneficios em vida disponiveis em certos planos, sujeitos a condicoes. Opcoes para solicitantes com ITIN, conforme a seguradora. Possibilidade de aplicar sem exame medico em certos produtos, sujeita a avaliacao. Sujeito a termos e condicoes.', cta: 'Cotar gratis', price: '', priceLabel: 'Tarifa referencial, sujeita a aprovacao' },
+  { label: 'Seguro Pet', category: 'Saude do seu Pet', title: 'Uma emergencia veterinaria custa em media $1.100 e 65% dos donos nao conseguem cobrir.', description: 'Leve seu pet a qualquer veterinario licenciado nos EUA, sem rede restrita. Voce paga a conta e recebe ate 90% de reembolso em menos de uma semana. Sujeito a termos e condicoes.', cta: 'Cotar seguro pet', price: 'Reembolso ate 90%', priceLabel: 'Sujeito a termos e condicoes' },
+  { label: 'Seguro Empresarial', category: 'Protecao para seu Negocio', title: '77% dos pequenos negocios nao tem cobertura suficiente se alguem os processa.', description: 'Sem seguro empresarial, um unico processo pode fechar o que voce levou anos para construir. BOP, responsabilidade civil, Workers Comp. COI disponivel. EIN e ITIN aceitos. Sujeito a termos e condicoes.', cta: 'Cotar seguro empresarial', price: '', priceLabel: 'Tarifa referencial, sujeita a aprovacao' },
+  { label: 'Protecao Extra', category: 'Protecao Patrimonial', title: 'Seu seguro de carro e casa tem um limite. Um processo pode ultrapassa-lo em horas.', description: 'A diferenca sai das suas economias, da sua casa, do seu negocio se voce nao tiver Protecao Extra. Menos de $1 por dia por $1 milhao de cobertura adicional. A ultima linha de defesa para o que voce construiu. Sujeito a termos e condicoes.', cta: 'Cotar protecao extra', price: '', priceLabel: '' },
+];
+
 export const TAB_TO_INS_ES: InsType[] = ['Auto', 'Salud', 'Vida', 'Mascotas', 'Comercial', 'Umbrella'];
 export const TAB_TO_INS_EN: InsType[] = ['Auto', 'Vida', 'Salud', 'Mascotas', 'Comercial', 'Umbrella'];
+export const TAB_TO_INS_PT: InsType[] = ['Auto', 'Salud', 'Vida', 'Mascotas', 'Comercial', 'Umbrella'];
 /** @deprecated use TAB_TO_INS_ES or TAB_TO_INS_EN */
 export const TAB_TO_INS = TAB_TO_INS_ES;
 
@@ -95,6 +117,16 @@ export const FAQ_EN = [
   { n: '06', q: 'Can I insure my car, home, business, and life with one agent?', a: 'Yes, and it matters more than most people think. When one agent knows your full picture, they can spot gaps between policies, avoid overlap, and make sure everything works together. That coordination is something you lose when you buy each policy separately from different companies. We handle all lines — auto, life, health, pet, and commercial.' },
   { n: '07', q: 'Do you only work with one insurance company?', a: 'No. We are an independent agency, which means we compare 10+ carriers at the same time. You get the options; we do the comparison work. There is no fee for our services — agents are compensated by carriers, so you pay the same price whether you go direct or through us.' },
   { n: '08', q: 'What happens if my claim is denied or takes too long?', a: 'When you file a claim directly with a carrier, you call a 1-800 number and start from zero. When you work with an independent agent, you call one person who knows your policy and your history, and knows exactly who to escalate to. 80% of customers who have a poor claims experience leave their carrier. Most don\'t know an independent agent could have changed the outcome. That advocacy is part of what we do, not an extra service.' },
+];
+
+export const FAQ_PT = [
+  { n: '01', q: 'Preciso de SSN para fazer um seguro de carro?', a: 'Nao. Voce nao precisa de numero de seguro social para cotar ou contratar um seguro de carro. Trabalhamos com residentes permanentes, portadores de visto e pessoas com carteira de motorista do seu estado. Um assessor bilingue te liga em 24 horas com sua cotacao personalizada.', open: true },
+  { n: '02', q: 'O que acontece se eu for parado dirigindo sem seguro?', a: 'Dirigir sem seguro pode resultar em multas e suspensao da carteira ou do registro do veiculo. As penalidades variam conforme o estado e as circunstancias. Alem disso, se voce causar um acidente, pode ter que pagar do seu bolso os danos e lesoes. Mantenha sua apolice ativa e leve sempre seu comprovante de seguro.' },
+  { n: '03', q: 'Sou motorista de Uber, Lyft ou faco entregas por apps. Preciso de cobertura especial?', a: 'E possivel. Seu seguro de carro pessoal pode excluir o uso do veiculo para transportar passageiros ou fazer entregas por pagamento. A cobertura que as plataformas oferecem varia conforme o app e a fase de trabalho, e pode deixar gastos sem cobrir. Dependendo da sua atividade e da seguradora, voce pode precisar de uma cobertura adicional ou uma apolice comercial. Conte-nos quais apps voce usa e te ajudamos a revisar a opcao adequada.' },
+  { n: '04', q: 'Posso ter seguro de vida sem SSN?', a: 'Sim. Aceitamos ITIN como identificacao valida para seguros de vida. Voce pode designar beneficiarios em qualquer pais do mundo sem que eles precisem de documentos americanos. Os planos com Living Benefits tambem permitem acessar o dinheiro enquanto voce ainda esta vivo se for diagnosticado com uma doenca grave.' },
+  { n: '05', q: 'Quanto custa um plano de saude e como sei qual me convem?', a: 'O custo depende da sua idade, onde voce mora e a cobertura que precisa. Te ajudamos a explorar seguros de saude privados, planos do Marketplace (para cidadaos, residentes permanentes e pessoas com status migratoria elegivel), opcoes de Medicare para maiores de 65 anos, seguros em grupo para empresas e seguros suplementares para pessoas e familias. Te explicamos em portugues os beneficios, custos, limites e exclusoes de cada opcao. Os seguros suplementares e de beneficios fixos nao substituem um seguro medico integral.' },
+  { n: '06', q: 'Qual a diferenca entre um agente independente e um de uma so companhia?', a: 'Um agente de uma unica companhia so pode te mostrar os planos dessa companhia. Um agente independente compara 10 ou mais seguradoras e encontra a melhor opcao para o seu perfil exato. Alem disso, quando voce precisa abrir um sinistro e ha um problema, o agente independente esta do seu lado para resolver, nao do lado da companhia.' },
+  { n: '07', q: 'Meu seguro ficou mais caro. O que posso fazer?', a: 'Podemos te ajudar a revisar o motivo do aumento, verificar os dados da sua apolice e explorar descontos disponiveis. Tambem comparamos opcoes de outras seguradoras, levando em conta o preco, as coberturas e as franquias. Se encontrarmos uma alternativa que te convenha, te orientamos para fazer a troca sem ficar um periodo sem cobertura.' },
 ];
 
 export const HERO_VIDEOS = [
@@ -135,4 +167,21 @@ export const MARIA_BIO_EN = {
   quote: '"Because when you file a claim, you deserve a real person in your corner — not a 1-800 number."',
   cta: 'Talk to Maria Fernanda',
   ctaHref: "https://wa.me/19082280973?text=Hi%20Maria%20Fernanda%20%F0%9F%91%8B%20I'd%20like%20to%20explore%20insurance%20options.%20When's%20a%20good%20time%20to%20connect%3F",
+};
+
+export const TRUST_STATS_PT = [
+  { value: '200+', label: 'Familias protegidas' },
+  { value: '10+', label: 'Seguradoras comparadas' },
+  { value: '100%', label: 'Atendimento em portugues' },
+  { value: '24h', label: 'Resposta garantida' },
+];
+
+export const MARIA_BIO_PT = {
+  name: 'Maria Fernanda',
+  title: 'Agente de Seguros Licenciada',
+  subtitle: 'Sua assessora de confianca',
+  bio: 'Entendo de primeira mao o que significa construir uma vida em um pais novo. Por isso me tornei agente de seguros: para que sua familia tenha a protecao que merece, sem barreiras de idioma, sem letras miudas e independente do tipo de documentacao que voce tenha.',
+  quote: '"Porque proteger sua familia nao deveria depender de ter um numero de seguro social."',
+  cta: 'Falar com Maria Fernanda',
+  ctaHref: 'https://wa.me/19082280973?text=Oi%20Maria%20Fernanda%20%F0%9F%91%8B%20gostaria%20de%20cotar%20um%20seguro%2C%20quando%20tem%20um%20momento%20para%20conversar%3F',
 };

@@ -41,7 +41,7 @@ export default function FloatingShareSidebar({ title, lang }: Props) {
   return (
     <div className="fixed left-4 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-center gap-1">
       <span className="text-[9px] uppercase tracking-[0.2em] font-semibold text-slate-400 mb-2 [writing-mode:vertical-lr] rotate-180">
-        {lang === 'en' ? 'Share' : 'Compartir'}
+        {{ es: 'Compartir', en: 'Share', pt: 'Compartilhar' }[lang] ?? 'Compartir'}
       </span>
 
       {/* WhatsApp */}

@@ -24,7 +24,7 @@ interface Props {
 
 export function generateStaticParams() {
   const params: { lang: string; slug: string }[] = [];
-  for (const lang of ['es', 'en'] as const) {
+  for (const lang of ['es', 'en', 'pt'] as const) {
     for (const post of getAllPosts(lang)) {
       params.push({ lang, slug: post.slug });
     }
@@ -32,21 +32,62 @@ export function generateStaticParams() {
   return params;
 }
 
+// PT slug ↔ ES slug mapping for hreflang
+// PT uses same slugs as ES for routing simplicity
+const PT_TO_ES: Record<string, string> = {
+  'seguro-de-auto-guia-completa': 'seguro-de-auto-guia-completa',
+  'seguro-sin-ssn': 'seguro-sin-ssn',
+  'seguro-de-vida-para-inmigrantes': 'seguro-de-vida-para-inmigrantes',
+  'que-hacer-despues-accidente-auto': 'que-hacer-despues-accidente-auto',
+  'seguro-de-inquilinos-renters-insurance': 'seguro-de-inquilinos-renters-insurance',
+  'como-ahorrar-seguro-de-auto': 'como-ahorrar-seguro-de-auto',
+  'seguro-de-salud-guia-completa': 'seguro-de-salud-guia-completa',
+  'seguro-comercial-guia-completa': 'seguro-comercial-guia-completa',
+};
+const ES_TO_PT: Record<string, string> = {};
+for (const [pt, es] of Object.entries(PT_TO_ES)) ES_TO_PT[es] = pt;
+
+const ES_TO_EN: Record<string, string> = {
+  'seguro-de-auto-guia-completa': 'car-insurance-complete-guide',
+  'seguro-sin-ssn': 'insurance-without-ssn',
+  'seguro-de-vida-para-inmigrantes': 'life-insurance-for-immigrants',
+  'que-hacer-despues-accidente-auto': 'what-to-do-after-car-accident',
+  'seguro-de-inquilinos-renters-insurance': 'renters-insurance-guide',
+  'como-ahorrar-seguro-de-auto': 'how-to-save-on-car-insurance',
+  'seguro-de-salud-guia-completa': 'health-insurance-complete-guide',
+  'seguro-comercial-guia-completa': 'business-insurance-complete-guide',
+};
+const EN_TO_ES: Record<string, string> = {};
+for (const [es, en] of Object.entries(ES_TO_EN)) EN_TO_ES[en] = es;
+
+function getHreflangSlugs(slug: string, lang: Lang) {
+  let esSlug: string;
+  if (lang === 'es') esSlug = slug;
+  else if (lang === 'en') esSlug = EN_TO_ES[slug] ?? slug;
+  else esSlug = PT_TO_ES[slug] ?? slug;
+
+  return {
+    es: esSlug,
+    en: ES_TO_EN[esSlug] ?? esSlug,
+    pt: ES_TO_PT[esSlug] ?? esSlug,
+  };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = params.lang as Lang;
   try {
     const post = getPostBySlug(params.slug, lang);
-    const otherLang = lang === 'en' ? 'es' : 'en';
-    const otherSlug = post.translationSlug ?? post.slug;
+    const slugs = getHreflangSlugs(params.slug, lang);
     return {
       title: post.title,
       description: post.excerpt,
       alternates: {
         canonical: `${BASE_URL}/${lang}/blog/${post.slug}`,
         languages: {
-          'es-US': `${BASE_URL}/es/blog/${lang === 'es' ? post.slug : otherSlug}`,
-          'en-US': `${BASE_URL}/en/blog/${lang === 'en' ? post.slug : otherSlug}`,
-          'x-default': `${BASE_URL}/es/blog/${lang === 'es' ? post.slug : otherSlug}`,
+          'es-US': `${BASE_URL}/es/blog/${slugs.es}`,
+          'en-US': `${BASE_URL}/en/blog/${slugs.en}`,
+          'pt-BR': `${BASE_URL}/pt/blog/${slugs.pt}`,
+          'x-default': `${BASE_URL}/es/blog/${slugs.es}`,
         },
       },
       openGraph: {
@@ -54,7 +95,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description: post.excerpt,
         type: 'article',
         publishedTime: post.date,
-        locale: lang === 'en' ? 'en_US' : 'es_US',
+        locale: lang === 'en' ? 'en_US' : lang === 'pt' ? 'pt_BR' : 'es_US',
         url: `${BASE_URL}/${lang}/blog/${post.slug}`,
         ...(post.coverImage && { images: [{ url: post.coverImage }] }),
       },
@@ -137,10 +178,43 @@ const mdxComponents = {
   ),
 };
 
+// Tri-language UI strings for article page
+const s = (lang: string, key: string): string => {
+  const m: Record<string, Record<string, string>> = {
+    home: { es: 'Inicio', en: 'Home', pt: 'Início' },
+    blog: { es: 'Blog', en: 'Blog', pt: 'Blog' },
+    readSuffix: { es: 'de lectura', en: 'read', pt: 'de leitura' },
+    readMore: { es: 'Leer mas', en: 'Read more', pt: 'Ler mais' },
+    viewBlog: { es: 'Ver Blog Completo', en: 'View Full Blog', pt: 'Ver Blog Completo' },
+    freeQuote: { es: 'Cotizacion Gratis', en: 'Free Quote', pt: 'Cotação Grátis' },
+    ctaTitle1: { es: '¿Lista para ', en: 'Ready to ', pt: 'Pronto para ' },
+    ctaTitle2: { es: 'comparar', en: 'compare', pt: 'comparar' },
+    ctaTitle3: { es: ' tus opciones?', en: ' your options?', pt: ' suas opções?' },
+    ctaSubtitle: {
+      es: 'Un asesor bilingue te contacta en 24 horas. Sin costo, sin compromiso.',
+      en: 'A bilingual advisor contacts you within 24 hours. No cost, no commitment.',
+      pt: 'Um consultor bilíngue entra em contato em 24 horas. Sem custo, sem compromisso.',
+    },
+    ctaButton: { es: 'Cotizar ahora', en: 'Get a Quote', pt: 'Cotar agora' },
+    insTypes: { es: 'Tipos de Seguro', en: 'Insurance Types', pt: 'Tipos de Seguro' },
+    autoIns: { es: 'Seguro de Auto', en: 'Auto Insurance', pt: 'Seguro de Carro' },
+    lifeIns: { es: 'Seguro de Vida', en: 'Life Insurance', pt: 'Seguro de Vida' },
+    bizIns: { es: 'Seguro Comercial', en: 'Business Insurance', pt: 'Seguro Comercial' },
+    petIns: { es: 'Seguro de Mascotas', en: 'Pet Insurance', pt: 'Seguro de Pets' },
+    guides: { es: 'Guias', en: 'Guides', pt: 'Guias' },
+    company: { es: 'Compania', en: 'Company', pt: 'Empresa' },
+    privacy: { es: 'Politica de Privacidad', en: 'Privacy Policy', pt: 'Política de Privacidade' },
+    terms: { es: 'Terminos de Uso', en: 'Terms of Use', pt: 'Termos de Uso' },
+    agentTitle: { es: 'Agente de Seguros Licenciada', en: 'Licensed Insurance Agent', pt: 'Agente de Seguros Licenciada' },
+    relatedTitle: { es: 'Articulos Relacionados', en: 'Related Articles', pt: 'Artigos Relacionados' },
+  };
+  return m[key]?.[lang] ?? m[key]?.es ?? key;
+};
+
 export default function ArticlePage({ params }: Props) {
   const lang = params.lang as Lang;
   const isEn = lang === 'en';
-  const categories = CATEGORIES[lang];
+  const categories = CATEGORIES[lang] ?? CATEGORIES.es;
 
   let post;
   try {
@@ -163,14 +237,16 @@ export default function ArticlePage({ params }: Props) {
     author: {
       '@type': 'Person',
       name: post.author ?? 'Maria Fernanda',
-      jobTitle: isEn ? 'Licensed Insurance Agent' : 'Agente de Seguros Licenciada',
+      jobTitle: s(lang, 'agentTitle'),
       worksFor: {
         '@type': 'InsuranceAgency',
         name: 'Maria Fernanda Insurance Consulting',
         url: BASE_URL,
       },
-      knowsAbout: isEn
+      knowsAbout: lang === 'en'
         ? ['car insurance', 'life insurance', 'health insurance', 'commercial insurance', 'pet insurance', 'ITIN insurance']
+        : lang === 'pt'
+        ? ['seguro de carro', 'seguro de vida', 'seguro de saúde', 'seguro comercial', 'seguro de pets', 'seguro com ITIN']
         : ['seguros de auto', 'seguros de vida', 'seguros de salud', 'seguros comerciales', 'seguros de mascotas', 'seguros con ITIN'],
     },
     publisher: {
@@ -178,7 +254,7 @@ export default function ArticlePage({ params }: Props) {
       name: 'Maria Fernanda Insurance Consulting',
       url: BASE_URL,
     },
-    inLanguage: isEn ? 'en-US' : 'es-US',
+    inLanguage: lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-BR' : 'es-US',
     mainEntityOfPage: articleUrl,
     ...(post.coverImage && { image: post.coverImage }),
   };
@@ -187,7 +263,7 @@ export default function ArticlePage({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Inicio', item: `${BASE_URL}/${lang}` },
+      { '@type': 'ListItem', position: 1, name: s(lang, 'home'), item: `${BASE_URL}/${lang}` },
       { '@type': 'ListItem', position: 2, name: 'Blog', item: `${BASE_URL}/${lang}/blog` },
       { '@type': 'ListItem', position: 3, name: catLabel, item: `${BASE_URL}/${lang}/blog` },
       { '@type': 'ListItem', position: 4, name: post.title, item: articleUrl },
@@ -235,7 +311,7 @@ export default function ArticlePage({ params }: Props) {
           {/* Breadcrumb (improved with category link + chevrons) */}
           <nav className="flex items-center gap-1.5 text-xs text-slate-400 mb-8" aria-label="breadcrumb">
             <Link href={`/${lang}`} className="hover:text-slate-200 transition-colors">
-              {isEn ? 'Home' : 'Inicio'}
+              {s(lang, 'home')}
             </Link>
             <ChevronRight className="w-3 h-3 text-slate-600" />
             <Link href={`/${lang}/blog`} className="hover:text-slate-200 transition-colors">Blog</Link>
@@ -250,7 +326,7 @@ export default function ArticlePage({ params }: Props) {
             </span>
             <span className="text-xs text-slate-300 flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-              {post.readingTime} min {isEn ? 'read' : 'de lectura'}
+              {post.readingTime} min {s(lang, 'readSuffix')}
             </span>
           </div>
 
@@ -305,23 +381,20 @@ export default function ArticlePage({ params }: Props) {
           <div className="flex items-center justify-between mb-8">
             <div>
               <h2 className="text-2xl sm:text-3xl font-light text-slate-900 tracking-tight">
-                {isEn ? (
-                  <>Continue <span className="font-sans font-extrabold text-navy-500">Exploring</span></>
-                ) : (
-                  <>Continua <span className="font-sans font-extrabold text-navy-500">Explorando</span></>
-                )}
+                {{ es: 'Continua ', en: 'Continue ', pt: 'Continue ' }[lang] ?? 'Continua '}
+                <span className="font-sans font-extrabold text-navy-500">
+                  {{ es: 'Explorando', en: 'Exploring', pt: 'Explorando' }[lang] ?? 'Explorando'}
+                </span>
               </h2>
               <p className="text-sm text-slate-500 mt-2 font-light">
-                {isEn
-                  ? 'Stay up to date with practical insurance guides.'
-                  : 'Mantente al dia con guias practicas de seguros.'}
+                {{ es: 'Mantente al dia con guias practicas de seguros.', en: 'Stay up to date with practical insurance guides.', pt: 'Fique por dentro com guias práticos de seguros.' }[lang] ?? ''}
               </p>
             </div>
             <Link
               href={`/${lang}/blog`}
               className="hidden sm:inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors"
             >
-              {isEn ? 'View Full Blog' : 'Ver Blog Completo'}
+              {s(lang, 'viewBlog')}
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -358,7 +431,7 @@ export default function ArticlePage({ params }: Props) {
                     {r.excerpt}
                   </p>
                   <span className="text-xs font-semibold text-slate-700 inline-flex items-center gap-1 group-hover:gap-2 transition-all">
-                    {isEn ? 'Read more' : 'Leer mas'}
+                    {s(lang, 'readMore')}
                     <ArrowRight className="w-3 h-3" />
                   </span>
                 </div>
@@ -370,7 +443,7 @@ export default function ArticlePage({ params }: Props) {
               href={`/${lang}/blog`}
               className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors"
             >
-              {isEn ? 'View Full Blog' : 'Ver Blog Completo'}
+              {s(lang, 'viewBlog')}
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -382,23 +455,17 @@ export default function ArticlePage({ params }: Props) {
         <div className="bg-slate-900 rounded-[28px] p-8 sm:p-12 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="text-center sm:text-left">
             <h2 className="text-2xl sm:text-3xl font-light text-white tracking-tight mb-2">
-              {isEn ? (
-                <>Ready to <span className="font-sans font-extrabold text-navy-200">compare</span>?</>
-              ) : (
-                <>¿Lista para <span className="font-sans font-extrabold text-navy-200">comparar</span>?</>
-              )}
+              {s(lang, 'ctaTitle1')}<span className="font-sans font-extrabold text-navy-200">{s(lang, 'ctaTitle2')}</span>?
             </h2>
             <p className="text-sm text-slate-400 leading-relaxed max-w-md font-light">
-              {isEn
-                ? 'Our bilingual advisors are available for a personalized consultation.'
-                : 'Nuestros asesores bilingues estan disponibles para una consulta personalizada.'}
+              {s(lang, 'ctaSubtitle')}
             </p>
           </div>
           <Link
-            href={isEn ? '/en#cotizador' : '/es#cotizador'}
+            href={`/${lang}#cotizador`}
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-white text-slate-900 text-sm font-semibold hover:bg-navy-50 transition-all active:scale-95 shadow-md shrink-0"
           >
-            {isEn ? 'Get a Quote' : 'Cotizar ahora'}
+            {s(lang, 'ctaButton')}
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
@@ -410,14 +477,14 @@ export default function ArticlePage({ params }: Props) {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 mb-3">
-                {isEn ? 'Insurance Types' : 'Tipos de Seguro'}
+                {s(lang, 'insTypes')}
               </h3>
               <ul className="space-y-2">
                 {[
-                  { href: `/${lang}/seguros/auto`, label: isEn ? 'Auto Insurance' : 'Seguro de Auto' },
-                  { href: `/${lang}/seguros/vida`, label: isEn ? 'Life Insurance' : 'Seguro de Vida' },
-                  { href: `/${lang}/seguros/comercial`, label: isEn ? 'Business Insurance' : 'Seguro Comercial' },
-                  { href: `/${lang}/seguros/mascotas`, label: isEn ? 'Pet Insurance' : 'Seguro de Mascotas' },
+                  { href: `/${lang}/seguros/auto`, label: s(lang, 'autoIns') },
+                  { href: `/${lang}/seguros/vida`, label: s(lang, 'lifeIns') },
+                  { href: `/${lang}/seguros/comercial`, label: s(lang, 'bizIns') },
+                  { href: `/${lang}/seguros/mascotas`, label: s(lang, 'petIns') },
                 ].map((link) => (
                   <li key={link.href}>
                     <Link href={link.href} className="text-xs text-slate-500 hover:text-navy-500 transition-colors">
@@ -429,7 +496,7 @@ export default function ArticlePage({ params }: Props) {
             </div>
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 mb-3">
-                {isEn ? 'Guides' : 'Guias'}
+                {s(lang, 'guides')}
               </h3>
               <ul className="space-y-2">
                 {getAllPosts(lang)
@@ -460,12 +527,12 @@ export default function ArticlePage({ params }: Props) {
             </div>
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 mb-3">
-                {isEn ? 'Company' : 'Compania'}
+                {s(lang, 'company')}
               </h3>
               <ul className="space-y-2">
                 <li>
                   <Link href={`/${lang}`} className="text-xs text-slate-500 hover:text-navy-500 transition-colors">
-                    {isEn ? 'Home' : 'Inicio'}
+                    {s(lang, 'home')}
                   </Link>
                 </li>
                 <li>
@@ -475,12 +542,12 @@ export default function ArticlePage({ params }: Props) {
                 </li>
                 <li>
                   <Link href={`/${lang}/politica-de-privacidad`} className="text-xs text-slate-500 hover:text-navy-500 transition-colors">
-                    {isEn ? 'Privacy Policy' : 'Politica de Privacidad'}
+                    {s(lang, 'privacy')}
                   </Link>
                 </li>
                 <li>
                   <Link href={`/${lang}/terminos-de-uso`} className="text-xs text-slate-500 hover:text-navy-500 transition-colors">
-                    {isEn ? 'Terms of Use' : 'Terminos de Uso'}
+                    {s(lang, 'terms')}
                   </Link>
                 </li>
               </ul>

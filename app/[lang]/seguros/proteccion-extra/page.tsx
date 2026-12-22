@@ -234,7 +234,125 @@ const configEn: InsurancePageConfig = {
   },
 };
 
+const configPt: InsurancePageConfig = {
+  quoteType: 'Umbrella',
+  badgeIcon: Umbrella,
+  badge: 'A partir de $19/mes · $1 Milhao de Cobertura Extra · Sem SSN',
+  heroLine1: 'Protecao Extra',
+  heroItalic: 'penhorar 25% do seu salario e legal, isso impede',
+  heroSubtitle: 'Se alguem te processa e o processo supera o limite do seu seguro, o juiz pode penhorar ate 25% do seu salario indefinidamente, congelar suas contas bancarias e colocar um gravame sobre sua casa. Voce nao precisa ser rico para que isso te afete, precisa ter algo a perder. E se voce tem casa, carro, economias ou um emprego, ja tem. Por menos de $20 por mes.',
+  trustBadges: ['A partir de $19/mes', '$1M-$5M de cobertura', 'Protege salario e casa', 'Sem SSN necessario'],
+  priceFrom: 'A partir de $19/mes',
+  eligibilityTitle: 'Voce tem algo a perder? Entao precisa de Protecao Extra',
+  eligibilityText: 'O erro mais comum e acreditar que o umbrella e para gente com muito dinheiro. Nao e. Qualquer pessoa com casa, economias, salario ou negocio tem ativos que um juiz pode penhorar se um processo superar os limites do seu seguro regular. A classe media e exatamente o perfil que mais precisa desta protecao e a que menos a tem.',
+  eligibilityItems: [
+    'Voce tem seguro de auto ativo (requisito previo para contratar)',
+    'Voce tem casa com equity, economias ou contas de aposentadoria',
+    'Voce tem filhos adolescentes que dirigem',
+    'Voce tem cachorro, piscina ou recebe visitas frequentes no seu lar',
+    'Voce e dono de pequeno negocio ou trabalha por conta propria',
+  ],
+  features: [
+    {
+      icon: Car,
+      title: 'O Cenario Mais Comum: Seu Filho de 17 Anos Tem um Acidente',
+      desc: 'Seu seguro de auto cobre $300,000. O acidente causou $800,000 em danos medicos e legais. A diferenca de $500,000 ninguem mais paga, sai do seu salario (ate 25% penhorado pelo juiz), suas contas bancarias, ou sua casa mediante um gravame legal. A Protecao Extra entra exatamente nesse momento e cobre a diferenca. Os sinistros de lesoes de auto tiveram media de $28,278 em 2024, mas os casos que vao a juri tem media de $1.4 milhoes.',
+    },
+    {
+      icon: Warning,
+      title: 'O Que Ninguem Te Diz: O Cachorro, a Piscina, a Reuniao de Familia',
+      desc: 'Em 43 estados existe a "social host liability": se alguem se machuca na sua propriedade ou na sua reuniao, voce pode ser processado. Se seu cachorro morde um vizinho, voce e responsavel na maioria dos estados sem importar o historico do animal. Se uma crianca entra na sua piscina e se machuca, a "attractive nuisance doctrine" te faz responsavel mesmo que voce nao a tenha convidado. Seu seguro residencial cobre $300,000. Se o processo supera isso, voce paga o resto.',
+    },
+    {
+      icon: Bank,
+      title: 'Voce trabalhou demais para perder tudo em um processo',
+      desc: 'A penhora de salario, o gravame sobre a casa, as contas congeladas, sao mecanismos legais reais que um tribunal pode aplicar se um processo exitoso superar seus limites de seguro. Por menos de $20 por mes, a Protecao Extra coloca uma barreira legal entre o que voce construiu e quem te processa. $1 milhao de cobertura adicional. Aumentar para $2M ou $5M custa muito pouco a mais.',
+    },
+  ],
+  coverageItems: [
+    'Responsabilidade civil extra sobre seu seguro de auto',
+    'Responsabilidade civil extra sobre seu seguro residencial',
+    'Difamacao e injuria, incluindo publicacoes em redes sociais',
+    'Social host liability, incidentes em reunioes no seu lar',
+    'Incidentes com animais de estimacao que superem seu seguro residencial',
+    'Acidentes causados por filhos adolescentes ao dirigir',
+    'Gastos legais e honorarios de advogado',
+    'Cobertura de $1M ate $5M, inclusive fora dos EUA',
+  ],
+  steps: [
+    {
+      title: 'Confirme que tem seguro base ativo',
+      desc: 'Voce precisa de auto com minimo de $250,000-$300,000 em liability e/ou homeowners com $300,000 em personal liability. Se nao chega a esses minimos, primeiro ajustamos sua cobertura base.',
+    },
+    {
+      title: 'Calculamos o limite correto de acordo com o que voce tem',
+      desc: 'Sua assessora revisa o valor dos seus ativos, casa, economias, aposentadoria, renda, para recomendar entre $1M, $2M, $3M ou $5M. A regra geral: o limite deve cobrir seu patrimonio liquido total.',
+    },
+    {
+      title: 'Seu guarda-chuva fica ativo desde o primeiro mes',
+      desc: 'Se um processo supera os limites do seu seguro regular, a Protecao Extra entra automaticamente. Sem tramites adicionais no momento do sinistro.',
+    },
+  ],
+  testimonials: [
+    {
+      name: 'Eduardo M.',
+      location: 'Newark, New Jersey',
+      text: 'Meu filho teve um acidente grave, os danos superavam meu seguro de auto por $400,000. Sem a Protecao Extra, o juiz teria penhorado meu salario durante anos para pagar a diferenca. Esse seguro de $19 por mes salvou tudo o que eu havia construido.',
+    },
+    {
+      name: 'Silvia A.',
+      location: 'Austin, Texas',
+      text: 'Meu cachorro mordeu um vizinho e me ameacaram com um processo de $80,000. Meu seguro residencial cobria $300,000 entao estava dentro do limite, mas ai entendi que se fosse $400,000, eu teria pago a diferenca. No mes seguinte contratei a Protecao Extra.',
+    },
+    {
+      name: 'Manuel P.',
+      location: 'Phoenix, Arizona',
+      text: 'Tenho um pequeno negocio e varias economias que me custaram muitos anos de trabalho. A Protecao Extra me da tranquilidade total. Se alguem me processa por um valor enorme, sei que ha uma barreira entre esse processo e o que eu construi.',
+    },
+  ],
+  faq: [
+    {
+      q: 'O que acontece exatamente se me processam por mais do que meu seguro cobre?',
+      a: 'Se um processo resulta em um veredicto que supera os limites do seu seguro, a diferenca voce deve pagar pessoalmente. O tribunal pode penhorar ate 25% do seu salario liquido de forma indefinida, congelar suas contas bancarias e colocar um gravame legal (lien) sobre sua casa que se executa quando voce vender. A Protecao Extra cobre essa diferenca, protegendo seu salario, suas contas e sua propriedade.',
+    },
+    {
+      q: 'Realmente preciso disso se nao sou milionario?',
+      a: 'Sim. O umbrella nao e para milionarios, e para qualquer pessoa que tenha algo a perder. Se voce tem casa com equity, economias, um 401K ou um salario estavel, um processo exitoso que supere seu seguro pode afetar tudo isso. Os sinistros de lesoes de auto tiveram media de $28,278 em 2024, mas os casos que vao a juri tem media de $1.4 milhoes (Insurance Information Institute, 2020). A diferenca entre $300,000 (seu limite) e $1.4 milhoes (o veredicto medio) sai do seu bolso.',
+    },
+    {
+      q: 'Quais seguros preciso ter antes de contratar Protecao Extra?',
+      a: 'Voce precisa ter ativo pelo menos um seguro de auto com $250,000-$300,000 em bodily injury liability e/ou um seguro residencial com $300,000 em personal liability. Se seus limites atuais sao mais baixos, primeiro ajustamos sua cobertura base para que voce possa qualificar. Sua assessora verifica isso com voce antes de cotar.',
+    },
+    {
+      q: 'A Protecao Extra cobre incidentes com meu cachorro?',
+      a: 'Sim. Se seu cachorro causa lesao ou dano a um terceiro e o processo supera os limites do seu seguro residencial, a Protecao Extra cobre a responsabilidade adicional. Importante: se seu cachorro e de uma raca considerada de alto risco (Pit Bull, Rottweiler, Pastor Alemao), algumas seguradoras podem excluir essa raca ou cobrar mais. Sua assessora verifica isso antes de cotar.',
+    },
+    {
+      q: 'Cobre o que acontece em reunioes ou festas na minha casa?',
+      a: 'Sim. Em 43 estados existe a "social host liability": se alguem se machuca na sua propriedade ou se alguem bebe na sua casa e depois causa um acidente, voce pode ser processado. A Protecao Extra cobre responsabilidade civil que supere o limite do seu seguro residencial nesses casos.',
+    },
+    {
+      q: 'Cobre processos pelo que publico em redes sociais?',
+      a: 'Sim. A Protecao Extra cobre difamacao, injuria (libel e slander), invasao de privacidade e injuria pessoal, incluindo publicacoes em redes sociais. Se alguem te processa por algo que voce publicou online, a apolice cobre tanto os gastos legais quanto uma eventual sentenca contra voce.',
+    },
+    {
+      q: 'Posso contratar Protecao Extra sem SSN?',
+      a: 'Sim. Aceitamos ITIN como identificacao valida, desde que voce tenha os seguros base requeridos ativos. Sua informacao e 100% confidencial e nunca e compartilhada com ICE nem nenhuma agencia governamental.',
+    },
+  ],
+  ctaTitle: 'Uma barreira legal entre',
+  ctaItalic: 'um processo e sua familia',
+  ctaSubtitle: 'A partir de $19/mes. $1M de protecao adicional. Sem SSN. Sua assessora em portugues.',
+  ctaButton: 'Cotar gratis',
+  theme: 'slate',
+  heroVideo: '/videos/hero3.mp4',
+  schema: {
+    description: 'Protecao Extra (Umbrella Insurance) para brasileiros nos EUA. $1M a $5M de cobertura adicional sobre seguro de auto e residencial. Protege salario, economias e casa diante de processos. Sem SSN. A partir de $19/mes.',
+    price: '19',
+  },
+};
+
 export default function ProteccionExtraPage({ params }: { params: { lang: string } }) {
-  const config = params.lang === 'en' ? configEn : configEs;
+  const config = params.lang === 'en' ? configEn : params.lang === 'pt' ? configPt : configEs;
   return <InsurancePage config={config} lang={params.lang} />;
 }

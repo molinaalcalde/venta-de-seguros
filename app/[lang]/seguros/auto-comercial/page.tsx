@@ -349,7 +349,181 @@ const configEn: InsurancePageConfig = {
   },
 };
 
+const configPt: InsurancePageConfig = {
+  quoteType: 'AutoComercial',
+  badgeIcon: Truck,
+  badge: 'Uber · Lyft · DoorDash · Empreiteiros · Frotas · Cotacao gratis',
+  heroLine1: 'Seguro de Auto Comercial',
+  heroItalic: 'sua apolice pessoal nao te cobre quando voce vai trabalhar',
+  heroSubtitle: 'Sua seguradora sabe. Nao te contou. Quando voce tem um acidente e eles verificam o GPS ou o historico do app, a resposta chega rapido: uso comercial, sinistro negado. O custo medio de um sinistro de lesao a terceiros e $27,373. Sem a cobertura certa, esse numero e seu.',
+  trustBadges: ['Gig workers', 'Empreiteiros e frotas', '10+ seguradoras', 'Cotacao gratis'],
+  priceFrom: '',
+  eligibilityTitle: 'Se seu veiculo trabalha, precisa do seguro certo',
+  eligibilityText: 'Qualquer uso do seu veiculo para gerar renda o torna veiculo comercial perante sua seguradora. Nao importa se e tempo integral ou algumas horas por semana.',
+  eligibilityItems: [
+    'Motoristas de Uber, Lyft e plataformas de transporte',
+    'Entregadores de DoorDash, Uber Eats, Instacart e Amazon Flex',
+    'Encanadores, eletricistas, telhadores e empreiteiros de construcao',
+    'Servicos de limpeza e manutencao com vans',
+    'Jardineiros com pickups ou trailers',
+    'Empresas com dois ou mais veiculos de trabalho',
+  ],
+  features: [
+    {
+      icon: WarningDiamond,
+      title: 'Tres momentos. So um te cobre se voce usa apps.',
+      desc: 'Quando o app esta ligado esperando uma corrida, seu seguro pessoal nao cobre. DoorDash nao te cobre quando voce vai ao restaurante buscar o pedido. Instacart nao cobre seus motoristas em nenhum momento. So durante a entrega ou corrida ativa a plataforma ativa cobertura completa. Todo o resto e responsabilidade sua direta.',
+    },
+    {
+      icon: Truck,
+      title: 'A picape de trabalho nao e um carro pessoal',
+      desc: 'Se voce usa sua pickup, van ou caminhonete para ir a trabalhos, transportar ferramentas ou levar funcionarios, sua apolice pessoal pode ser invalida em um acidente. 1 de cada 3 trabalhadores de construcao nos EUA e hispano. A maioria opera com apolices pessoais em veiculos de trabalho. Quando a seguradora investiga, o GPS, as ferramentas e os passageiros sao evidencia suficiente para negar o sinistro completo.',
+    },
+    {
+      icon: Users,
+      title: 'Progressive so vende Progressive. Nos comparamos 10+.',
+      desc: 'Se voce contrata direto com uma seguradora, so ve os planos deles. Nos comparamos cada opcao disponivel para seu tipo de veiculo e uso. Um motorista de apps pode adicionar cobertura a partir de $15 por mes sobre sua apolice atual. Um empreiteiro com pickup paga em media entre $177 e $285 por mes. Encontramos a opcao certa antes de recomendar qualquer coisa.',
+    },
+  ],
+  coverageItems: [
+    'Responsabilidade civil durante uso comercial do veiculo',
+    'Colisao e danos ao veiculo durante jornada de trabalho',
+    'Cobertura no Periodo 1 de rideshare, a lacuna que Uber nao cobre',
+    'DoorDash, Instacart e Amazon Flex: cobre seu proprio veiculo',
+    'Roubo do veiculo de trabalho',
+    'Motoristas adicionais e funcionarios incluidos',
+    'Frotas de 2 ou mais veiculos',
+    'Certificado de Seguro (COI) em 24 horas',
+  ],
+  industrySections: [
+    {
+      emoji: '🚗',
+      industry: 'Uber / Lyft',
+      highlight: 'Cobre os 3 periodos, incluindo quando voce espera',
+      coverages: [
+        'Cobertura enquanto espera sua proxima corrida',
+        'Responsabilidade ate $1M durante corrida ativa',
+        'Protecao se a plataforma negar o sinistro',
+      ],
+    },
+    {
+      emoji: '📦',
+      industry: 'DoorDash / Instacart / Uber Eats',
+      highlight: 'A plataforma nao te cobre quando voce vai buscar o pedido',
+      coverages: [
+        'Cobertura durante o trajeto ao restaurante',
+        'Instacart: protecao completa onde a plataforma nao cobre nada',
+        'Amazon Flex e todos os apps de entrega',
+      ],
+    },
+    {
+      emoji: '🔧',
+      industry: 'Empreiteiros e oficios',
+      highlight: 'A picape de trabalho precisa de apolice de trabalho',
+      coverages: [
+        'Uso em obras e deslocamentos de trabalho',
+        'Ferramentas cobertas se roubarem do veiculo',
+        'Funcionarios como motoristas adicionais incluidos',
+      ],
+    },
+    {
+      emoji: '🚐',
+      industry: 'Vans de limpeza e servicos',
+      highlight: 'Funcionarios, equipamento e responsabilidade em um plano',
+      coverages: [
+        'Vans tipo Transit, Sprinter e ProMaster',
+        'Multiplos motoristas em uma unica apolice',
+        'COI em 24 horas para property managers',
+      ],
+    },
+    {
+      emoji: '🚛',
+      industry: 'Frotas de 2 ou mais veiculos',
+      highlight: 'Um unico agente para toda a frota',
+      coverages: [
+        'Economia por volume a partir de 2 veiculos',
+        'Um unico pagamento mensal para toda a operacao',
+        'Revisao anual incluida',
+      ],
+    },
+  ],
+  steps: [
+    {
+      title: 'Conte-nos como voce usa seu veiculo',
+      desc: 'App de entrega, trabalho por conta propria ou frota de negocio. Cinco minutos sao suficientes para saber exatamente o que voce precisa e quanto deveria custar.',
+    },
+    {
+      title: 'Comparamos 10+ seguradoras para sua situacao especifica',
+      desc: 'Nem todas as seguradoras cobrem o mesmo tipo de uso comercial ao mesmo preco. Encontramos a opcao certa para seu veiculo, seu uso e seu estado.',
+    },
+    {
+      title: 'Cobertura ativa e alguem para ligar quando precisar',
+      desc: 'Acompanhamos voce ate que a apolice esteja ativa. Se voce tiver um acidente, estamos disponiveis para ajudar com o sinistro. A maioria dos agentes desaparece depois da venda.',
+    },
+  ],
+  testimonials: [
+    {
+      name: 'Miguel R.',
+      location: 'Miami, Florida',
+      text: 'Fazia dois anos que eu dirigia para DoorDash com meu seguro pessoal. Um acidente pequeno e a seguradora verificou o historico do app. Sinistro negado. Paguei $4,200 do meu bolso. Agora tenho a cobertura certa por $89 por mes. A diferenca e enorme.',
+    },
+    {
+      name: 'Carmen J.',
+      location: 'Houston, Texas',
+      text: 'Tenho uma empresa de limpeza com duas vans e funcionarios que as dirigem. Nao sabiamos que a apolice pessoal nao os cobria. Um acidente com uma van de trabalho teria nos custado o negocio inteiro. Agora temos as duas vans seguradas corretamente por $310 por mes.',
+    },
+    {
+      name: 'Andres V.',
+      location: 'Los Angeles, California',
+      text: 'Sou eletricista. Minha pickup vai a todos os meus trabalhos carregada de ferramentas. Meu agente me mostrou exatamente por que o seguro pessoal nao era suficiente. Agora tenho apolice comercial, minhas ferramentas estao cobertas e pago $198 por mes.',
+    },
+  ],
+  faq: [
+    {
+      q: 'Meu seguro pessoal me cobre se tenho um acidente dirigindo para DoorDash ou Uber?',
+      a: 'Nao. Os contratos de seguro pessoal tem uma clausula de exclusao por uso comercial. Quando voce abre o app do Uber, DoorDash ou qualquer plataforma de trabalho, seu veiculo se torna ferramenta de trabalho. Se voce tiver um acidente, a seguradora verifica o historico do GPS ou do app e pode rejeitar o sinistro completo. O seguro comercial cobre explicitamente esse uso.',
+    },
+    {
+      q: 'O que sao os tres periodos de cobertura em apps de rideshare e por que importam?',
+      a: 'Periodo 0 (app desligado): seu seguro pessoal cobre normalmente. Periodo 1 (app ligado, esperando pedido): seu seguro pessoal pode rejeitar o sinistro. Uber e Lyft so oferecem $50,000 por pessoa neste periodo e nao cobrem seu proprio veiculo. Periodos 2 e 3 (corrida ativa ou com passageiro): a plataforma ativa ate $1 milhao em responsabilidade, mas a franquia de colisao pode ser de $2,500. O seguro comercial fecha todas essas lacunas.',
+    },
+    {
+      q: 'Instacart me cobre se tenho um acidente durante uma entrega?',
+      a: 'Nao. Instacart nao fornece nenhum seguro de auto a seus motoristas. Voce e completamente responsavel com sua propria apolice pessoal, que provavelmente exclui uso comercial. DoorDash cobre responsabilidade ante terceiros durante entregas ativas mas nao cobre danos ao seu proprio veiculo. Amazon Flex oferece cobertura durante blocos ativos mas tambem nao cobre seu carro. So um seguro comercial proprio te protege em todos os casos.',
+    },
+    {
+      q: 'Preciso de seguro comercial se so dirijo para apps algumas horas por semana?',
+      a: 'Sim. Qualquer uso do veiculo para gerar renda ativa a exclusao comercial da sua apolice pessoal. Nao importa se sao 5 horas por semana ou 50. Se o app esta ligado e voce tem um acidente, sua seguradora pessoal pode negar o sinistro. A cobertura comercial para gig workers pode comecar a partir de $15 por mes adicional sobre sua apolice atual.',
+    },
+    {
+      q: 'Quanto custa o seguro de auto comercial para um empreiteiro?',
+      a: 'Um empreiteiro com pickup paga em media entre $177 e $285 por mes. Uma van de servicos ou limpeza custa entre $189 e $270 por mes por veiculo. O preco depende do tipo de veiculo, estado, historico do motorista e tipo de trabalho. Comparamos 10+ seguradoras para encontrar a melhor opcao para sua situacao especifica.',
+    },
+    {
+      q: 'Podem cancelar meu seguro pessoal por dirigir para apps?',
+      a: 'Sim. Algumas seguradoras cancelaram apolices pessoais de motoristas de apps quando detectaram uso comercial. Se te cancelam por uso nao declarado, isso pode ficar no seu historico e fazer com que sua proxima apolice custe entre 40% e 60% mais. E melhor declarar o uso comercial e ter a cobertura certa desde o inicio.',
+    },
+    {
+      q: 'Posso segurar varios veiculos em uma unica apolice?',
+      a: 'Sim. As apolices de frota cobrem 2 ou mais veiculos comerciais e incluem motoristas adicionais e funcionarios. Geralmente custam menos por veiculo que apolices individuais e simplificam a administracao do seu negocio.',
+    },
+    {
+      q: 'Qual a diferenca entre um endosso rideshare e uma apolice comercial completa?',
+      a: 'Um endosso rideshare e um complemento a sua apolice pessoal que cobre o Periodo 1 e custa entre $15 e $30 por mes adicional. E suficiente para motoristas de Uber ou Lyft de meio periodo. Uma apolice comercial completa cobre todos os periodos, todos os tipos de veiculos e todos os usos comerciais. Recomendamos qual convem de acordo com as horas que voce dirige e o tipo de trabalho.',
+    },
+  ],
+  ctaTitle: 'Nao deixe um acidente cortar sua renda',
+  ctaItalic: 'cote a cobertura certa hoje',
+  ctaSubtitle: 'Gig workers, empreiteiros e frotas. Sem compromisso.',
+  ctaButton: 'Cotar gratis',
+  theme: 'orange',
+  heroVideo: '/videos/comercial.mp4',
+  schema: {
+    description: 'Seguro de auto comercial. Uber, Lyft, DoorDash, Instacart, empreiteiros e frotas. Agente independente compara 10+ seguradoras. COI disponivel.',
+  },
+};
+
 export default function AutoComercialPage({ params }: { params: { lang: string } }) {
-  const config = params.lang === 'en' ? configEn : configEs;
+  const config = params.lang === 'en' ? configEn : params.lang === 'pt' ? configPt : configEs;
   return <InsurancePage config={config} lang={params.lang} />;
 }

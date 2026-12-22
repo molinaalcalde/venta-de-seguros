@@ -15,18 +15,33 @@ interface Props {
 
 function formatDate(dateStr: string, lang: Lang): string {
   const date = new Date(dateStr + 'T12:00:00');
-  return date.toLocaleDateString(lang === 'en' ? 'en-US' : 'es-US', {
+  const locale = lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-BR' : 'es-US';
+  return date.toLocaleDateString(locale, {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
   });
 }
 
+const T: Record<string, Record<string, string>> = {
+  all: { es: 'Todos', en: 'All', pt: 'Todos' },
+  search: { es: 'Buscar artículos...', en: 'Search articles...', pt: 'Buscar artigos...' },
+  noResults: { es: 'No se encontraron artículos.', en: 'No articles found.', pt: 'Nenhum artigo encontrado.' },
+  clear: { es: 'Limpiar filtros', en: 'Clear filters', pt: 'Limpar filtros' },
+  freeGuide: { es: 'Guia gratuita 2025', en: 'Free guide 2025', pt: 'Guia gratuito 2025' },
+  guideTitle: { es: 'La guia de comparacion de seguros que ahorra a las familias hasta $1,200/ano', en: 'The insurance comparison guide that saves families up to $1,200/year', pt: 'O guia de comparacao de seguros que economiza ate $1.200/ano para familias' },
+  guideSubtitle: { es: 'Lo que tu agente actual probablemente no te ha dicho.', en: 'What your current agent probably hasn\'t told you.', pt: 'O que seu agente atual provavelmente nao te contou.' },
+  compare: { es: 'Compara 10+ aseguradoras lado a lado', en: 'Compare 10+ insurers side by side', pt: 'Compare 10+ seguradoras lado a lado' },
+  checklist: { es: 'Checklist: 7 preguntas antes de cambiar', en: 'Checklist: 7 questions before switching', pt: 'Checklist: 7 perguntas antes de trocar' },
+  examples: { es: 'Ejemplos reales de ahorro por estado', en: 'Real savings examples by state', pt: 'Exemplos reais de economia por estado' },
+  getCta: { es: 'Obtener comparacion gratis', en: 'Get free comparison', pt: 'Obter comparacao gratis' },
+  read: { es: 'Leer', en: 'Read', pt: 'Ler' },
+};
+const t = (lang: string, key: string) => T[key]?.[lang] ?? T[key]?.es ?? key;
+
 export default function BlogFilters({ lang, posts, allPostsCount, categories, categoryColors }: Props) {
   const [active, setActive] = useState<string>('all');
   const [search, setSearch] = useState('');
-  const isEn = lang === 'en';
-
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {};
     for (const p of posts) {
@@ -58,7 +73,7 @@ export default function BlogFilters({ lang, posts, allPostsCount, categories, ca
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
-            {isEn ? 'All' : 'Todos'}
+            {t(lang, 'all')}
             <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center ${
               active === 'all' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-500'
             }`}>
@@ -94,7 +109,7 @@ export default function BlogFilters({ lang, posts, allPostsCount, categories, ca
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input
             type="text"
-            placeholder={isEn ? 'Search articles...' : 'Buscar artículos...'}
+            placeholder={t(lang, 'search')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-100 focus:border-navy-200 transition-all"
@@ -109,13 +124,13 @@ export default function BlogFilters({ lang, posts, allPostsCount, categories, ca
             <Search className="w-6 h-6 text-slate-400" />
           </div>
           <p className="text-slate-500 text-sm">
-            {isEn ? 'No articles found.' : 'No se encontraron artículos.'}
+            {t(lang, 'noResults')}
           </p>
           <button
             onClick={() => { setActive('all'); setSearch(''); }}
             className="mt-3 text-xs font-semibold text-navy-500 hover:text-navy-800 transition-colors"
           >
-            {isEn ? 'Clear filters' : 'Limpiar filtros'}
+            {t(lang, 'clear')}
           </button>
         </div>
       ) : (
@@ -132,43 +147,39 @@ export default function BlogFilters({ lang, posts, allPostsCount, categories, ca
                 >
                   <div>
                     <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-navy-300">
-                      {isEn ? 'Free guide 2025' : 'Guia gratuita 2025'}
+                      {t(lang, 'freeGuide')}
                     </span>
                     <div className="mt-3 mb-2">
                       <Shield className="w-8 h-8 text-navy-300 mb-3" />
                     </div>
                     <p className="text-white text-lg font-light tracking-tight leading-snug mb-2">
-                      {isEn
-                        ? 'The insurance comparison guide that saves families up to $1,200/year'
-                        : 'La guia de comparacion de seguros que ahorra a las familias hasta $1,200/ano'}
+                      {t(lang, 'guideTitle')}
                     </p>
                     <p className="text-slate-400 text-xs mb-5 leading-relaxed italic">
-                      {isEn
-                        ? 'What your current agent probably hasn\'t told you.'
-                        : 'Lo que tu agente actual probablemente no te ha dicho.'}
+                      {t(lang, 'guideSubtitle')}
                     </p>
                     <ul className="space-y-2 mb-6">
                       <li className="text-xs text-slate-300 flex items-start gap-2">
                         <span className="mt-1 w-1 h-1 rounded-full bg-navy-300 shrink-0" />
-                        {isEn ? 'Compare 10+ insurers side by side' : 'Compara 10+ aseguradoras lado a lado'}
+                        {t(lang, 'compare')}
                       </li>
                       <li className="text-xs text-slate-300 flex items-start gap-2">
                         <span className="mt-1 w-1 h-1 rounded-full bg-navy-300 shrink-0" />
-                        {isEn ? 'Checklist: 7 questions before switching' : 'Checklist: 7 preguntas antes de cambiar'}
+                        {t(lang, 'checklist')}
                       </li>
                       <li className="text-xs text-slate-300 flex items-start gap-2">
                         <span className="mt-1 w-1 h-1 rounded-full bg-navy-300 shrink-0" />
-                        {isEn ? 'Real savings examples by state' : 'Ejemplos reales de ahorro por estado'}
+                        {t(lang, 'examples')}
                       </li>
                     </ul>
                   </div>
                   <div>
                     <a
-                      href={isEn ? '/en#cotizador' : '/es#cotizador'}
+                      href={`/${lang}#cotizador`}
                       className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-white text-slate-900 text-xs font-semibold hover:bg-navy-50 transition-all active:scale-95"
                     >
                       <Mail className="w-3.5 h-3.5" />
-                      {isEn ? 'Get free comparison' : 'Obtener comparacion gratis'}
+                      {t(lang, 'getCta')}
                     </a>
                   </div>
                 </div>
@@ -235,7 +246,7 @@ export default function BlogFilters({ lang, posts, allPostsCount, categories, ca
                       href={`/${lang}/blog/${post.slug}`}
                       className="text-xs font-semibold text-slate-900 inline-flex items-center gap-1.5 hover:gap-3 transition-all duration-200"
                     >
-                      {isEn ? 'Read' : 'Leer'}
+                      {t(lang, 'read')}
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </Link>
                   </div>
