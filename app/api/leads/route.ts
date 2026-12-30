@@ -61,6 +61,7 @@ export async function POST(request: NextRequest) {
     }
 
     /* Notificar por email (await para que no se corte en serverless) */
+    const det = detalles && typeof detalles === 'object' ? detalles : {};
     const leadInfo = {
       nombre: nombre.trim(),
       email: email?.trim(),
@@ -71,6 +72,11 @@ export async function POST(request: NextRequest) {
       estado_us: estado_us || null,
       lead_score: typeof lead_score === 'number' ? lead_score : null,
       lang: body.lang || 'es',
+      mejor_hora: det.mejor_hora || null,
+      fuente: det.fuente || null,
+      tiene_docs: Array.isArray(det.archivos) && det.archivos.length > 0,
+      num_docs: Array.isArray(det.archivos) ? det.archivos.length : 0,
+      tiene_datos_extra: !!(det.vin || det.fecha_nacimiento || det.direccion || det.direccion_propiedad || det.direccion_negocio),
     };
     try {
       await Promise.all([

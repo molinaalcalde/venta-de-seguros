@@ -19,6 +19,11 @@ interface LeadData {
   estado_us?: string | null;
   lead_score?: number | null;
   lang?: string;
+  mejor_hora?: string | null;
+  fuente?: string | null;
+  tiene_docs?: boolean;
+  num_docs?: number;
+  tiene_datos_extra?: boolean;
 }
 
 /* ── Notificacion interna (a Maria Fernanda) ────────────────────────── */
@@ -69,9 +74,25 @@ export async function notifyNewLead(lead: LeadData) {
                 <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; color: #111827; font-size: 14px; font-weight: 500;">${lead.tipo_seguro || 'General'}</td>
               </tr>
               <tr>
-                <td style="padding: 10px 0; color: #6b7280; font-size: 13px;">Ubicacion</td>
-                <td style="padding: 10px 0; color: #111827; font-size: 14px;">${ubicacion}</td>
+                <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; color: #6b7280; font-size: 13px;">Ubicacion</td>
+                <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; color: #111827; font-size: 14px;">${ubicacion}</td>
               </tr>
+              ${lead.mejor_hora ? `<tr>
+                <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; color: #6b7280; font-size: 13px;">Mejor hora</td>
+                <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; color: #111827; font-size: 14px;">${lead.mejor_hora}</td>
+              </tr>` : ''}
+              ${lead.fuente ? `<tr>
+                <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; color: #6b7280; font-size: 13px;">Fuente</td>
+                <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; color: #111827; font-size: 14px;">${lead.fuente}</td>
+              </tr>` : ''}
+              ${lead.tiene_docs ? `<tr>
+                <td style="padding: 10px 0; color: #6b7280; font-size: 13px;">Documentos</td>
+                <td style="padding: 10px 0; color: #059669; font-size: 14px; font-weight: 600;">📎 ${lead.num_docs} archivo(s) adjunto(s)</td>
+              </tr>` : ''}
+              ${lead.tiene_datos_extra ? `<tr>
+                <td style="padding: 10px 0; color: #6b7280; font-size: 13px;">Datos extra</td>
+                <td style="padding: 10px 0; color: #059669; font-size: 14px; font-weight: 500;">✓ Cliente proporcionó datos adicionales</td>
+              </tr>` : ''}
             </table>
           </div>
 

@@ -736,11 +736,16 @@ export default function QuoteModal({ open, onClose, initialType }: QuoteModalPro
     finally { setZipLoading(false); }
   }
 
+  const [uploadErr, setUploadErr] = useState('');
+
   /* File handling */
   function handleFileSelect(e: React.ChangeEvent<HTMLInputElement>) {
     const files = Array.from(e.target.files ?? []);
     const maxSize = 5 * 1024 * 1024; // 5MB
+    const rejected = files.filter(f => f.size > maxSize);
     const valid = files.filter(f => f.size <= maxSize);
+    if (rejected.length > 0) setUploadErr(`${rejected.length} archivo(s) superan 5 MB y no se agregaron.`);
+    else setUploadErr('');
     setUploadedFiles(prev => [...prev, ...valid].slice(0, 4));
     if (fileInputRef.current) fileInputRef.current.value = '';
   }
@@ -755,6 +760,7 @@ export default function QuoteModal({ open, onClose, initialType }: QuoteModalPro
     try {
       // Upload files if any
       let archivos: { path: string; originalName: string }[] = [];
+      let uploadFailed = 0;
       if (uploadedFiles.length > 0) {
         setUploadingFiles(true);
         for (const file of uploadedFiles) {
@@ -765,10 +771,13 @@ export default function QuoteModal({ open, onClose, initialType }: QuoteModalPro
             if (uploadRes.ok) {
               const uploadData = await uploadRes.json();
               archivos.push({ path: uploadData.path, originalName: uploadData.originalName });
-            }
-          } catch { /* skip failed uploads silently */ }
+            } else { uploadFailed++; }
+          } catch { uploadFailed++; }
         }
         setUploadingFiles(false);
+        if (uploadFailed > 0 && archivos.length === 0) {
+          setSubmitErr('No se pudieron subir los documentos. Tu solicitud se enviará sin ellos.');
+        }
       }
 
       const res = await fetch('/api/leads', {
@@ -1165,39 +1174,52 @@ export default function QuoteModal({ open, onClose, initialType }: QuoteModalPro
               {optionalChoice === 'upload' && (
                 <>
                   <h2 className="text-xl font-bold text-slate-800 mb-1">Sube tus documentos</h2>
-                  <p className="text-slate-500 text-sm mb-5">Licencia de conducir, registro/título (con VIN), o póliza actual. Máximo 4 archivos, 5MB cada uno.</p>
+                  <p className="text-slate-500 text-sm mb-4">Puedes tomar foto desde tu celular o subir un archivo. Máx. 4 archivos, 5 MB c/u.</p>
 
-                  <input ref={fileInputRef} type="file" accept="image/*,application/pdf" multiple onChange={handleFileSelect} className="hidden" />
+                  {/* What to upload guide */}
+                  <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 mb-5">
+                    <p className="text-xs font-semibold text-blue-800 mb-2">¿Qué puedo subir?</p>
+                    <ul className="space-y-1.5 text-xs text-blue-700">
+                      <li className="flex items-start gap-2"><span className="shrink-0">📄</span> Licencia de conducir (frente y reverso)</li>
+                      <li className="flex items-start gap-2"><span className="shrink-0">🚗</span> Registro o título del vehículo (donde aparece el VIN)</li>
+                      <li className="flex items-start gap-2"><span className="shrink-0">📋</span> Declaración de tu póliza actual (si tienes)</li>
+                    </ul>
+                  </div>
+
+                  <input ref={fileInputRef} type="file" accept="image/*,application/pdf" multiple capture="environment" onChange={handleFileSelect} className="hidden" />
 
                   {uploadedFiles.length < 4 && (
                     <button type="button" onClick={() => fileInputRef.current?.click()}
-                      className="w-full border-2 border-dashed border-slate-300 rounded-2xl p-8 text-center hover:border-slate-400 hover:bg-slate-50 transition-all mb-4">
-                      <UploadSimple weight="duotone" className="w-8 h-8 text-slate-400 mx-auto mb-2" />
-                      <p className="text-sm font-medium text-slate-600">Toca para seleccionar archivo</p>
-                      <p className="text-xs text-slate-400 mt-1">Fotos (JPG, PNG) o PDF</p>
+                      className="w-full border-2 border-dashed border-slate-300 rounded-2xl p-8 text-center hover:border-slate-400 hover:bg-slate-50 transition-all mb-4 active:scale-[0.98]">
+                      <Camera weight="duotone" className="w-8 h-8 text-slate-400 mx-auto mb-2" />
+                      <p className="text-sm font-medium text-slate-600">Tomar foto o seleccionar archivo</p>
+                      <p className="text-xs text-slate-400 mt-1">JPG, PNG o PDF</p>
+                      <p className="text-xs text-slate-400">{uploadedFiles.length}/4 archivos</p>
                     </button>
                   )}
 
                   {uploadedFiles.length > 0 && (
                     <div className="space-y-2 mb-4">
                       {uploadedFiles.map((f, i) => (
-                        <div key={i} className="flex items-center gap-3 px-4 py-3 bg-slate-50 rounded-xl">
-                          <FileText weight="duotone" className="w-5 h-5 text-slate-500 shrink-0" />
+                        <div key={i} className="flex items-center gap-3 px-4 py-3 bg-emerald-50 border border-emerald-200 rounded-xl">
+                          <FileText weight="duotone" className="w-5 h-5 text-emerald-600 shrink-0" />
                           <div className="flex-1 min-w-0">
                             <p className="text-sm text-slate-700 truncate">{f.name}</p>
                             <p className="text-xs text-slate-400">{(f.size / 1024).toFixed(0)} KB</p>
                           </div>
-                          <button type="button" onClick={() => removeFile(i)} className="w-8 h-8 rounded-full bg-slate-200 hover:bg-red-100 flex items-center justify-center transition-colors">
-                            <Trash weight="bold" className="w-3.5 h-3.5 text-slate-500 hover:text-red-500" />
+                          <button type="button" onClick={() => removeFile(i)} className="w-8 h-8 rounded-full bg-white border border-slate-200 hover:bg-red-50 hover:border-red-200 flex items-center justify-center transition-colors">
+                            <Trash weight="bold" className="w-3.5 h-3.5 text-slate-400 hover:text-red-500" />
                           </button>
                         </div>
                       ))}
                     </div>
                   )}
 
+                  {uploadErr && <p className="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mb-3">{uploadErr}</p>}
+
                   <div className="p-3 bg-slate-50 rounded-xl">
                     <p className="text-xs text-slate-500 leading-relaxed">
-                      <strong>Privacidad:</strong> Tus documentos solo los ve María Fernanda. No se comparten ni se venden. Nunca pedimos Seguro Social ni datos bancarios.
+                      <strong>Tu información es privada.</strong> Solo la ve María Fernanda en su panel. No se comparte ni se vende. Nunca pedimos Seguro Social ni datos bancarios.
                     </p>
                   </div>
                   {submitErr && <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 mt-3">{submitErr}</p>}
