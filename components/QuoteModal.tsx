@@ -11,63 +11,85 @@ import {
   Dog, Cat, User, UsersThree, FirstAidKit, Storefront, Briefcase,
   House, ShieldCheck, Broom, Leaf, ForkKnife, CookingPot,
   TruckTrailer, Crane, FireTruck, Jeep,
-  Handshake,
+  Handshake, Key, Drop, HardHat,
+  Camera, PencilSimple, FileText, UploadSimple, Phone, Clock,
+  WhatsappLogo, Trash,
 } from '@phosphor-icons/react';
 import type { Icon as PhIcon } from '@phosphor-icons/react';
 
 /* ─── Types ─────────────────────────────────────────────────────────────── */
 export type InsType =
   | 'Auto' | 'AutoComercial' | 'Mascotas' | 'Vida'
-  | 'Salud' | 'Comercial' | 'Umbrella' | 'Dental' | 'Paquete';
-
-export type QuotePath = 'asesor' | 'instantanea';
+  | 'Salud' | 'Comercial' | 'Umbrella' | 'Dental' | 'Paquete'
+  | 'Hogar' | 'Renters' | 'Inundacion' | 'GeneralLiability' | 'WorkersComp' | 'Medicare';
 
 export const TIPO_LABEL: Record<InsType, string> = {
-  Auto:          'Seguro de Auto',
-  AutoComercial: 'Auto Comercial',
-  Mascotas:      'Seguro de Mascotas',
-  Vida:          'Seguro de Vida',
-  Salud:         'Seguro de Salud',
-  Comercial:     'Seguro Comercial',
-  Umbrella:      'Protección Extra',
-  Dental:        'Seguro Dental',
-  Paquete:       'Paquete Casa + Auto',
+  Auto:             'Seguro de Auto',
+  AutoComercial:    'Auto Comercial',
+  Mascotas:         'Seguro de Mascotas',
+  Vida:             'Seguro de Vida',
+  Salud:            'Seguro de Salud',
+  Comercial:        'Seguro Comercial',
+  Umbrella:         'Protección Extra',
+  Dental:           'Dental y Visión',
+  Paquete:          'Paquete Casa + Auto',
+  Hogar:            'Seguro de Hogar',
+  Renters:          'Seguro de Renters',
+  Inundacion:       'Seguro de Inundación',
+  GeneralLiability: 'General Liability',
+  WorkersComp:      'Workers Compensation',
+  Medicare:         'Medicare',
 };
 
 interface QuoteData {
   tipo_seguro: InsType | '';
-  quote_path: QuotePath | '';
   zip_code: string;
   estado_us: string;
   ciudad: string;
   detalles: Record<string, string>;
   timeline: string;
   tiene_seguro: string;
+  fecha_vencimiento: string;
   nombre: string;
   email: string;
   telefono: string;
+  mejor_hora: string;
+  fuente: string;
+  tcpa_consent: boolean;
 }
 
 /* ─── Config ─────────────────────────────────────────────────────────────── */
 type PhosphorIcon = ComponentType<{ weight?: 'thin'|'light'|'regular'|'bold'|'fill'|'duotone'; className?: string; size?: number }>;
 
 const INSURANCE_OPTIONS: {
-  id: InsType; label: string; sublabel: string; price: string;
+  id: InsType; label: string; sublabel: string;
   icon: PhosphorIcon; iconBg: string; iconColor: string; selBg: string; selText: string;
+  highlight?: boolean;
 }[] = [
-  { id: 'Auto',          label: 'Auto Personal',    sublabel: 'Para tu vehículo',           price: 'Desde $89/mes',  icon: Car as PhosphorIcon,         iconBg: 'bg-blue-100',    iconColor: 'text-blue-600',    selBg: 'bg-blue-600',    selText: 'text-white' },
-  { id: 'AutoComercial', label: 'Auto Comercial',   sublabel: 'Vans · camiones · flotas',   price: 'Desde $110/mes', icon: Truck as PhosphorIcon,       iconBg: 'bg-orange-100',  iconColor: 'text-orange-600',  selBg: 'bg-orange-500',  selText: 'text-white' },
-  { id: 'Mascotas',      label: 'Mascotas',         sublabel: 'VetDirect™',                 price: 'Desde $29/mes',  icon: PawPrint as PhosphorIcon,    iconBg: 'bg-amber-100',   iconColor: 'text-amber-600',   selBg: 'bg-amber-500',   selText: 'text-white' },
-  { id: 'Vida',          label: 'Seguro de Vida',   sublabel: 'Protege a tu familia',       price: 'Desde $45/mes',  icon: Heart as PhosphorIcon,       iconBg: 'bg-rose-100',    iconColor: 'text-rose-600',    selBg: 'bg-rose-500',    selText: 'text-white' },
-  { id: 'Salud',         label: 'Seguro de Salud',  sublabel: 'Individual o familiar',      price: 'Desde $199/mes', icon: Stethoscope as PhosphorIcon, iconBg: 'bg-emerald-100', iconColor: 'text-emerald-600', selBg: 'bg-emerald-600', selText: 'text-white' },
-  { id: 'Dental',        label: 'Seguro Dental',    sublabel: 'Sonríe sin preocuparte',     price: 'Desde $19/mes',  icon: Tooth as PhosphorIcon,       iconBg: 'bg-cyan-100',    iconColor: 'text-cyan-600',    selBg: 'bg-cyan-600',    selText: 'text-white' },
-  { id: 'Paquete',       label: 'Casa + Auto',      sublabel: 'Paquete: ahorra hasta 25%', price: 'Bundle',         icon: Package as PhosphorIcon,     iconBg: 'bg-violet-100',  iconColor: 'text-violet-600',  selBg: 'bg-violet-600',  selText: 'text-white' },
-  { id: 'Comercial',     label: 'Seguro Comercial', sublabel: 'Protege tu negocio',         price: 'Desde $120/mes', icon: Buildings as PhosphorIcon,   iconBg: 'bg-purple-100',  iconColor: 'text-purple-600',  selBg: 'bg-purple-600',  selText: 'text-white' },
-  { id: 'Umbrella',      label: 'Protección Extra', sublabel: 'Cobertura adicional',        price: 'Desde $19/mes',  icon: Umbrella as PhosphorIcon,    iconBg: 'bg-slate-100',   iconColor: 'text-slate-600',   selBg: 'bg-slate-700',   selText: 'text-white' },
+  { id: 'Auto',             label: 'Auto Personal',      sublabel: 'Para tu vehículo',           icon: Car as PhosphorIcon,         iconBg: 'bg-blue-100',    iconColor: 'text-blue-600',    selBg: 'bg-blue-600',    selText: 'text-white' },
+  { id: 'AutoComercial',    label: 'Auto Comercial',     sublabel: 'Vans, camiones, flotas',     icon: Truck as PhosphorIcon,       iconBg: 'bg-orange-100',  iconColor: 'text-orange-600',  selBg: 'bg-orange-500',  selText: 'text-white', highlight: true },
+  { id: 'Hogar',            label: 'Hogar',              sublabel: 'Tu casa protegida',          icon: House as PhosphorIcon,       iconBg: 'bg-teal-100',    iconColor: 'text-teal-600',    selBg: 'bg-teal-600',    selText: 'text-white' },
+  { id: 'Renters',          label: 'Renters',            sublabel: 'Tu apartamento',             icon: Key as PhosphorIcon,         iconBg: 'bg-indigo-100',  iconColor: 'text-indigo-600',  selBg: 'bg-indigo-600',  selText: 'text-white' },
+  { id: 'Paquete',          label: 'Casa + Auto',        sublabel: 'Paquete con descuento',      icon: Package as PhosphorIcon,     iconBg: 'bg-violet-100',  iconColor: 'text-violet-600',  selBg: 'bg-violet-600',  selText: 'text-white' },
+  { id: 'Inundacion',       label: 'Inundación',         sublabel: 'Zona de riesgo',             icon: Drop as PhosphorIcon,        iconBg: 'bg-sky-100',     iconColor: 'text-sky-600',     selBg: 'bg-sky-600',     selText: 'text-white' },
+  { id: 'Comercial',        label: 'Negocios',           sublabel: 'Protege tu negocio',         icon: Buildings as PhosphorIcon,   iconBg: 'bg-purple-100',  iconColor: 'text-purple-600',  selBg: 'bg-purple-600',  selText: 'text-white', highlight: true },
+  { id: 'GeneralLiability', label: 'General Liability',  sublabel: 'Responsabilidad civil',      icon: Handshake as PhosphorIcon,   iconBg: 'bg-fuchsia-100', iconColor: 'text-fuchsia-600', selBg: 'bg-fuchsia-600', selText: 'text-white' },
+  { id: 'WorkersComp',      label: 'Workers Comp',       sublabel: 'Para tus empleados',         icon: HardHat as PhosphorIcon,     iconBg: 'bg-yellow-100',  iconColor: 'text-yellow-600',  selBg: 'bg-yellow-600',  selText: 'text-white' },
+  { id: 'Vida',             label: 'Seguro de Vida',     sublabel: 'Tranquilidad a futuro',      icon: Heart as PhosphorIcon,       iconBg: 'bg-rose-100',    iconColor: 'text-rose-600',    selBg: 'bg-rose-500',    selText: 'text-white' },
+  { id: 'Salud',            label: 'Seguro de Salud',    sublabel: 'Individual o familiar',      icon: Stethoscope as PhosphorIcon, iconBg: 'bg-emerald-100', iconColor: 'text-emerald-600', selBg: 'bg-emerald-600', selText: 'text-white' },
+  { id: 'Medicare',         label: 'Medicare',           sublabel: '65+ años',                   icon: FirstAidKit as PhosphorIcon,  iconBg: 'bg-red-100',     iconColor: 'text-red-500',     selBg: 'bg-red-500',     selText: 'text-white' },
+  { id: 'Dental',           label: 'Dental / Visión',    sublabel: 'Cuidado preventivo',         icon: Tooth as PhosphorIcon,       iconBg: 'bg-cyan-100',    iconColor: 'text-cyan-600',    selBg: 'bg-cyan-600',    selText: 'text-white' },
+  { id: 'Mascotas',         label: 'Mascotas',           sublabel: 'Tu compañero peludo',        icon: PawPrint as PhosphorIcon,    iconBg: 'bg-amber-100',   iconColor: 'text-amber-600',   selBg: 'bg-amber-500',   selText: 'text-white' },
+  { id: 'Umbrella',         label: 'Protección Extra',   sublabel: 'Cobertura adicional',        icon: Umbrella as PhosphorIcon,    iconBg: 'bg-slate-100',   iconColor: 'text-slate-600',   selBg: 'bg-slate-700',   selText: 'text-white' },
 ];
 
+/* ─── Adaptive Questions ────────────────────────────────────────────────── */
 type OptItem = { label: string; icon?: PhIcon };
-type AdaptiveConfig = { q1: string; opts1: OptItem[]; key1: string; q2: string; opts2: OptItem[]; key2: string };
+type AdaptiveConfig = {
+  q1: string; opts1: OptItem[]; key1: string;
+  q2: string; opts2: OptItem[]; key2: string;
+  q3?: string; opts3?: OptItem[]; key3?: string;
+};
 
 const ADAPTIVE: Record<InsType, AdaptiveConfig> = {
   Auto: {
@@ -79,12 +101,17 @@ const ADAPTIVE: Record<InsType, AdaptiveConfig> = {
       { label: 'Eléctrico / EV', icon: Lightning },
       { label: 'Motocicleta', icon: Motorcycle },
     ],
-    q2: '¿Cuántos años llevas sin accidentes?', key2: 'anios_sin_accidente',
+    q2: '¿Cuántos vehículos quieres asegurar?', key2: 'num_vehiculos',
     opts2: [
-      { label: 'Menos de 1 año' },
-      { label: '1 a 3 años' },
-      { label: '3 a 5 años' },
-      { label: 'Más de 5 años', icon: ShieldCheck },
+      { label: '1 vehículo' },
+      { label: '2 vehículos' },
+      { label: '3 o más vehículos' },
+    ],
+    q3: '¿Cuántos conductores en la póliza?', key3: 'num_conductores',
+    opts3: [
+      { label: '1 conductor' },
+      { label: '2 conductores' },
+      { label: '3 o más conductores' },
     ],
   },
   AutoComercial: {
@@ -110,6 +137,12 @@ const ADAPTIVE: Record<InsType, AdaptiveConfig> = {
       { label: 'Food / Catering', icon: ForkKnife },
       { label: 'Transporte de personas', icon: Bus },
       { label: 'Limpieza / Servicios', icon: Broom },
+    ],
+    q3: '¿Cuántos vehículos comerciales?', key3: 'num_vehiculos_comerciales',
+    opts3: [
+      { label: '1 vehículo' },
+      { label: '2 a 5 vehículos' },
+      { label: '6 o más vehículos' },
     ],
   },
   Mascotas: {
@@ -220,7 +253,7 @@ const ADAPTIVE: Record<InsType, AdaptiveConfig> = {
       { label: 'Casa propia', icon: House },
       { label: 'Condominio / Condo', icon: Buildings },
       { label: 'Townhouse', icon: House },
-      { label: 'Casa en renta (renters)', icon: House },
+      { label: 'Casa en renta (renters)', icon: Key },
     ],
     q2: '¿Cuántos vehículos quieres asegurar?', key2: 'num_vehiculos_paquete',
     opts2: [
@@ -229,58 +262,162 @@ const ADAPTIVE: Record<InsType, AdaptiveConfig> = {
       { label: '3 o más vehículos' },
     ],
   },
+  Hogar: {
+    q1: '¿Qué tipo de propiedad es?', key1: 'tipo_propiedad_hogar',
+    opts1: [
+      { label: 'Casa unifamiliar', icon: House },
+      { label: 'Condo / Townhouse', icon: Buildings },
+      { label: 'Casa móvil / Manufactured', icon: House },
+      { label: 'Multi-familia (2-4 unidades)', icon: Buildings },
+    ],
+    q2: '¿La propiedad es tuya o la estás comprando?', key2: 'propiedad_estado',
+    opts2: [
+      { label: 'Sí, es mía' },
+      { label: 'La estoy comprando' },
+      { label: 'Otra situación' },
+    ],
+  },
+  Renters: {
+    q1: '¿Qué tipo de vivienda rentas?', key1: 'vivienda_tipo',
+    opts1: [
+      { label: 'Apartamento', icon: Buildings },
+      { label: 'Casa', icon: House },
+      { label: 'Habitación', icon: Key },
+      { label: 'Studio / Efficiency', icon: House },
+    ],
+    q2: '¿Tienes pertenencias de alto valor?', key2: 'alto_valor',
+    opts2: [
+      { label: 'Sí (electrónicos, joyas, instrumentos)' },
+      { label: 'No, solo lo básico' },
+    ],
+  },
+  Inundacion: {
+    q1: '¿Qué tipo de propiedad necesita cobertura?', key1: 'propiedad_inundacion',
+    opts1: [
+      { label: 'Casa', icon: House },
+      { label: 'Condominio', icon: Buildings },
+      { label: 'Negocio', icon: Storefront },
+      { label: 'Otra', icon: House },
+    ],
+    q2: '¿Tu propiedad está en zona de inundación?', key2: 'zona_inundacion',
+    opts2: [
+      { label: 'Sí, zona designada de riesgo' },
+      { label: 'No estoy seguro/a' },
+      { label: 'No, pero quiero protección' },
+    ],
+  },
+  GeneralLiability: {
+    q1: '¿Qué tipo de negocio tienes?', key1: 'negocio_tipo_gl',
+    opts1: [
+      { label: 'Restaurante / Food', icon: ForkKnife },
+      { label: 'Construcción / Trades', icon: Hammer },
+      { label: 'Retail / Tienda', icon: Storefront },
+      { label: 'Servicios profesionales', icon: Briefcase },
+      { label: 'Otro', icon: Package },
+    ],
+    q2: '¿Ingresos anuales estimados del negocio?', key2: 'ingresos_anuales',
+    opts2: [
+      { label: 'Menos de $100,000' },
+      { label: '$100,000 a $500,000' },
+      { label: '$500,000 a $1 millón' },
+      { label: 'Más de $1 millón' },
+    ],
+  },
+  WorkersComp: {
+    q1: '¿En qué industria opera tu negocio?', key1: 'industria_wc',
+    opts1: [
+      { label: 'Construcción', icon: Hammer },
+      { label: 'Restaurante / Food', icon: ForkKnife },
+      { label: 'Retail / Tienda', icon: Storefront },
+      { label: 'Limpieza / Mantenimiento', icon: Broom },
+      { label: 'Servicios / Oficina', icon: Briefcase },
+      { label: 'Otro', icon: Package },
+    ],
+    q2: '¿Cuántos empleados necesitan cobertura?', key2: 'empleados_wc',
+    opts2: [
+      { label: '1 a 5 empleados' },
+      { label: '6 a 15 empleados' },
+      { label: '16 a 50 empleados' },
+      { label: 'Más de 50 empleados' },
+    ],
+  },
+  Medicare: {
+    q1: '¿Ya tienes Medicare Parte A y B?', key1: 'medicare_partes',
+    opts1: [
+      { label: 'Sí, tengo ambas', icon: ShieldCheck },
+      { label: 'Solo tengo Parte A' },
+      { label: 'Todavía no tengo Medicare' },
+      { label: 'No estoy seguro/a' },
+    ],
+    q2: '¿Qué te interesa más?', key2: 'medicare_interes',
+    opts2: [
+      { label: 'Plan Suplemento (Medigap)' },
+      { label: 'Medicare Advantage' },
+      { label: 'Plan de medicamentos (Part D)' },
+      { label: 'No sé, oriéntame', icon: Headset },
+    ],
+  },
 };
 
+/* ─── Optional Step Fields (for "write details" option) ─────────────────── */
 type ExtraField =
-  | { type: 'vin';     key: string; label: string; required: boolean }
-  | { type: 'date';    key: string; label: string; required: boolean }
-  | { type: 'chips';   key: string; label: string; options: string[]; required: boolean }
-  | { type: 'address'; key: string; label: string; required: boolean };
+  | { type: 'vin';     key: string; label: string }
+  | { type: 'date';    key: string; label: string }
+  | { type: 'chips';   key: string; label: string; options: string[] }
+  | { type: 'address'; key: string; label: string };
 
-const PATH_B_FIELDS: Partial<Record<InsType, ExtraField[]>> = {
-  Mascotas: [
-    { type: 'chips', key: 'mascota_edad', label: '¿Cuántos años tiene tu mascota?', required: true,
-      options: ['Cachorro (menos de 1 año)', 'Joven (1–5 años)', 'Adulto (5–10 años)', 'Senior (más de 10 años)'] },
-  ],
+const OPTIONAL_FIELDS: Partial<Record<InsType, ExtraField[]>> = {
   Auto: [
-    { type: 'vin',     key: 'vin',             label: 'Número VIN del vehículo',              required: true },
-    { type: 'date',    key: 'fecha_nacimiento', label: 'Tu fecha de nacimiento',               required: true },
-    { type: 'chips',   key: 'estado_civil',     label: 'Estado civil', required: true,
-      options: ['Soltero/a', 'Casado/a', 'Divorciado/a', 'Viudo/a', 'Unión libre'] },
-    { type: 'address', key: 'direccion',        label: 'Dirección donde resides (para tarifa)', required: true },
+    { type: 'vin',     key: 'vin',             label: 'Número VIN del vehículo' },
+    { type: 'date',    key: 'fecha_nacimiento', label: 'Tu fecha de nacimiento' },
+    { type: 'address', key: 'direccion',        label: 'Dirección donde resides (para tarifa)' },
   ],
   AutoComercial: [
-    { type: 'vin',     key: 'vin',               label: 'VIN del vehículo principal',          required: true },
-    { type: 'date',    key: 'fecha_nacimiento',   label: 'Fecha de nacimiento del conductor principal', required: true },
-    { type: 'address', key: 'direccion_negocio',  label: 'Dirección del negocio',              required: true },
+    { type: 'vin',     key: 'vin',              label: 'VIN del vehículo principal' },
+    { type: 'date',    key: 'fecha_nacimiento', label: 'Fecha de nacimiento del conductor principal' },
+    { type: 'address', key: 'direccion_negocio', label: 'Dirección del negocio' },
+  ],
+  Mascotas: [
+    { type: 'chips', key: 'mascota_edad', label: '¿Cuántos años tiene tu mascota?',
+      options: ['Cachorro (menos de 1 año)', 'Joven (1 a 5 años)', 'Adulto (5 a 10 años)', 'Senior (más de 10 años)'] },
   ],
   Vida: [
-    { type: 'date',  key: 'fecha_nacimiento', label: 'Tu fecha de nacimiento',               required: true },
-    { type: 'chips', key: 'estado_civil',     label: 'Estado civil', required: true,
-      options: ['Soltero/a', 'Casado/a', 'Divorciado/a', 'Viudo/a', 'Unión libre'] },
-    { type: 'chips', key: 'fumador',          label: '¿Eres fumador actualmente?', required: true,
+    { type: 'date',  key: 'fecha_nacimiento', label: 'Tu fecha de nacimiento' },
+    { type: 'chips', key: 'fumador',          label: '¿Eres fumador actualmente?',
       options: ['No fumo', 'Dejé de fumar', 'Fumo ocasionalmente', 'Fumo diario'] },
   ],
   Salud: [
-    { type: 'date',  key: 'fecha_nacimiento', label: 'Tu fecha de nacimiento',               required: true },
-    { type: 'chips', key: 'estado_civil',     label: 'Estado civil', required: true,
-      options: ['Soltero/a', 'Casado/a', 'Divorciado/a', 'Viudo/a', 'Unión libre'] },
-  ],
-  Dental: [
-    { type: 'chips', key: 'dental_miembros', label: '¿Cuántas personas se cubrirán?', required: true,
-      options: ['Solo yo (1)', 'Yo + pareja (2)', 'Familia pequeña (3–4)', 'Familia grande (5+)'] },
-    { type: 'chips', key: 'tiene_dentista',  label: '¿Tienes dentista de cabecera?', required: true,
-      options: ['Sí, tengo uno en mente', 'No, necesito que me recomienden'] },
+    { type: 'date',  key: 'fecha_nacimiento', label: 'Tu fecha de nacimiento' },
   ],
   Paquete: [
-    { type: 'address', key: 'direccion_propiedad', label: 'Dirección de la propiedad',        required: true },
-    { type: 'vin',     key: 'vin',                 label: 'VIN del vehículo (opcional)',       required: false },
-    { type: 'date',    key: 'fecha_nacimiento',    label: 'Tu fecha de nacimiento',            required: true },
-    { type: 'chips',   key: 'estado_civil',        label: 'Estado civil', required: true,
-      options: ['Soltero/a', 'Casado/a', 'Divorciado/a', 'Viudo/a', 'Unión libre'] },
+    { type: 'address', key: 'direccion_propiedad', label: 'Dirección de la propiedad' },
+    { type: 'vin',     key: 'vin',                 label: 'VIN del vehículo' },
+    { type: 'date',    key: 'fecha_nacimiento',    label: 'Tu fecha de nacimiento' },
+  ],
+  Hogar: [
+    { type: 'address', key: 'direccion_propiedad', label: 'Dirección de la propiedad' },
+  ],
+  Renters: [
+    { type: 'address', key: 'direccion_rental',    label: 'Dirección de tu vivienda rentada' },
+  ],
+  Inundacion: [
+    { type: 'address', key: 'direccion_propiedad', label: 'Dirección de la propiedad' },
+  ],
+  Comercial: [
+    { type: 'address', key: 'direccion_negocio',   label: 'Dirección del negocio' },
+  ],
+  GeneralLiability: [
+    { type: 'address', key: 'direccion_negocio',   label: 'Dirección del negocio' },
+  ],
+  WorkersComp: [
+    { type: 'address', key: 'direccion_negocio',   label: 'Dirección del negocio' },
+  ],
+  Medicare: [
+    { type: 'date',  key: 'fecha_nacimiento', label: 'Tu fecha de nacimiento' },
   ],
 };
 
+/* ─── Static Options ────────────────────────────────────────────────────── */
 const TIMELINE: { label: string; value: string; score: number; icon?: PhIcon }[] = [
   { label: 'Hoy mismo',       value: 'Hoy mismo',       score: 3, icon: Lightning },
   { label: 'Esta semana',     value: 'Esta semana',     score: 2, icon: Calendar },
@@ -294,13 +431,23 @@ const TIENE_SEGURO: { label: string; value: string; score: number; icon?: PhIcon
   { label: 'Tuve pero ya venció',           value: 'Venció', score: 0 },
 ];
 
+const MEJOR_HORA: { label: string; value: string; icon?: PhIcon }[] = [
+  { label: 'Mañana (9am–12pm)',  value: 'Mañana' },
+  { label: 'Tarde (12pm–5pm)',   value: 'Tarde' },
+  { label: 'Noche (5pm–9pm)',    value: 'Noche' },
+  { label: 'Cualquier hora',     value: 'Cualquier hora', icon: Clock },
+];
+
+const FUENTES = ['Google', 'Instagram', 'Facebook', 'Referido/a', 'Otro'];
+
 const INITIAL: QuoteData = {
-  tipo_seguro: '', quote_path: '',
-  zip_code: '', estado_us: '', ciudad: '',
-  detalles: {}, timeline: '', tiene_seguro: '',
+  tipo_seguro: '', zip_code: '', estado_us: '', ciudad: '',
+  detalles: {}, timeline: '', tiene_seguro: '', fecha_vencimiento: '',
   nombre: '', email: '', telefono: '',
+  mejor_hora: '', fuente: '', tcpa_consent: false,
 };
 
+/* ─── Helpers ───────────────────────────────────────────────────────────── */
 const VIN_REGEX = /^[A-HJ-NPR-Z0-9]{17}$/i;
 const ADDRESS_REGEX = /\d+.*[a-zA-Z]{2,}/;
 
@@ -319,17 +466,16 @@ function isValidDate(dateStr: string): boolean {
   return age !== null && age >= 16 && age <= 120;
 }
 
-/* ─── Helpers ─────────────────────────────────────────────────────────────── */
 function calcScore(d: QuoteData): number {
   let s = 0;
   s += TIMELINE.find(t => t.value === d.timeline)?.score ?? 0;
   s += TIENE_SEGURO.find(t => t.value === d.tiene_seguro)?.score ?? 0;
-  if (['Vida', 'Salud', 'Comercial', 'Paquete'].includes(d.tipo_seguro)) s += 2; else s += 1;
+  if (['Vida', 'Salud', 'Comercial', 'Paquete', 'GeneralLiability', 'WorkersComp'].includes(d.tipo_seguro)) s += 2; else s += 1;
   if (d.telefono.replace(/\D/g, '').length >= 10) s += 2;
-  if (d.quote_path === 'instantanea') s += 3;
   if (d.detalles.vin && VIN_REGEX.test(d.detalles.vin)) s += 2;
-  if (d.detalles.direccion || d.detalles.direccion_propiedad) s += 1;
+  if (d.detalles.direccion || d.detalles.direccion_propiedad || d.detalles.direccion_negocio) s += 1;
   if (d.tipo_seguro === 'Paquete') s += 2;
+  if (d.fecha_vencimiento) s += 1;
   const sit = d.detalles.situacion_familiar ?? '';
   if (sit.includes('hijos') || sit.includes('padres')) s += 1;
   return Math.max(0, s);
@@ -360,23 +506,35 @@ async function searchMapbox(query: string): Promise<string[]> {
   } catch { return []; }
 }
 
+function buildWhatsAppMsg(d: QuoteData): string {
+  const lines = [
+    `Hola María Fernanda, soy ${d.nombre.trim()}.`,
+    '',
+    `Solicité cotización de ${d.tipo_seguro ? TIPO_LABEL[d.tipo_seguro as InsType] : 'seguro'}.`,
+  ];
+  if (d.ciudad && d.estado_us) lines.push(`Ubicación: ${d.ciudad}, ${d.estado_us}`);
+  if (d.timeline) lines.push(`Necesito cobertura: ${d.timeline}`);
+  if (d.telefono) lines.push(`Mi teléfono: ${d.telefono}`);
+  if (d.email) lines.push(`Mi email: ${d.email}`);
+  if (d.mejor_hora) lines.push(`Mejor hora para contactarme: ${d.mejor_hora}`);
+  return lines.join('\n');
+}
+
 /* ─── Sub-components ─────────────────────────────────────────────────────── */
-function ProgressDots({ total, current }: { total: number; current: number }) {
+function ProgressBar({ total, current }: { total: number; current: number }) {
+  const pct = Math.round(((current + 1) / total) * 100);
   return (
-    <div className="flex items-center gap-1.5">
-      {Array.from({ length: total }).map((_, i) => (
-        <div key={i} className={`rounded-full transition-all duration-300 ${
-          i < current ? 'w-2 h-2 bg-slate-800' :
-          i === current ? 'w-5 h-2 bg-slate-800' : 'w-2 h-2 bg-slate-300'
-        }`} />
-      ))}
+    <div className="flex items-center gap-3 flex-1">
+      <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+        <div className="h-full bg-slate-800 rounded-full transition-all duration-500 ease-out" style={{ width: `${pct}%` }} />
+      </div>
+      <span className="text-xs text-slate-400 font-medium tabular-nums">{current + 1}/{total}</span>
     </div>
   );
 }
 
 function Chip({ label, selected, onClick, icon: Icon }: {
-  label: string; selected: boolean; onClick: () => void;
-  icon?: PhIcon;
+  label: string; selected: boolean; onClick: () => void; icon?: PhIcon;
 }) {
   return (
     <button
@@ -500,6 +658,8 @@ export interface QuoteModalProps {
 export default function QuoteModal({ open, onClose, initialType }: QuoteModalProps) {
   const pathname = usePathname();
   const pageLang = pathname?.startsWith('/en') ? 'en' : 'es';
+
+  /* State */
   const [step, setStep]         = useState(0);
   const [data, setData]         = useState<QuoteData>(INITIAL);
   const [visible, setVisible]   = useState(true);
@@ -512,11 +672,20 @@ export default function QuoteModal({ open, onClose, initialType }: QuoteModalPro
   const [showErrors, setShowErrors] = useState(false);
   const [shaking, setShaking]       = useState(false);
 
+  // Step 5 optional sub-state
+  const [optionalChoice, setOptionalChoice] = useState<'upload' | 'manual' | null>(null);
+  const [uploadedFiles, setUploadedFiles]   = useState<File[]>([]);
+  const [uploadingFiles, setUploadingFiles] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const TOTAL_STEPS = 6; // 0-5
+
   useEffect(() => {
     if (open) {
       setStep(0); setData({ ...INITIAL, tipo_seguro: initialType ?? '' });
       setVisible(true); setSuccess(false); setSubmitErr(''); setZipMsg(''); setVinDecoded('');
       setShowErrors(false); setShaking(false);
+      setOptionalChoice(null); setUploadedFiles([]);
     }
   }, [open, initialType]);
 
@@ -532,29 +701,26 @@ export default function QuoteModal({ open, onClose, initialType }: QuoteModalPro
     fn(); setVisible(true);
   }
 
-  const totalSteps = data.quote_path === 'instantanea' ? 7 : 6;
-  function visualStep(s: number) { return data.quote_path === 'asesor' && s >= 5 ? s - 1 : s; }
-
+  /* Navigation */
   const next = () => {
     if (!canNext) {
       setShowErrors(true);
       setShaking(true);
       setTimeout(() => setShaking(false), 500);
-      // Scroll to first invalid field
       const firstErr = document.querySelector('[data-field-error="true"]');
       if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
     setShowErrors(false);
-    fade(() => {
-      if (step === 3 && data.quote_path === 'asesor') setStep(5);
-      else setStep(s => s + 1);
-    });
+    fade(() => setStep(s => s + 1));
   };
-  const back = () => fade(() => {
-    if (step === 5 && data.quote_path === 'asesor') setStep(3);
-    else setStep(s => s - 1);
-  });
+  const back = () => {
+    if (step === 5 && optionalChoice !== null) {
+      setOptionalChoice(null);
+      return;
+    }
+    fade(() => setStep(s => s - 1));
+  };
 
   function set<K extends keyof QuoteData>(k: K, v: QuoteData[K]) { setData(d => ({ ...d, [k]: v })); }
   function setDetail(k: string, v: string) { setData(d => ({ ...d, detalles: { ...d.detalles, [k]: v } })); }
@@ -570,9 +736,41 @@ export default function QuoteModal({ open, onClose, initialType }: QuoteModalPro
     finally { setZipLoading(false); }
   }
 
+  /* File handling */
+  function handleFileSelect(e: React.ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(e.target.files ?? []);
+    const maxSize = 5 * 1024 * 1024; // 5MB
+    const valid = files.filter(f => f.size <= maxSize);
+    setUploadedFiles(prev => [...prev, ...valid].slice(0, 4));
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  }
+
+  function removeFile(index: number) {
+    setUploadedFiles(prev => prev.filter((_, i) => i !== index));
+  }
+
+  /* Submit */
   async function submit() {
     setSubmitting(true); setSubmitErr('');
     try {
+      // Upload files if any
+      let archivos: { path: string; originalName: string }[] = [];
+      if (uploadedFiles.length > 0) {
+        setUploadingFiles(true);
+        for (const file of uploadedFiles) {
+          try {
+            const fd = new FormData();
+            fd.append('file', file);
+            const uploadRes = await fetch('/api/upload', { method: 'POST', body: fd });
+            if (uploadRes.ok) {
+              const uploadData = await uploadRes.json();
+              archivos.push({ path: uploadData.path, originalName: uploadData.originalName });
+            }
+          } catch { /* skip failed uploads silently */ }
+        }
+        setUploadingFiles(false);
+      }
+
       const res = await fetch('/api/leads', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -581,10 +779,17 @@ export default function QuoteModal({ open, onClose, initialType }: QuoteModalPro
           zip_code: data.zip_code, estado_us: data.estado_us, ciudad: data.ciudad,
           timeline: data.timeline, tiene_seguro: data.tiene_seguro,
           lead_score: calcScore(data),
-          detalles: { ...data.detalles, quote_path: data.quote_path, vin_decoded: vinDecoded },
+          detalles: {
+            ...data.detalles,
+            vin_decoded: vinDecoded,
+            mejor_hora: data.mejor_hora || undefined,
+            fuente: data.fuente || undefined,
+            fecha_vencimiento: data.fecha_vencimiento || undefined,
+            archivos: archivos.length > 0 ? archivos : undefined,
+          },
           nivel_proteccion: '',
           lang: pageLang,
-          tcpa_consent: true,
+          tcpa_consent: data.tcpa_consent,
           consent_timestamp: new Date().toISOString(),
           tcpa_text: 'Al enviar, consientes que Maria Fernanda Insurance Consulting te contacte al teléfono y correo proporcionados, incluyendo mensajes de texto y llamadas, para fines relacionados con seguros. El consentimiento no es condición de compra.',
         }),
@@ -593,7 +798,6 @@ export default function QuoteModal({ open, onClose, initialType }: QuoteModalPro
       pushGTMEvent({
         event: 'quote_submitted',
         insurance_type: data.tipo_seguro,
-        quote_path: data.quote_path,
         estado_us: data.estado_us || 'unknown',
         timeline: data.timeline,
         lead_score: calcScore(data),
@@ -601,49 +805,35 @@ export default function QuoteModal({ open, onClose, initialType }: QuoteModalPro
       });
       await fade(() => setSuccess(true));
     } catch { setSubmitErr('Error de conexión. Intenta de nuevo.'); }
-    finally { setSubmitting(false); }
+    finally { setSubmitting(false); setUploadingFiles(false); }
   }
 
+  /* Derived */
   const aq = data.tipo_seguro ? ADAPTIVE[data.tipo_seguro as InsType] : null;
-  const pathBFields: ExtraField[] = data.tipo_seguro ? (PATH_B_FIELDS[data.tipo_seguro as InsType] ?? []) : [];
-  const isInstantanea = data.quote_path === 'instantanea';
+  const optFields: ExtraField[] = data.tipo_seguro ? (OPTIONAL_FIELDS[data.tipo_seguro as InsType] ?? []) : [];
 
   const canNext = (() => {
     if (step === 0) return !!data.tipo_seguro;
-    if (step === 1) return !!data.quote_path;
-    if (step === 2) return data.zip_code.length === 5;
-    if (step === 3) return !!aq && !!data.detalles[aq.key1] && !!data.detalles[aq.key2];
-    if (step === 4) return pathBFields.filter(f => f.required).every(f => {
-      const v = data.detalles[f.key] ?? '';
-      if (f.type === 'vin') return VIN_REGEX.test(v) || !f.required;
-      if (f.type === 'date') return isValidDate(v);
-      if (f.type === 'address') return v.length >= 10 && ADDRESS_REGEX.test(v);
-      return v.length > 0;
-    });
-    if (step === 5) return !!data.timeline && !!data.tiene_seguro;
-    if (step === 6) return !!data.nombre.trim() && !!data.email.trim() && data.telefono.replace(/\D/g, '').length >= 10;
-    return false;
+    if (step === 1) return data.zip_code.length === 5;
+    if (step === 2) {
+      if (!aq) return false;
+      const has1 = !!data.detalles[aq.key1];
+      const has2 = !!data.detalles[aq.key2];
+      const has3 = aq.key3 ? !!data.detalles[aq.key3] : true;
+      return has1 && has2 && has3;
+    }
+    if (step === 3) return !!data.timeline && !!data.tiene_seguro;
+    if (step === 4) {
+      return !!data.nombre.trim() && !!data.email.trim()
+        && data.telefono.replace(/\D/g, '').length >= 10
+        && !!data.mejor_hora && !!data.fuente && data.tcpa_consent;
+    }
+    return true; // step 5 is optional
   })();
 
-  // Field-level error helpers for step 4
-  const step4Errors: Record<string, string> = {};
-  if (showErrors && step === 4) {
-    pathBFields.filter(f => f.required).forEach(f => {
-      const v = data.detalles[f.key] ?? '';
-      if (f.type === 'vin' && !VIN_REGEX.test(v))
-        step4Errors[f.key] = `El VIN debe tener 17 caracteres (tienes ${v.length})`;
-      else if (f.type === 'date' && !isValidDate(v))
-        step4Errors[f.key] = !v ? 'Selecciona tu fecha de nacimiento' : 'Ingresa una fecha de nacimiento válida';
-      else if (f.type === 'chips' && !v)
-        step4Errors[f.key] = 'Selecciona una opción';
-      else if (f.type === 'address' && (!v || v.length < 10 || !ADDRESS_REGEX.test(v)))
-        step4Errors[f.key] = 'Ingresa una dirección válida (ej. 123 Main St, Miami, FL)';
-      else if (!v)
-        step4Errors[f.key] = 'Este campo es necesario';
-    });
-  }
-
   if (!open) return null;
+
+  const waLink = `https://wa.me/19082280973?text=${encodeURIComponent(buildWhatsAppMsg(data))}`;
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
@@ -651,16 +841,16 @@ export default function QuoteModal({ open, onClose, initialType }: QuoteModalPro
       <div className="relative bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[93vh] flex flex-col">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 shrink-0">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 shrink-0 gap-3">
+          <div className="flex items-center gap-3 flex-1 min-w-0">
             {step > 0 && !success && (
               <button onClick={back} className="w-10 h-10 min-w-[44px] min-h-[44px] rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors">
                 <CaretLeft weight="bold" className="w-4 h-4" />
               </button>
             )}
-            {!success && <ProgressDots total={totalSteps} current={visualStep(step)} />}
+            {!success && <ProgressBar total={TOTAL_STEPS} current={step} />}
           </div>
-          <button onClick={onClose} className="w-10 h-10 min-w-[44px] min-h-[44px] rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors">
+          <button onClick={onClose} className="w-10 h-10 min-w-[44px] min-h-[44px] rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors shrink-0">
             <X weight="bold" className="w-4 h-4" />
           </button>
         </div>
@@ -669,29 +859,40 @@ export default function QuoteModal({ open, onClose, initialType }: QuoteModalPro
         <div className="flex-1 overflow-y-auto px-6 py-6 transition-all duration-200"
           style={{ opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(10px)' }}>
 
-          {/* Success */}
+          {/* ───── Success ───── */}
           {success && (
             <div className="text-center py-4">
               <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5 bg-emerald-100">
                 <Check weight="bold" className="w-8 h-8 text-emerald-600" />
               </div>
               <h2 className="text-2xl font-bold text-slate-800 mb-2">
-                {`¡Recibimos tu solicitud, ${data.nombre.split(' ')[0]}!`}
+                {`¡Listo, ${data.nombre.split(' ')[0]}!`}
               </h2>
+              <p className="text-2xl font-bold text-slate-800 mb-2">Ya recibí tu solicitud.</p>
               <p className="text-slate-500 text-sm mb-6 leading-relaxed">
-                Un asesor bilingüe te contactará pronto con opciones personalizadas de <strong>{data.tipo_seguro ? TIPO_LABEL[data.tipo_seguro as InsType] : 'seguro'}</strong>.
+                Te contactaré pronto con opciones personalizadas de <strong>{data.tipo_seguro ? TIPO_LABEL[data.tipo_seguro as InsType] : 'seguro'}</strong>
+                {data.estado_us ? ` en ${data.estado_us}` : ''}.
               </p>
               <div className="bg-slate-50 rounded-2xl p-4 text-left text-xs text-slate-500 mb-6 space-y-1.5">
-                <p className="font-semibold text-slate-700 text-sm mb-2">¿Qué sigue?</p>
-                <p>✅ Revisamos tu perfil y opciones en {data.estado_us || 'tu estado'}</p>
-                <p>✅ Te presentamos 2–3 opciones sin presión</p>
-                <p>✅ Tú decides cuándo y si contratar</p>
+                <p className="font-semibold text-slate-700 text-sm mb-2">Próximos pasos:</p>
+                <p>1. Reviso tu perfil y busco las mejores opciones</p>
+                <p>2. Te presento 2 a 3 opciones sin presión</p>
+                <p>3. Tú decides cuándo y si contratar</p>
               </div>
-              <button onClick={onClose} className="w-full py-3.5 bg-slate-800 text-white text-sm font-semibold rounded-2xl hover:bg-slate-700 transition-colors">Cerrar</button>
+
+              {/* WhatsApp button */}
+              <a href={waLink} target="_blank" rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-2xl transition-colors mb-3">
+                <WhatsappLogo weight="fill" className="w-5 h-5" />
+                Escribirme por WhatsApp
+              </a>
+              <button onClick={onClose} className="w-full py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-2xl transition-colors">
+                Cerrar
+              </button>
             </div>
           )}
 
-          {/* Step 0 — Tipo */}
+          {/* ───── Step 0: Insurance Type ───── */}
           {!success && step === 0 && (
             <>
               <h2 className="text-xl font-bold text-slate-800 mb-1">¿Qué quieres proteger?</h2>
@@ -701,16 +902,16 @@ export default function QuoteModal({ open, onClose, initialType }: QuoteModalPro
                   const Icon = opt.icon; const sel = data.tipo_seguro === opt.id;
                   return (
                     <button key={opt.id} type="button" onClick={() => { set('tipo_seguro', opt.id); setShowErrors(false); }}
-                      className={`flex flex-col items-center gap-2.5 p-3.5 rounded-2xl border-2 text-center transition-all duration-200 ${
+                      className={`relative flex flex-col items-center gap-2 p-3 rounded-2xl border-2 text-center transition-all duration-200 ${
                         sel ? `${opt.selBg} border-transparent shadow-md scale-[1.03]` : showErrors && !data.tipo_seguro ? 'border-amber-300 bg-amber-50/50 hover:border-amber-400' : 'border-slate-100 bg-white hover:border-slate-200 hover:shadow-sm'
                       }`}>
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${sel ? 'bg-white/20' : opt.iconBg}`}>
+                      {opt.highlight && !sel && (
+                        <span className="absolute -top-1.5 -right-1.5 w-3 h-3 bg-orange-400 rounded-full border-2 border-white" />
+                      )}
+                      <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${sel ? 'bg-white/20' : opt.iconBg}`}>
                         <Icon weight="duotone" className={`w-5 h-5 ${sel ? 'text-white' : opt.iconColor}`} />
                       </div>
-                      <div>
-                        <p className={`text-[11px] font-semibold leading-tight ${sel ? 'text-white' : 'text-slate-800'}`}>{opt.label}</p>
-                        <p className={`text-[11px] mt-0.5 leading-tight ${sel ? 'text-white/70' : 'text-slate-400'}`}>{opt.sublabel}</p>
-                      </div>
+                      <p className={`text-[11px] font-semibold leading-tight ${sel ? 'text-white' : 'text-slate-800'}`}>{opt.label}</p>
                     </button>
                   );
                 })}
@@ -719,70 +920,16 @@ export default function QuoteModal({ open, onClose, initialType }: QuoteModalPro
             </>
           )}
 
-          {/* Step 1 — Ruta */}
+          {/* ───── Step 1: ZIP ───── */}
           {!success && step === 1 && (
             <>
-              <h2 className="text-xl font-bold text-slate-800 mb-1">¿Cómo prefieres continuar?</h2>
-              <p className="text-slate-500 text-sm mb-6">Ambas opciones son gratuitas y sin compromiso.</p>
-              <div className="space-y-3" data-field-error={showErrors && !data.quote_path ? 'true' : undefined}>
-                {([
-                  {
-                    value: 'asesor' as QuotePath,
-                    Icon: Headset,
-                    iconBg: 'bg-slate-100',
-                    iconColor: 'text-slate-600',
-                    title: 'Hablar con un asesor',
-                    desc: 'Un especialista bilingüe te llama en 15 minutos con tu cotización personalizada. Sin formularios largos.',
-                    badge: 'Llamada en 15 min · Opción más rápida',
-                    selBg: 'border-slate-800 bg-slate-800',
-                    badgeSel: 'bg-white/20 text-white',
-                    badgeDef: 'bg-slate-100 text-slate-600',
-                  },
-                  {
-                    value: 'instantanea' as QuotePath,
-                    Icon: EnvelopeSimple,
-                    iconBg: 'bg-violet-100',
-                    iconColor: 'text-violet-600',
-                    title: 'Cotización directa por email',
-                    desc: 'Calculamos tu precio real y lo enviamos a tu correo en minutos. Sin llamadas. Sin presión. A tu ritmo.',
-                    badge: 'En tu correo en 5 min · Sin llamadas',
-                    selBg: 'border-violet-600 bg-violet-600',
-                    badgeSel: 'bg-white/20 text-white',
-                    badgeDef: 'bg-violet-50 text-violet-600',
-                  },
-                ] as const).map(opt => {
-                  const sel = data.quote_path === opt.value;
-                  return (
-                    <button key={opt.value} type="button" onClick={() => { set('quote_path', opt.value); setShowErrors(false); }}
-                      className={`w-full text-left p-5 rounded-2xl border-2 transition-all ${sel ? `${opt.selBg} text-white shadow-md` : showErrors && !data.quote_path ? 'border-amber-300 bg-amber-50/50 hover:border-amber-400' : 'border-slate-200 bg-white hover:border-slate-300'}`}>
-                      <div className="flex items-start gap-4">
-                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${sel ? 'bg-white/20' : opt.iconBg}`}>
-                          <opt.Icon weight="duotone" className={`w-5 h-5 ${sel ? 'text-white' : opt.iconColor}`} />
-                        </div>
-                        <div>
-                          <p className={`font-semibold text-sm ${sel ? 'text-white' : 'text-slate-800'}`}>{opt.title}</p>
-                          <p className={`text-xs mt-1 leading-relaxed ${sel ? 'text-white/75' : 'text-slate-500'}`}>{opt.desc}</p>
-                          <span className={`inline-block mt-2 text-[10px] font-semibold px-2 py-0.5 rounded-full ${sel ? opt.badgeSel : opt.badgeDef}`}>{opt.badge}</span>
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-              {showErrors && !data.quote_path && <p className="text-xs text-amber-600 mt-2 px-1">Elige cómo prefieres recibir tu cotización</p>}
-            </>
-          )}
-
-          {/* Step 2 — ZIP */}
-          {!success && step === 2 && (
-            <>
               <h2 className="text-xl font-bold text-slate-800 mb-1">¿Cuál es tu código postal?</h2>
-              <p className="text-slate-500 text-sm mb-5">El precio varía por estado. No pedimos dirección exacta.</p>
+              <p className="text-slate-500 text-sm mb-5">Atendemos New Jersey y Pennsylvania. El precio varía por zona.</p>
               <div className="relative mb-3" data-field-error={showErrors && data.zip_code.length !== 5 ? 'true' : undefined}>
                 <MapPin weight="duotone" className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 {zipLoading && <CircleNotch weight="bold" className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 animate-spin" />}
                 <input type="text" inputMode="numeric" maxLength={5} autoComplete="postal-code"
-                  placeholder="ej. 90210" value={data.zip_code}
+                  placeholder="ej. 07001" value={data.zip_code}
                   onChange={e => {
                     const v = e.target.value.replace(/\D/g, '').slice(0, 5);
                     set('zip_code', v); setData(d => ({ ...d, estado_us: '', ciudad: '' })); setZipMsg('');
@@ -798,134 +945,311 @@ export default function QuoteModal({ open, onClose, initialType }: QuoteModalPro
               {zipMsg && (
                 <div className={`text-sm px-3 py-2 rounded-xl mb-3 ${zipMsg.startsWith('✓') ? 'text-emerald-700 bg-emerald-50 border border-emerald-200' : 'text-amber-700 bg-amber-50 border border-amber-200'}`}>{zipMsg}</div>
               )}
-              <p className="text-xs text-slate-400">🔒 Tu ubicación es privada. Solo la usamos para encontrar tarifas disponibles en tu área.</p>
+              <p className="text-xs text-slate-400">Tu ubicación es privada. Solo la usamos para encontrar tarifas disponibles en tu área.</p>
             </>
           )}
 
-          {/* Step 3 — Adaptive */}
-          {!success && step === 3 && aq && (
+          {/* ───── Step 2: Adaptive Questions ───── */}
+          {!success && step === 2 && aq && (
             <>
               <h2 className="text-xl font-bold text-slate-800 mb-5">Cuéntame un poco más</h2>
+
               <p className="text-sm font-semibold text-slate-700 mb-2.5">{aq.q1}</p>
               <div className="space-y-2 mb-1" data-field-error={showErrors && !data.detalles[aq.key1] ? 'true' : undefined}>
                 {aq.opts1.map(o => <Chip key={o.label} label={o.label} icon={o.icon} selected={data.detalles[aq.key1] === o.label} onClick={() => { setDetail(aq.key1, o.label); setShowErrors(false); }} />)}
               </div>
               {showErrors && !data.detalles[aq.key1] && <p className="text-xs text-amber-600 mb-4 px-1">Selecciona una opción</p>}
               {(!showErrors || data.detalles[aq.key1]) && <div className="mb-6" />}
+
               <p className="text-sm font-semibold text-slate-700 mb-2.5">{aq.q2}</p>
               <div className="space-y-2" data-field-error={showErrors && !data.detalles[aq.key2] ? 'true' : undefined}>
                 {aq.opts2.map(o => <Chip key={o.label} label={o.label} icon={o.icon} selected={data.detalles[aq.key2] === o.label} onClick={() => { setDetail(aq.key2, o.label); setShowErrors(false); }} />)}
               </div>
               {showErrors && !data.detalles[aq.key2] && <p className="text-xs text-amber-600 mt-1 px-1">Selecciona una opción</p>}
-            </>
-          )}
 
-          {/* Step 4 — Path B extra (solo ruta instantánea) */}
-          {!success && step === 4 && (
-            <>
-              <h2 className="text-xl font-bold text-slate-800 mb-1">Detalles para tu cotización</h2>
-              <p className="text-slate-500 text-sm mb-6">Esta información nos permite calcular tu precio real.</p>
-              <div className="space-y-6">
-                {pathBFields.map(field => {
-                  const errMsg = step4Errors[field.key];
-                  return (
-                  <div key={field.key} data-field-error={errMsg ? 'true' : undefined}>
-                    <label className="block text-sm font-semibold text-slate-700 mb-2.5">
-                      {field.label}
-                      {!field.required && <span className="text-slate-400 font-normal ml-1">(opcional)</span>}
-                    </label>
-                    {field.type === 'vin' && <VinField value={data.detalles[field.key] ?? ''} decoded={vinDecoded} onChange={v => { setDetail(field.key, v); if (showErrors) setShowErrors(false); }} onDecoded={setVinDecoded} error={errMsg} />}
-                    {field.type === 'date' && (() => {
-                      const dateVal = data.detalles[field.key] ?? '';
-                      const age = dateVal ? calcAge(dateVal) : null;
-                      const valid = dateVal ? isValidDate(dateVal) : false;
-                      return (
-                      <div>
-                        <div className="relative">
-                          <Calendar weight="duotone" className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
-                          <input type="date" value={dateVal}
-                            onChange={e => { setDetail(field.key, e.target.value); if (showErrors) setShowErrors(false); }}
-                            max={new Date(new Date().setFullYear(new Date().getFullYear() - 16)).toISOString().split('T')[0]}
-                            min="1920-01-01"
-                            className={`w-full pl-11 py-3.5 border-2 rounded-2xl text-sm focus:outline-none focus:border-slate-700 transition-colors ${
-                              errMsg ? 'border-amber-400 bg-amber-50/50' : valid ? 'border-emerald-400 bg-emerald-50' : 'border-slate-200'
-                            }`}
-                          />
-                        </div>
-                        {valid && age !== null && <p className="text-xs text-emerald-600 mt-1 px-1 font-medium">✓ {age} años</p>}
-                      </div>
-                      );
-                    })()}
-                    {field.type === 'chips' && (
-                      <div className="space-y-2">{field.options.map(o => <Chip key={o} label={o} selected={data.detalles[field.key] === o} onClick={() => { setDetail(field.key, o); if (showErrors) setShowErrors(false); }} />)}</div>
-                    )}
-                    {field.type === 'address' && <AddressField value={data.detalles[field.key] ?? ''} onChange={v => { setDetail(field.key, v); if (showErrors) setShowErrors(false); }} error={errMsg} />}
-                    {errMsg && <p className="text-xs text-amber-600 mt-1 px-1">{errMsg}</p>}
+              {/* Optional Q3 */}
+              {aq.q3 && aq.opts3 && aq.key3 && (
+                <>
+                  {(!showErrors || data.detalles[aq.key2]) && <div className="mb-6" />}
+                  <p className="text-sm font-semibold text-slate-700 mb-2.5">{aq.q3}</p>
+                  <div className="space-y-2" data-field-error={showErrors && !data.detalles[aq.key3] ? 'true' : undefined}>
+                    {aq.opts3.map(o => <Chip key={o.label} label={o.label} icon={o.icon} selected={data.detalles[aq.key3!] === o.label} onClick={() => { setDetail(aq.key3!, o.label); setShowErrors(false); }} />)}
                   </div>
-                  );
-                })}
-                {pathBFields.length === 0 && (
-                  <p className="text-sm text-slate-500 text-center py-4">✓ Tenemos todo lo que necesitamos para tu cotización.</p>
-                )}
-              </div>
+                  {showErrors && !data.detalles[aq.key3] && <p className="text-xs text-amber-600 mt-1 px-1">Selecciona una opción</p>}
+                </>
+              )}
             </>
           )}
 
-          {/* Step 5 — Intent */}
-          {!success && step === 5 && (
+          {/* ───── Step 3: Intent ───── */}
+          {!success && step === 3 && (
             <>
-              <h2 className="text-xl font-bold text-slate-800 mb-5">Una última pregunta…</h2>
+              <h2 className="text-xl font-bold text-slate-800 mb-5">Sobre tu cobertura</h2>
+
               <p className="text-sm font-semibold text-slate-700 mb-2.5">¿Cuándo necesitas la cobertura?</p>
               <div className="space-y-2 mb-1" data-field-error={showErrors && !data.timeline ? 'true' : undefined}>
                 {TIMELINE.map(o => <Chip key={o.value} label={o.label} icon={o.icon} selected={data.timeline === o.value} onClick={() => { set('timeline', o.value); setShowErrors(false); }} />)}
               </div>
               {showErrors && !data.timeline && <p className="text-xs text-amber-600 mb-4 px-1">Selecciona cuándo necesitas la cobertura</p>}
               {(!showErrors || data.timeline) && <div className="mb-6" />}
+
               <p className="text-sm font-semibold text-slate-700 mb-2.5">¿Tienes seguro actualmente?</p>
               <div className="space-y-2" data-field-error={showErrors && !data.tiene_seguro ? 'true' : undefined}>
                 {TIENE_SEGURO.map(o => <Chip key={o.value} label={o.label} icon={o.icon} selected={data.tiene_seguro === o.value} onClick={() => { set('tiene_seguro', o.value); setShowErrors(false); }} />)}
               </div>
               {showErrors && !data.tiene_seguro && <p className="text-xs text-amber-600 mt-1 px-1">Selecciona una opción</p>}
+
+              {/* Conditional: policy expiration date */}
+              {data.tiene_seguro === 'Sí' && (
+                <div className="mt-6">
+                  <p className="text-sm font-semibold text-slate-700 mb-2.5">¿Cuándo vence tu póliza actual?</p>
+                  <div className="relative">
+                    <Calendar weight="duotone" className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                    <input type="date" value={data.fecha_vencimiento}
+                      onChange={e => set('fecha_vencimiento', e.target.value)}
+                      min={new Date().toISOString().split('T')[0]}
+                      className="w-full pl-11 py-3.5 border-2 rounded-2xl text-sm focus:outline-none focus:border-slate-700 transition-colors border-slate-200"
+                    />
+                  </div>
+                  <p className="text-xs text-slate-400 mt-1 px-1">Opcional. Nos ayuda a preparar tu cotización a tiempo.</p>
+                </div>
+              )}
             </>
           )}
 
-          {/* Step 6 — Contact */}
-          {!success && step === 6 && (
+          {/* ───── Step 4: Contact ───── */}
+          {!success && step === 4 && (
             <>
-              <h2 className="text-xl font-bold text-slate-800 mb-1">
-                {isInstantanea ? '¿A dónde enviamos tu cotización?' : '¿Cómo te contactamos?'}
-              </h2>
-              <p className="text-slate-500 text-sm mb-5">
-                {isInstantanea ? 'Te enviamos tu estimado de precio en minutos, sin spam.' : 'Un asesor bilingüe te llama en 15 minutos con tu cotización.'}
-              </p>
-              <div className="space-y-3 mb-4">
+              <h2 className="text-xl font-bold text-slate-800 mb-1">¿Cómo te contactamos?</h2>
+              <p className="text-slate-500 text-sm mb-5">Te contactaré con opciones personalizadas. Sin spam.</p>
+              <div className="space-y-3 mb-5">
                 <div data-field-error={showErrors && !data.nombre.trim() ? 'true' : undefined}>
-                  <label className="block text-xs font-semibold text-slate-500 mb-1.5">Tu nombre *</label>
+                  <label className="block text-xs font-semibold text-slate-500 mb-1.5">Tu nombre completo *</label>
                   <input type="text" autoComplete="name" placeholder="Maria García" value={data.nombre} onChange={e => { set('nombre', e.target.value); if (showErrors) setShowErrors(false); }}
                     className={`w-full px-4 py-3 border-2 rounded-2xl text-sm focus:outline-none focus:border-slate-700 transition-colors ${
                       showErrors && !data.nombre.trim() ? 'border-amber-400 bg-amber-50/50' : 'border-slate-200'
                     }`} />
                   {showErrors && !data.nombre.trim() && <p className="text-xs text-amber-600 mt-1 px-1">Ingresa tu nombre</p>}
                 </div>
-                <div data-field-error={showErrors && !data.email.trim() ? 'true' : undefined}>
-                  <label className="block text-xs font-semibold text-slate-500 mb-1.5">Email *</label>
-                  <input type="email" autoComplete="email" placeholder="maria@email.com" value={data.email} onChange={e => { set('email', e.target.value); if (showErrors) setShowErrors(false); }}
-                    className={`w-full px-4 py-3 border-2 rounded-2xl text-sm focus:outline-none focus:border-slate-700 transition-colors ${
-                      showErrors && !data.email.trim() ? 'border-amber-400 bg-amber-50/50' : 'border-slate-200'
-                    }`} />
-                  {showErrors && !data.email.trim() && <p className="text-xs text-amber-600 mt-1 px-1">Ingresa tu email</p>}
-                </div>
                 <div data-field-error={showErrors && data.telefono.replace(/\D/g, '').length < 10 ? 'true' : undefined}>
                   <label className="block text-xs font-semibold text-slate-500 mb-1.5">Teléfono *</label>
-                  <input type="tel" autoComplete="tel" placeholder="(555) 555-5555" value={data.telefono} onChange={e => { set('telefono', e.target.value); if (showErrors) setShowErrors(false); }}
-                    className={`w-full px-4 py-3 border-2 rounded-2xl text-sm focus:outline-none focus:border-slate-700 transition-colors ${
-                      showErrors && data.telefono.replace(/\D/g, '').length < 10 ? 'border-amber-400 bg-amber-50/50' : 'border-slate-200'
-                    }`} />
+                  <div className="relative">
+                    <Phone weight="duotone" className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                    <input type="tel" autoComplete="tel" placeholder="(908) 555-1234" value={data.telefono} onChange={e => { set('telefono', e.target.value); if (showErrors) setShowErrors(false); }}
+                      className={`w-full pl-11 px-4 py-3 border-2 rounded-2xl text-sm focus:outline-none focus:border-slate-700 transition-colors ${
+                        showErrors && data.telefono.replace(/\D/g, '').length < 10 ? 'border-amber-400 bg-amber-50/50' : 'border-slate-200'
+                      }`} />
+                  </div>
                   {showErrors && data.telefono.replace(/\D/g, '').length < 10 && <p className="text-xs text-amber-600 mt-1 px-1">Ingresa un teléfono válido (10 dígitos)</p>}
                 </div>
+                <div data-field-error={showErrors && !data.email.trim() ? 'true' : undefined}>
+                  <label className="block text-xs font-semibold text-slate-500 mb-1.5">Email *</label>
+                  <div className="relative">
+                    <EnvelopeSimple weight="duotone" className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                    <input type="email" autoComplete="email" placeholder="maria@email.com" value={data.email} onChange={e => { set('email', e.target.value); if (showErrors) setShowErrors(false); }}
+                      className={`w-full pl-11 px-4 py-3 border-2 rounded-2xl text-sm focus:outline-none focus:border-slate-700 transition-colors ${
+                        showErrors && !data.email.trim() ? 'border-amber-400 bg-amber-50/50' : 'border-slate-200'
+                      }`} />
+                  </div>
+                  {showErrors && !data.email.trim() && <p className="text-xs text-amber-600 mt-1 px-1">Ingresa tu email</p>}
+                </div>
               </div>
-              {submitErr && <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 mb-3">{submitErr}</p>}
-              <p className="text-xs text-slate-400 leading-relaxed">🔒 Al enviar, consientes que <strong>Maria Fernanda Insurance Consulting</strong> te contacte al teléfono y correo proporcionados, incluyendo mensajes de texto y llamadas, para fines relacionados con seguros. El consentimiento no es condición de compra. By submitting, you consent to be contacted by Maria Fernanda Insurance Consulting at the phone and email provided, including automated calls and texts, for insurance purposes. Consent is not required to purchase. <a href="/es/privacidad" className="underline hover:text-slate-600">Privacidad</a> · <a href="/es/terminos" className="underline hover:text-slate-600">Términos</a></p>
+
+              {/* Mejor hora */}
+              <p className="text-sm font-semibold text-slate-700 mb-2.5">¿Mejor hora para contactarte? *</p>
+              <div className="grid grid-cols-2 gap-2 mb-1" data-field-error={showErrors && !data.mejor_hora ? 'true' : undefined}>
+                {MEJOR_HORA.map(o => (
+                  <button key={o.value} type="button" onClick={() => { set('mejor_hora', o.value); if (showErrors) setShowErrors(false); }}
+                    className={`px-3 py-2.5 rounded-xl border-2 text-xs font-medium transition-all text-center ${
+                      data.mejor_hora === o.value ? 'border-slate-800 bg-slate-800 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400'
+                    }`}>
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+              {showErrors && !data.mejor_hora && <p className="text-xs text-amber-600 mb-4 px-1">Selecciona una opción</p>}
+              {(!showErrors || data.mejor_hora) && <div className="mb-4" />}
+
+              {/* Fuente */}
+              <p className="text-sm font-semibold text-slate-700 mb-2.5">¿Cómo nos encontraste? *</p>
+              <div className="flex flex-wrap gap-2 mb-1" data-field-error={showErrors && !data.fuente ? 'true' : undefined}>
+                {FUENTES.map(f => (
+                  <button key={f} type="button" onClick={() => { set('fuente', f); if (showErrors) setShowErrors(false); }}
+                    className={`px-3.5 py-2 rounded-full border-2 text-xs font-medium transition-all ${
+                      data.fuente === f ? 'border-slate-800 bg-slate-800 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-400'
+                    }`}>
+                    {f}
+                  </button>
+                ))}
+              </div>
+              {showErrors && !data.fuente && <p className="text-xs text-amber-600 mb-4 px-1">Selecciona una opción</p>}
+              {(!showErrors || data.fuente) && <div className="mb-4" />}
+
+              {/* TCPA Checkbox */}
+              <label className="flex items-start gap-3 cursor-pointer" data-field-error={showErrors && !data.tcpa_consent ? 'true' : undefined}>
+                <input type="checkbox" checked={data.tcpa_consent}
+                  onChange={e => { set('tcpa_consent', e.target.checked); if (showErrors) setShowErrors(false); }}
+                  className={`mt-1 w-4 h-4 rounded border-2 text-slate-800 focus:ring-slate-800 transition-colors ${
+                    showErrors && !data.tcpa_consent ? 'border-amber-400' : 'border-slate-300'
+                  }`} />
+                <span className="text-xs text-slate-500 leading-relaxed">
+                  Acepto que <strong>Maria Fernanda Insurance Consulting</strong> me contacte al teléfono y correo proporcionados, incluyendo mensajes de texto y llamadas, para fines relacionados con seguros. El consentimiento no es condición de compra. <a href="/es/privacidad" className="underline hover:text-slate-700" target="_blank">Privacidad</a> · <a href="/es/terminos" className="underline hover:text-slate-700" target="_blank">Términos</a>
+                </span>
+              </label>
+              {showErrors && !data.tcpa_consent && <p className="text-xs text-amber-600 mt-1 px-1">Debes aceptar para continuar</p>}
+
+              {submitErr && <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 mt-3">{submitErr}</p>}
+            </>
+          )}
+
+          {/* ───── Step 5: Optional Extras ───── */}
+          {!success && step === 5 && (
+            <>
+              {/* Choice screen */}
+              {optionalChoice === null && (
+                <>
+                  <h2 className="text-xl font-bold text-slate-800 mb-1">¿Quieres adelantar tu cotización?</h2>
+                  <p className="text-slate-500 text-sm mb-6">Es opcional. Con documentos o datos extra puedo darte un precio más preciso.</p>
+                  <div className="space-y-3">
+                    <button type="button" onClick={() => setOptionalChoice('upload')}
+                      className="w-full text-left p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm transition-all">
+                      <div className="flex items-start gap-4">
+                        <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-blue-100">
+                          <Camera weight="duotone" className="w-5 h-5 text-blue-600" />
+                        </div>
+                        <div>
+                          <p className="font-semibold text-sm text-slate-800">Tomar foto o subir documentos</p>
+                          <p className="text-xs mt-1 text-slate-500 leading-relaxed">Licencia de conducir, registro/título con VIN, o póliza actual. Hasta 4 archivos.</p>
+                        </div>
+                      </div>
+                    </button>
+
+                    {optFields.length > 0 && (
+                      <button type="button" onClick={() => setOptionalChoice('manual')}
+                        className="w-full text-left p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm transition-all">
+                        <div className="flex items-start gap-4">
+                          <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-violet-100">
+                            <PencilSimple weight="duotone" className="w-5 h-5 text-violet-600" />
+                          </div>
+                          <div>
+                            <p className="font-semibold text-sm text-slate-800">Escribir los datos</p>
+                            <p className="text-xs mt-1 text-slate-500 leading-relaxed">Dirección completa{data.tipo_seguro && ['Auto', 'AutoComercial', 'Paquete'].includes(data.tipo_seguro) ? ', VIN y datos del vehículo' : ''} y más.</p>
+                          </div>
+                        </div>
+                      </button>
+                    )}
+
+                    <button type="button" onClick={() => submit()}
+                      className="w-full text-left p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm transition-all">
+                      <div className="flex items-start gap-4">
+                        <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-slate-100">
+                          <Check weight="bold" className="w-5 h-5 text-slate-600" />
+                        </div>
+                        <div>
+                          <p className="font-semibold text-sm text-slate-800">Omitir por ahora</p>
+                          <p className="text-xs mt-1 text-slate-500 leading-relaxed">Enviar mi solicitud con la información básica. Puedo compartir documentos después.</p>
+                        </div>
+                      </div>
+                    </button>
+                  </div>
+
+                  <div className="mt-6 p-3 bg-slate-50 rounded-xl">
+                    <p className="text-xs text-slate-500 leading-relaxed">
+                      <strong>Tu información es privada.</strong> Solo la ve María Fernanda en su panel. No se comparte ni se vende. Nunca pedimos Seguro Social ni datos bancarios.
+                    </p>
+                  </div>
+                </>
+              )}
+
+              {/* Upload sub-view */}
+              {optionalChoice === 'upload' && (
+                <>
+                  <h2 className="text-xl font-bold text-slate-800 mb-1">Sube tus documentos</h2>
+                  <p className="text-slate-500 text-sm mb-5">Licencia de conducir, registro/título (con VIN), o póliza actual. Máximo 4 archivos, 5MB cada uno.</p>
+
+                  <input ref={fileInputRef} type="file" accept="image/*,application/pdf" multiple onChange={handleFileSelect} className="hidden" />
+
+                  {uploadedFiles.length < 4 && (
+                    <button type="button" onClick={() => fileInputRef.current?.click()}
+                      className="w-full border-2 border-dashed border-slate-300 rounded-2xl p-8 text-center hover:border-slate-400 hover:bg-slate-50 transition-all mb-4">
+                      <UploadSimple weight="duotone" className="w-8 h-8 text-slate-400 mx-auto mb-2" />
+                      <p className="text-sm font-medium text-slate-600">Toca para seleccionar archivo</p>
+                      <p className="text-xs text-slate-400 mt-1">Fotos (JPG, PNG) o PDF</p>
+                    </button>
+                  )}
+
+                  {uploadedFiles.length > 0 && (
+                    <div className="space-y-2 mb-4">
+                      {uploadedFiles.map((f, i) => (
+                        <div key={i} className="flex items-center gap-3 px-4 py-3 bg-slate-50 rounded-xl">
+                          <FileText weight="duotone" className="w-5 h-5 text-slate-500 shrink-0" />
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm text-slate-700 truncate">{f.name}</p>
+                            <p className="text-xs text-slate-400">{(f.size / 1024).toFixed(0)} KB</p>
+                          </div>
+                          <button type="button" onClick={() => removeFile(i)} className="w-8 h-8 rounded-full bg-slate-200 hover:bg-red-100 flex items-center justify-center transition-colors">
+                            <Trash weight="bold" className="w-3.5 h-3.5 text-slate-500 hover:text-red-500" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="p-3 bg-slate-50 rounded-xl">
+                    <p className="text-xs text-slate-500 leading-relaxed">
+                      <strong>Privacidad:</strong> Tus documentos solo los ve María Fernanda. No se comparten ni se venden. Nunca pedimos Seguro Social ni datos bancarios.
+                    </p>
+                  </div>
+                  {submitErr && <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 mt-3">{submitErr}</p>}
+                </>
+              )}
+
+              {/* Manual entry sub-view */}
+              {optionalChoice === 'manual' && (
+                <>
+                  <h2 className="text-xl font-bold text-slate-800 mb-1">Datos adicionales</h2>
+                  <p className="text-slate-500 text-sm mb-6">Todo es opcional. Mientras más datos, más precisa tu cotización.</p>
+                  <div className="space-y-6">
+                    {optFields.map(field => (
+                      <div key={field.key}>
+                        <label className="block text-sm font-semibold text-slate-700 mb-2.5">
+                          {field.label} <span className="text-slate-400 font-normal">(opcional)</span>
+                        </label>
+                        {field.type === 'vin' && <VinField value={data.detalles[field.key] ?? ''} decoded={vinDecoded} onChange={v => setDetail(field.key, v)} onDecoded={setVinDecoded} />}
+                        {field.type === 'date' && (() => {
+                          const dateVal = data.detalles[field.key] ?? '';
+                          const age = dateVal ? calcAge(dateVal) : null;
+                          const valid = dateVal ? isValidDate(dateVal) : false;
+                          return (
+                            <div>
+                              <div className="relative">
+                                <Calendar weight="duotone" className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                                <input type="date" value={dateVal}
+                                  onChange={e => setDetail(field.key, e.target.value)}
+                                  max={new Date(new Date().setFullYear(new Date().getFullYear() - 16)).toISOString().split('T')[0]}
+                                  min="1920-01-01"
+                                  className={`w-full pl-11 py-3.5 border-2 rounded-2xl text-sm focus:outline-none focus:border-slate-700 transition-colors ${
+                                    valid ? 'border-emerald-400 bg-emerald-50' : 'border-slate-200'
+                                  }`}
+                                />
+                              </div>
+                              {valid && age !== null && <p className="text-xs text-emerald-600 mt-1 px-1 font-medium">✓ {age} años</p>}
+                            </div>
+                          );
+                        })()}
+                        {field.type === 'chips' && (
+                          <div className="space-y-2">{field.options.map(o => <Chip key={o} label={o} selected={data.detalles[field.key] === o} onClick={() => setDetail(field.key, o)} />)}</div>
+                        )}
+                        {field.type === 'address' && <AddressField value={data.detalles[field.key] ?? ''} onChange={v => setDetail(field.key, v)} />}
+                      </div>
+                    ))}
+                    {optFields.length === 0 && (
+                      <p className="text-sm text-slate-500 text-center py-4">No hay datos adicionales para este tipo de seguro.</p>
+                    )}
+                  </div>
+                  {submitErr && <p className="text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 mt-3">{submitErr}</p>}
+                </>
+              )}
             </>
           )}
         </div>
@@ -933,22 +1257,31 @@ export default function QuoteModal({ open, onClose, initialType }: QuoteModalPro
         {/* Footer */}
         {!success && (
           <div className="px-6 py-4 border-t border-slate-100 shrink-0 bg-white rounded-b-3xl">
-            {step < 6 ? (
+            {step < 4 ? (
               <button onClick={next}
-                className={`w-full py-3.5 font-semibold text-sm rounded-2xl transition-all active:scale-95 ${
+                className={`w-full py-3.5 font-semibold text-sm rounded-2xl transition-all active:scale-95 bg-slate-800 hover:bg-slate-700 text-white ${
                   shaking ? 'animate-shake' : ''
-                } ${
-                  step === 1 && data.quote_path === 'instantanea' ? 'bg-violet-600 hover:bg-violet-700 text-white' : 'bg-slate-800 hover:bg-slate-700 text-white'
                 }`}>
                 {step === 0 ? `Cotizar ${data.tipo_seguro ? TIPO_LABEL[data.tipo_seguro as InsType] : 'mi seguro'} →`
-                  : step === 5 ? 'Casi listo →' : 'Continuar →'}
+                  : step === 3 ? 'Casi listo →' : 'Continuar →'}
               </button>
-            ) : (
-              <button onClick={() => { if (!canNext) { setShowErrors(true); setShaking(true); setTimeout(() => setShaking(false), 500); return; } submit(); }} disabled={submitting}
-                className={`w-full py-3.5 font-semibold text-sm rounded-2xl transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white ${shaking ? 'animate-shake' : ''}`}>
-                {submitting ? <><CircleNotch weight="bold" className="w-4 h-4 animate-spin" /> Enviando…</> : 'Solicitar mi cotización →'}
+            ) : step === 4 ? (
+              <button onClick={next}
+                className={`w-full py-3.5 font-semibold text-sm rounded-2xl transition-all active:scale-95 bg-slate-800 hover:bg-slate-700 text-white ${
+                  shaking ? 'animate-shake' : ''
+                }`}>
+                Continuar →
               </button>
-            )}
+            ) : step === 5 && optionalChoice !== null ? (
+              <button onClick={submit} disabled={submitting}
+                className={`w-full py-3.5 font-semibold text-sm rounded-2xl transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white`}>
+                {submitting ? (
+                  <><CircleNotch weight="bold" className="w-4 h-4 animate-spin" /> {uploadingFiles ? 'Subiendo documentos…' : 'Enviando…'}</>
+                ) : (
+                  'Enviar mi solicitud →'
+                )}
+              </button>
+            ) : null}
           </div>
         )}
       </div>
