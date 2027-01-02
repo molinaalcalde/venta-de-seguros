@@ -10,6 +10,7 @@ const EN_SLUG_MAP = [
   { enSlug: '/en/commercial-auto',  internal: '/en/seguros/auto-comercial' },
   { enSlug: '/en/business-insurance', internal: '/en/seguros/comercial' },
   { enSlug: '/en/home-auto-bundle', internal: '/en/seguros/paquete-casa-auto' },
+  { enSlug: '/en/truck-insurance',   internal: '/en/seguros/camiones' },
   { enSlug: '/en/extra-protection', internal: '/en/seguros/proteccion-extra' },
 ];
 

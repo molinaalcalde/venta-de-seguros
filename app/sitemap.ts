@@ -12,6 +12,7 @@ const SEGUROS_PAGES = [
   { slug: 'auto-comercial',    enSlug: 'commercial-auto',    priority: 0.8, freq: 'monthly' as const },
   { slug: 'comercial',         enSlug: 'business-insurance', priority: 0.8, freq: 'monthly' as const },
   { slug: 'paquete-casa-auto', enSlug: 'home-auto-bundle',   priority: 0.8, freq: 'monthly' as const },
+  { slug: 'camiones',           enSlug: 'truck-insurance',    priority: 0.8, freq: 'monthly' as const },
   { slug: 'proteccion-extra',  enSlug: 'extra-protection',   priority: 0.7, freq: 'monthly' as const },
 ];
 

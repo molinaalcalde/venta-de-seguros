@@ -19,13 +19,14 @@ import type { Icon as PhIcon } from '@phosphor-icons/react';
 
 /* ─── Types ─────────────────────────────────────────────────────────────── */
 export type InsType =
-  | 'Auto' | 'AutoComercial' | 'Mascotas' | 'Vida'
+  | 'Auto' | 'AutoComercial' | 'Camiones' | 'Mascotas' | 'Vida'
   | 'Salud' | 'Comercial' | 'Umbrella' | 'Dental' | 'Paquete'
   | 'Hogar' | 'Renters' | 'Inundacion' | 'GeneralLiability' | 'WorkersComp' | 'Medicare';
 
 export const TIPO_LABEL: Record<InsType, string> = {
   Auto:             'Seguro de Auto',
   AutoComercial:    'Auto Comercial',
+  Camiones:         'Seguro de Camiones',
   Mascotas:         'Seguro de Mascotas',
   Vida:             'Seguro de Vida',
   Salud:            'Seguro de Salud',
@@ -68,6 +69,7 @@ const INSURANCE_OPTIONS: {
 }[] = [
   { id: 'Auto',             label: 'Auto Personal',      sublabel: 'Para tu vehículo',           icon: Car as PhosphorIcon,         iconBg: 'bg-blue-100',    iconColor: 'text-blue-600',    selBg: 'bg-blue-600',    selText: 'text-white' },
   { id: 'AutoComercial',    label: 'Auto Comercial',     sublabel: 'Vans, camiones, flotas',     icon: Truck as PhosphorIcon,       iconBg: 'bg-orange-100',  iconColor: 'text-orange-600',  selBg: 'bg-orange-500',  selText: 'text-white', highlight: true },
+  { id: 'Camiones',         label: 'Camiones',           sublabel: 'Trucking comercial',         icon: TruckTrailer as PhosphorIcon, iconBg: 'bg-slate-100',   iconColor: 'text-slate-700',   selBg: 'bg-slate-700',   selText: 'text-white', highlight: true },
   { id: 'Hogar',            label: 'Hogar',              sublabel: 'Tu casa protegida',          icon: House as PhosphorIcon,       iconBg: 'bg-teal-100',    iconColor: 'text-teal-600',    selBg: 'bg-teal-600',    selText: 'text-white' },
   { id: 'Renters',          label: 'Renters',            sublabel: 'Tu apartamento',             icon: Key as PhosphorIcon,         iconBg: 'bg-indigo-100',  iconColor: 'text-indigo-600',  selBg: 'bg-indigo-600',  selText: 'text-white' },
   { id: 'Paquete',          label: 'Casa + Auto',        sublabel: 'Paquete con descuento',      icon: Package as PhosphorIcon,     iconBg: 'bg-violet-100',  iconColor: 'text-violet-600',  selBg: 'bg-violet-600',  selText: 'text-white' },
@@ -143,6 +145,37 @@ const ADAPTIVE: Record<InsType, AdaptiveConfig> = {
       { label: '1 vehículo' },
       { label: '2 a 5 vehículos' },
       { label: '6 o más vehículos' },
+    ],
+  },
+  Camiones: {
+    q1: '¿Qué tipo de camión operas?', key1: 'camion_tipo',
+    opts1: [
+      { label: 'Tractor-trailer / Semi', icon: TruckTrailer },
+      { label: 'Box truck', icon: Truck },
+      { label: 'Flatbed', icon: TruckTrailer },
+      { label: 'Refrigerado / Reefer', icon: Truck },
+      { label: 'Dump truck / Volteo', icon: Crane },
+      { label: 'Hot shot', icon: Truck },
+      { label: 'Tanker / Cisterna', icon: Truck },
+      { label: 'Tow truck / Grúa', icon: FireTruck },
+    ],
+    q2: '¿Cuál es tu situación de operación?', key2: 'operacion_tipo',
+    opts2: [
+      { label: 'Owner-operator con autoridad propia' },
+      { label: 'Owner-operator leased a carrier' },
+      { label: 'Flota (2-10 camiones)' },
+      { label: 'Flota grande (10+ camiones)' },
+      { label: 'Autoridad nueva (menos de 2 años)' },
+    ],
+    q3: '¿Qué tipo de carga transportas?', key3: 'carga_tipo',
+    opts3: [
+      { label: 'Carga general / Dry van', icon: Package },
+      { label: 'Refrigerada / Perecederos' },
+      { label: 'Materiales de construcción' },
+      { label: 'Hazmat / Materiales peligrosos' },
+      { label: 'Vehículos / Auto hauler' },
+      { label: 'Carga pesada / Oversize' },
+      { label: 'Mudanzas / Household goods' },
     ],
   },
   Mascotas: {
@@ -376,6 +409,12 @@ const OPTIONAL_FIELDS: Partial<Record<InsType, ExtraField[]>> = {
     { type: 'vin',     key: 'vin',              label: 'VIN del vehículo principal' },
     { type: 'date',    key: 'fecha_nacimiento', label: 'Fecha de nacimiento del conductor principal' },
     { type: 'address', key: 'direccion_negocio', label: 'Dirección del negocio' },
+  ],
+  Camiones: [
+    { type: 'vin',     key: 'vin',              label: 'VIN del camión principal' },
+    { type: 'address', key: 'direccion_negocio', label: 'Dirección de la base de operaciones' },
+    { type: 'chips',   key: 'mc_dot',           label: '¿Tienes número MC/DOT?',
+      options: ['Sí, tengo MC y DOT activos', 'Solo DOT', 'Estoy en proceso de obtenerlos', 'No tengo todavía'] },
   ],
   Mascotas: [
     { type: 'chips', key: 'mascota_edad', label: '¿Cuántos años tiene tu mascota?',
